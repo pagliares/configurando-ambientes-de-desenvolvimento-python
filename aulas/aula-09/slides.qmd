@@ -1,0 +1,433 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 9 · Docker: imagens, contêineres e Olá, Mundo! isolado"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    # Comandos longos quebram na tela em vez de serem cortados.
+    include-in-header:
+      text: "<style>.reveal pre.sourceCode code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }</style>"
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Docker: imagens, contêineres e Olá, Mundo! isolado {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 9
+:::
+
+## Hoje: Python sem instalar o Python
+
+- Vamos executar o `hello.py` com um Python que **não está instalado** no seu computador.
+- Depois, vamos empacotar o programa **com o Python dentro**, para que ele rode igual em qualquer máquina com Docker.
+- O arquivo é o mesmo de sempre, na pasta `meu-ambiente-python` da aula 8.
+
+## Roteiro da aula
+
+- O que é um contêiner
+- Deixar o Docker pronto
+- Olá, Mundo! em um contêiner
+- Escrever um Dockerfile
+- Construir e executar a própria imagem
+- Arrumar a casa
+
+# O que é um contêiner
+
+## O que faltava isolar
+
+- O `venv` separa as **bibliotecas** de cada projeto.
+- pyenv, uv e conda separam também a **versão do Python**.
+- Mas o projeto ainda depende do **sistema**: Windows, macOS ou Linux, e os programas instalados nele.
+
+Um **contêiner** leva tudo isso junto: o programa, as bibliotecas, o Python e os arquivos de um pequeno Linux.
+
+## Ambiente virtual ou contêiner?
+
+![](venv-ou-conteiner.svg){fig-alt="Duas pilhas de camadas: o seu programa, bibliotecas, Python e sistema. No ambiente virtual, só o programa e as bibliotecas ficam separados para o projeto; o Python e o sistema são os do computador. No contêiner, as quatro camadas ficam separadas, incluindo os arquivos de um Linux." width="100%"}
+
+O contêiner isola mais, mas também ocupa mais espaço e exige mais do computador.
+
+## Imagem e contêiner
+
+![](imagem-e-conteiner.svg){fig-alt="Um Dockerfile, a receita escrita, vira uma imagem, o pacote pronto, com o comando docker build. A partir de uma única imagem, o comando docker run cria vários contêineres." width="86%"}
+
+- **Imagem:** o pacote pronto, que não muda.
+- **Contêiner:** a imagem em execução. Uma imagem, vários contêineres.
+
+[Fonte: [Docker, *What is an image?*](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-an-image/)]{.secao-inline}
+
+## Voltando à cozinha
+
+| Na cozinha | No Docker |
+|---|---|
+| A receita da marmita, escrita | Dockerfile |
+| A marmita pronta e congelada | Imagem |
+| A marmita aquecida, sendo servida | Contêiner |
+| O supermercado de congelados | Docker Hub, o site de onde baixamos imagens |
+
+Quem recebe a marmita não precisa ter os ingredientes nem saber cozinhar. Precisa só do micro-ondas: o **Docker**.
+
+# Deixar o Docker pronto
+
+## Quem roda os contêineres
+
+Os nossos contêineres são **Linux**. Onde não há Linux, o Docker cria um computador virtual pequeno:
+
+| Sistema | O que instalar | Onde o contêiner roda |
+|---|---|---|
+| Windows | Docker Desktop | Em um Linux dentro do WSL 2 |
+| macOS | Docker Desktop ou Colima | Em uma máquina virtual Linux |
+| Linux | Docker Engine | Direto no seu Linux |
+
+Por isso o Docker pede mais memória no Windows e no macOS.
+
+## Windows: Docker Desktop com WSL 2
+
+1. Requisitos: Windows 10 22H2, ou 11 23H2 em diante, **8 GB de memória** e virtualização ativada.
+2. No PowerShell **como administrador**, instale o WSL e reinicie:
+
+```powershell
+wsl --install
+wsl --update
+```
+
+3. Baixe e abra o instalador do Docker Desktop. Mantenha a instalação **por usuário** e o **WSL 2**.
+4. Abra o **Docker Desktop**, leia os termos e espere ele iniciar.
+
+[Fonte: [Docker, *Install Docker Desktop on Windows*](https://docs.docker.com/desktop/setup/install/windows-install/)]{.secao-inline}
+
+## macOS: Docker Desktop ou Colima
+
+:::: {.columns}
+::: {.column width="50%"}
+**Docker Desktop**
+
+1. Baixe a versão do seu chip: *Apple silicon* ou *Intel*.
+2. Arraste o Docker para **Aplicativos**.
+3. Abra, leia os termos e aceite.
+:::
+::: {.column width="50%"}
+**Colima**, de código aberto
+
+```bash
+brew install colima docker
+colima start
+```
+
+Só no terminal, sem janela.
+:::
+::::
+
+O Docker Desktop pede pelo menos 4 GB de memória e uma das três versões mais recentes do macOS.
+
+[Fontes: [Docker, *Install Docker Desktop on Mac*](https://docs.docker.com/desktop/setup/install/mac-install/) e [Colima](https://github.com/abiosoft/colima)]{.secao-inline}
+
+## Linux: Docker Engine
+
+1. Siga a página oficial da sua distribuição: [Ubuntu](https://docs.docker.com/engine/install/ubuntu/), [Debian](https://docs.docker.com/engine/install/debian/) ou [Fedora](https://docs.docker.com/engine/install/fedora/).
+2. Para não escrever `sudo` em todo comando:
+
+```bash
+sudo usermod -aG docker $USER
+```
+
+3. Saia da sessão e entre de novo.
+
+**Atenção:** quem está no grupo `docker` tem, na prática, poderes de administrador. Faça isso só no seu computador.
+
+[Fonte: [Docker, *Linux post-installation steps*](https://docs.docker.com/engine/install/linux-postinstall/)]{.secao-inline}
+
+## Posso usar de graça?
+
+O **Docker Desktop** tem uma licença própria:
+
+| Uso | Condição |
+|----------------------------------------|--------------|
+| Pessoal, educação e projetos abertos não comerciais | Gratuito |
+| Empresas com menos de 250 pessoas **e** menos de US$ 10 milhões por ano | Gratuito |
+| Empresas maiores e órgãos do governo | Assinatura paga |
+
+No computador da universidade ou do trabalho, **pergunte antes de instalar**. O Docker Engine, no Linux, e o Colima são de código aberto e não dependem dessa licença.
+
+[Fonte: [Docker Desktop license agreement](https://docs.docker.com/subscription/desktop-license/), consultada em dezembro de 2026]{.secao-inline}
+
+## Não instalou? Use o Codespaces
+
+1. No GitHub, abra o seu repositório `meu-ambiente-python`.
+2. Clique em **Code**, na aba **Codespaces** e no botão **+**.
+3. Espere abrir um VS Code no navegador e use o terminal dele.
+
+- É um computador Linux emprestado pelo GitHub, já com o Docker. Os comandos são os mesmos.
+- Ao terminar, pare o codespace em [github.com/codespaces](https://github.com/codespaces), para não gastar a sua cota. Veremos os detalhes na aula 10.
+
+[Fonte: [imagem padrão do Codespaces](https://github.com/devcontainers/images/tree/main/src/universal)]{.secao-inline}
+
+## O Docker está funcionando?
+
+```bash
+docker version
+docker run --rm hello-world
+```
+
+```
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+```
+
+- `docker version` precisa mostrar duas partes: **Client** e **Server**.
+- Se aparecer `failed to connect to the docker API`, o Docker está instalado, mas **não está ligado**. Abra o Docker Desktop ou execute `colima start`.
+
+# Olá, Mundo! em um contêiner
+
+## Um Python que não é seu
+
+```bash
+docker run --rm python:3.13-slim python --version
+```
+
+```
+Python 3.13.18
+```
+
+- `python:3.13-slim` é a **imagem oficial** do Python 3.13, em versão enxuta.
+- Na primeira vez, o Docker baixa a imagem. Depois, usa a que já está guardada.
+- `python --version` é o comando executado **dentro** do contêiner.
+- `--rm` apaga o contêiner quando ele termina.
+
+[Fonte: [imagem oficial do Python](https://hub.docker.com/_/python)]{.secao-inline}
+
+## E o nosso programa?
+
+Entre na pasta do projeto e tente:
+
+```bash
+cd ~/python-labs/meu-ambiente-python
+docker run --rm python:3.13-slim python hello.py
+```
+
+**Antes de executar:** vai funcionar? Por quê?
+
+. . .
+
+```
+python: can't open file '//hello.py': [Errno 2] No such file or directory
+```
+
+O contêiner é isolado. Ele **não enxerga** os arquivos do seu computador.
+
+## Emprestar a pasta ao contêiner
+
+![](pasta-montada.svg){fig-alt="À esquerda, o seu computador, com a pasta meu-ambiente-python e o arquivo hello.py. À direita, o contêiner, com a pasta /app e o mesmo hello.py. Uma seta indica que é a mesma pasta, só para leitura. O arquivo está no computador e o Python está no contêiner." width="92%"}
+
+```bash
+docker run --rm -v "${PWD}:/app:ro" -w /app python:3.13-slim python hello.py
+```
+
+```
+Olá, Mundo!
+```
+
+## Lendo o comando em partes
+
+| Parte | O que faz |
+|----------------------|----------------------------------|
+| `docker run` | Cria e executa um contêiner |
+| `--rm` | Apaga o contêiner no fim |
+| `-v "${PWD}:/app:ro"` | Mostra a pasta atual como `/app`, só para leitura (`ro`) |
+| `-w /app` | Começa dentro de `/app` |
+| `python:3.13-slim` | A imagem usada |
+| `python hello.py` | O comando executado lá dentro |
+
+É **uma linha só**. `${PWD}`, com as chaves, é a pasta atual em todos os sistemas.
+
+[Fonte: [Docker, *Bind mounts*](https://docs.docker.com/engine/storage/bind-mounts/)]{.secao-inline}
+
+## As duas perguntas de sempre
+
+```bash
+docker run --rm -v "${PWD}:/app:ro" -w /app python:3.13-slim python onde_estou.py
+```
+
+```
+Versão do Python: 3.13.18 (main, Dec 19 2026, 03:03:39) [GCC 14.2.0]
+Onde o Python está: /usr/local/bin/python
+```
+
+- Procure `/usr/local/bin/python` no seu computador. É esse o Python que rodou?
+- O caminho é igual para **toda a turma**, no Windows, no macOS e no Linux.
+
+Anote no **diário de ambientes**.
+
+# Escrever um Dockerfile
+
+## Da pasta emprestada ao pacote pronto
+
+- Até aqui, quem quiser executar o programa precisa do `hello.py` **e** daquele comando comprido.
+- Com uma **imagem própria**, o programa vai dentro do pacote.
+- A receita da imagem é um arquivo de texto chamado `Dockerfile`, **sem extensão**.
+
+## O nosso Dockerfile
+
+No VS Code, crie o arquivo `Dockerfile` na pasta `meu-ambiente-python`:
+
+```dockerfile
+FROM python:3.13-slim
+WORKDIR /app
+COPY hello.py onde_estou.py ./
+CMD ["python", "hello.py"]
+```
+
+- Confira o nome: `Dockerfile`, com D maiúsculo e **sem** `.txt` no final.
+- São quatro linhas, lidas de cima para baixo, como um programa.
+
+## O que diz cada linha
+
+| Instrução | O que faz |
+|----------|--------------------------------------------|
+| `FROM` | Escolhe a imagem de partida. Aqui, a do Python 3.13 |
+| `WORKDIR` | Define a pasta de trabalho dentro da imagem e a cria, se preciso |
+| `COPY` | Copia arquivos do seu computador para a imagem |
+| `CMD` | Define o comando que roda quando o contêiner começa |
+
+Quando o projeto usa bibliotecas, entra também o `RUN`, que executa um comando durante a construção. Por exemplo, `RUN pip install -r requirements.txt`.
+
+[Fonte: [Docker, *Writing a Dockerfile*](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)]{.secao-inline}
+
+# Construir e executar a própria imagem
+
+## Construir
+
+```bash
+docker build -t python-hello:1.0 .
+```
+
+- `-t python-hello:1.0` dá um **nome** e uma **versão** à imagem.
+- O **ponto** no final é obrigatório. Ele diz em que pasta estão o Dockerfile e os arquivos.
+
+```
+[1/3] FROM docker.io/library/python:3.13-slim
+[2/3] WORKDIR /app
+[3/3] COPY hello.py onde_estou.py ./
+```
+
+Cada linha do Dockerfile que muda os arquivos vira uma etapa da construção.
+
+## Executar
+
+```bash
+docker run --rm python-hello:1.0
+docker run --rm python-hello:1.0 python onde_estou.py
+```
+
+```
+Olá, Mundo!
+Versão do Python: 3.13.18 (main, Dec 19 2026, 03:03:39) [GCC 14.2.0]
+Onde o Python está: /usr/local/bin/python
+```
+
+- Não foi preciso emprestar a pasta: os arquivos estão **na imagem**.
+- Sem comando no final, vale o do `CMD`. Com comando, vale o que você escreveu.
+
+## Mudei o programa. E agora?
+
+1. Acrescente uma linha ao `hello.py`:
+
+```python
+print("Estou em um contêiner!")
+```
+
+2. Execute de novo `docker run --rm python-hello:1.0`.
+
+**Antes de executar:** a linha nova vai aparecer?
+
+. . .
+
+Não. A imagem guarda a cópia feita **na hora da construção**. Construa outra versão:
+
+```bash
+docker build -t python-hello:1.1 .
+docker run --rm python-hello:1.1
+```
+
+## Pasta emprestada ou imagem própria?
+
+| | Pasta emprestada (`-v`) | Imagem própria (Dockerfile) |
+|---|---|---|
+| Mudanças no código | Aparecem na hora | Exigem construir de novo |
+| Quem recebe precisa de | Seus arquivos e o comando completo | Só da imagem, ou do Dockerfile com os arquivos |
+| Boa para | Desenvolver | Distribuir e reproduzir |
+
+# Arrumar a casa
+
+## O que ficou guardado
+
+```bash
+docker image ls
+docker ps -a
+docker system df
+```
+
+- `image ls` lista as **imagens**. A do Python enxuto ocupa quase 200 MB.
+- `ps -a` lista os **contêineres**, até os que já terminaram. Com `--rm`, eles não se acumulam.
+- `system df` mostra o espaço total usado.
+
+Para apagar uma imagem que você não quer mais:
+
+```bash
+docker image rm python-hello:1.0
+```
+
+## Cuidado com a faxina geral
+
+- `docker system prune -a` apaga **todas** as imagens sem uso, inclusive as de outros projetos. Prefira apagar uma por uma.
+- O Docker continua gastando memória enquanto está aberto. Para desligar:
+
+| Onde | Como desligar |
+|---|---|
+| Docker Desktop | Menu do Docker → **Quit Docker Desktop** |
+| Colima | `colima stop` |
+| Codespaces | **Stop codespace** em [github.com/codespaces](https://github.com/codespaces) |
+
+## A mesma imagem, daqui a um ano?
+
+- O nome `python:3.13-slim` acompanha as correções do Python 3.13. Hoje é o 3.13.18; antes, era outro.
+- Para fixar mais, use a versão completa: `FROM python:3.13.18-slim`.
+- O Dockerfile é um arquivo de texto. Guardado no Git, ele conta **como** o ambiente foi feito.
+
+Isso responde ao “na minha máquina funciona”: a máquina vai junto.
+
+# Agora é com você
+
+## Desafio
+
+1. Devolva o `hello.py` ao original e construa a imagem `python-hello:2.0`.
+2. Mude o `FROM` para `python:3.12-slim`, construa a `python-hello:3.12` e compare o `onde_estou.py` nas duas.
+3. Volte ao 3.13 e envie o Dockerfile ao GitHub:
+
+```bash
+git add Dockerfile
+git commit -m "Adiciona o Dockerfile"
+git push
+```
+
+4. **Em duplas:** clone o repositório do colega, construa a imagem e execute.
+
+## Antes de sair, responda
+
+- Qual é a diferença entre **imagem** e **contêiner**?
+- O que o contêiner isola que o `venv` não isola?
+- Por que a mudança no `hello.py` não apareceu na imagem?
+- O Dockerfile está no seu GitHub?
+
+Na próxima aula: o ambiente inteiro na nuvem, com o GitHub Codespaces, e a comparação de tudo o que usamos.

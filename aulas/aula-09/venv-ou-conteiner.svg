@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <g text-anchor="middle" font-size="25" font-weight="600" fill="#0a1830"><text x="240" y="28">Ambiente virtual</text><text x="760" y="28">Contêiner</text></g>
+  <rect x="20" y="44" width="440" height="222" rx="14" fill="none" stroke="#0a1830" stroke-width="2"/>
+  <rect x="540" y="44" width="440" height="222" rx="14" fill="none" stroke="#0a1830" stroke-width="2"/>
+  <rect x="36" y="58" width="408" height="94" rx="10" fill="#e6f5f3" stroke="#1f9e92" stroke-width="3"/>
+  <rect x="556" y="58" width="408" height="194" rx="10" fill="#e6f5f3" stroke="#1f9e92" stroke-width="3"/>
+  <g text-anchor="middle" font-size="21" fill="#0a1830"><text x="240" y="92">O seu programa</text><text x="240" y="130">Bibliotecas</text><text x="240" y="186">Python</text><text x="240" y="236">Programas e arquivos do sistema</text><text x="760" y="92">O seu programa</text><text x="760" y="136">Bibliotecas</text><text x="760" y="180">Python</text><text x="760" y="224">Programas e arquivos de um Linux</text></g>
+  <g stroke="#b8c4d6" stroke-width="1.5"><path d="M56 104H424M56 206H424M576 106H944M576 150H944M576 194H944"/></g>
+  <rect x="36" y="296" width="26" height="20" rx="4" fill="#e6f5f3" stroke="#1f9e92" stroke-width="3"/><text x="74" y="313" font-size="20" fill="#4a5566">o que fica separado para o projeto</text>
+</svg>

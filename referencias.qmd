@@ -28,3 +28,10 @@ As instruções de instalação mudam com frequência. Por isso, a referência p
 - [Imagem oficial do Python no Docker Hub](https://hub.docker.com/_/python)
 - [Como escrever um Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
 - [Instalação do Docker Desktop](https://docs.docker.com/desktop/) e [Colima](https://github.com/abiosoft/colima), alternativa aberta para macOS e Linux
+
+## Git, GitHub e Codespaces
+
+- [*Pro Git*](https://git-scm.com/book/pt-br/v2), livro oficial do Git, em português, e [instalação do Git](https://git-scm.com/install/)
+- [Primeiros passos com o Git no GitHub](https://docs.github.com/pt/get-started/git-basics/set-up-git)
+- [Git no VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
+- [GitHub Codespaces](https://docs.github.com/pt/codespaces) e a [cota gratuita](https://docs.github.com/pt/billing/concepts/product-billing/github-codespaces)

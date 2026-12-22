@@ -1,0 +1,62 @@
+---
+title: "Aula 8 · Git e GitHub: clonar, salvar e enviar"
+subtitle: "Semana 4 · 1h40"
+---
+
+Nesta aula o seu projeto ganha um histórico de versões e um endereço na internet. O repositório criado aqui será usado nas aulas 9 e 10.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- explicar a diferença entre Git e GitHub;
+- clonar um repositório;
+- salvar versões do projeto com `git add` e `git commit`;
+- enviar os *commits* ao GitHub com `git push` e receber mudanças com `git pull`;
+- dizer o que não deve ir para o repositório e usar o `.gitignore`.
+
+## Antes da aula
+
+- Crie uma [conta no GitHub](https://github.com/signup) e confirme o e-mail. Tenha a senha em mãos.
+- Instale o Git: [instalador para Windows](https://git-scm.com/install/windows), `brew install git` no macOS ou o gerenciador de pacotes da sua distribuição no Linux.
+- No macOS e no Linux, instale também o [GitHub CLI](https://github.com/cli/cli#installation) (`gh`), que cuida da entrada na conta.
+- Confira se a pasta `python-labs`, criada na aula 2, ainda tem o `hello.py`.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-08-slides.pdf"}
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Por que controlar versões | O problema das cópias; Git e GitHub; o caminho de uma mudança | 15 min |
+| Preparar o Git | Conferir a instalação, dizer quem você é, entrar no GitHub | 15 min |
+| Clonar | O repositório do curso e o seu próprio repositório | 20 min |
+| O ciclo | `status`, `add`, `commit` e `diff`; o mesmo no VS Code | 20 min |
+| Enviar | `push`, conferência no site e o envio recusado | 10 min |
+| O que fica de fora | Segredos, `.venv` e o `.gitignore` | 10 min |
+| Desafio e fechamento | O diário de ambientes no GitHub e as respostas da aula | 10 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| `git` não é reconhecido como comando | Feche o terminal e abra outro. Se continuar, refaça a instalação |
+| `Author identity unknown` | Faltou dizer quem você é: use os dois comandos `git config` dos slides |
+| `not a git repository` | Você está fora da pasta do projeto. Entre nela com `cd` |
+| O terminal pede *username* e *password* | A senha da conta não funciona ali. No macOS e no Linux, execute `gh auth login` e tente de novo |
+| `rejected` no `git push` | Execute `git pull --no-rebase --no-edit` e depois `git push` |
+| `CONFLICT` depois do `git pull` | A mesma linha mudou nos dois lugares. Abra o arquivo no VS Code, escolha a versão que fica, salve e faça `git add` e `git commit` |
+| No Windows, um aviso sobre `LF` e `CRLF` | É só um aviso sobre o fim das linhas. Pode seguir |
+
+## Em um computador do laboratório
+
+Antes de sair, retire a sua conta da máquina:
+
+- **Windows:** abra o **Gerenciador de Credenciais**, em **Credenciais do Windows**, e remova a entrada do GitHub.
+- **macOS e Linux:** execute `gh auth logout`.
+- **Nos três:** saia do GitHub no navegador e execute `git config --global --unset user.name` e `git config --global --unset user.email`.
