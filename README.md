@@ -26,7 +26,7 @@ exemplos/                 hello.py e onde_estou.py, executados em todas as estra
 exercicios/               enunciados dos exercícios
 imagens/                  imagens das páginas
 recursos/                 estilos do site e dos slides, capa e fundos
-scripts/                  slides em PDF e testes dos exemplos
+scripts/                  slides e mapa de progresso em PDF, testes dos exemplos
 DECISOES.md               registro das decisões de planejamento do curso
 .github/workflows/        publicação do site e testes em Windows, macOS e Linux
 ```
@@ -55,6 +55,10 @@ Entra sozinho no fim de todos os decks, pelo filtro `recursos/slide-duvidas.lua`
 ### Slides em PDF
 
 Na publicação, o GitHub Actions gera um `slides.pdf` ao lado de cada `slides.html`. Para gerar localmente, depois de `quarto render`: `npm install --no-save playwright && npx playwright install chromium && node scripts/slides-pdf.js`.
+
+### Mapa de progresso
+
+Na publicação, o GitHub Actions também gera `mapa-de-progresso.pdf` na raiz do site, com o script `scripts/mapa-progresso-pdf.js`: uma folha A4 com uma estrela por aula e caixas para a aula e o exercício. Não há nada para editar à mão. Os temas e o texto de cada aula vêm de `_cronograma_tabela.md`; os títulos e tempos dos exercícios, de `exercicios/exercicio-NN.qmd`; as etapas, da tabela "O caminho das 10 aulas" de `index.qmd`. Para gerar localmente: `node scripts/mapa-progresso-pdf.js mapa.pdf` (com `--html`, grava também o HTML).
 
 ### Testar os exemplos
 

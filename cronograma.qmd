@@ -13,6 +13,8 @@ São 10 aulas de 1h40, duas por semana, ao longo de 5 semanas: 16h40 no total. C
 
 ## Sobre o cronograma
 
+**Mapa de progresso.** As 10 aulas e os exercícios também estão no [mapa de progresso](mapa-de-progresso.pdf){download="ambientes-python-mapa-de-progresso.pdf"}, uma folha para imprimir e marcar o que você já fez.
+
 **O mesmo programa em todas as aulas.** Cada estratégia executa o mesmo `hello.py` e responde às mesmas duas perguntas: qual versão do Python foi usada (`sys.version`) e onde ela está (`sys.executable`). As respostas vão para o seu **diário de ambientes**, que começa no [exercício 1](exercicios/exercicio-01.qmd) e vira a tabela comparativa da aula 10.
 
 **Windows, macOS e Linux.** Nas aulas em que os comandos mudam de um sistema para outro, haverá um roteiro para cada um. Siga apenas o do seu computador.
