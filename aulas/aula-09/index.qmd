@@ -1,0 +1,67 @@
+---
+title: "Aula 9 · Docker: imagens, contêineres e Olá, Mundo! isolado"
+subtitle: "Semana 5 · 1h40"
+---
+
+Nesta aula você executa o `hello.py` com um Python que não está instalado no seu computador e cria um pacote com o programa e o Python juntos.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- explicar a diferença entre uma imagem e um contêiner;
+- dizer o que um contêiner isola que um ambiente virtual não isola;
+- executar o `hello.py` na imagem oficial do Python;
+- escrever um Dockerfile e construir a própria imagem;
+- listar e apagar as imagens guardadas no computador.
+
+## Antes da aula
+
+**Instale o Docker em casa.** O arquivo é grande, e a internet da sala não dá conta da turma toda.
+
+| Sistema | O que instalar |
+|---|---|
+| Windows | [Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/), com o WSL 2 |
+| macOS | [Docker Desktop para Mac](https://docs.docker.com/desktop/setup/install/mac-install/) ou [Colima](https://github.com/abiosoft/colima) |
+| Linux | [Docker Engine](https://docs.docker.com/engine/install/), pela página da sua distribuição |
+
+Os passos estão nos slides, na parte **Deixar o Docker pronto**. Ao terminar, com o Docker ligado, já baixe as duas imagens da aula:
+
+```bash
+docker pull hello-world
+docker pull python:3.13-slim
+```
+
+**Não conseguiu instalar?** Venha assim mesmo. Você acompanha a aula pelo GitHub Codespaces, no navegador, com os mesmos comandos. Basta ter o repositório `meu-ambiente-python`, da [aula 8](../aula-08/index.qmd), no GitHub.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-09-slides.pdf"}
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| O que é um contêiner | O que ele isola; imagem e contêiner | 15 min |
+| Deixar o Docker pronto | Conferir a instalação; Codespaces para quem não instalou | 20 min |
+| Olá, Mundo! em um contêiner | A imagem oficial do Python e a pasta emprestada | 20 min |
+| Escrever um Dockerfile | As quatro instruções | 10 min |
+| Construir e executar | `build`, `run` e o que acontece quando o programa muda | 15 min |
+| Arrumar a casa | Imagens guardadas, espaço em disco e versões | 5 min |
+| Desafio e fechamento | Trocar a versão do Python, enviar o Dockerfile e as respostas da aula | 15 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| `docker` não é reconhecido como comando | Feche o terminal e abra outro. Se continuar, refaça a instalação |
+| `failed to connect to the docker API` | O Docker está desligado. Abra o Docker Desktop ou execute `colima start`. No Linux, `sudo systemctl start docker` |
+| `permission denied` no Linux | Falta entrar no grupo `docker`, ou sair da sessão e entrar de novo |
+| O Docker Desktop reclama do WSL | No PowerShell como administrador, execute `wsl --update` e reinicie |
+| O Docker Desktop reclama da virtualização | Ela precisa ser ativada na BIOS/UEFI do computador. Se não souber como, use o Codespaces |
+| `toomanyrequests` ou `429 Too Many Requests` | O Docker Hub limita os downloads sem conta por endereço de internet, e a turma pode dividir o mesmo. Crie uma conta gratuita no [Docker Hub](https://hub.docker.com/) e execute `docker login` |
+| `can't open file '/app/hello.py'` | Você está em outra pasta. Entre em `meu-ambiente-python` e repita |
+| `failed to read dockerfile` | O arquivo está em outra pasta ou se chama `Dockerfile.txt`. Renomeie para `Dockerfile` |

@@ -1,0 +1,57 @@
+---
+title: "Aula 10 · GitHub Codespaces, comparação e entrega final"
+subtitle: "Semana 5 · 1h40"
+---
+
+Nesta aula você abre o seu projeto em um computador na nuvem, compara todas as estratégias do curso e escolhe a sua.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- criar, parar e apagar um codespace;
+- definir o ambiente de um repositório com o `devcontainer.json`;
+- dizer que estratégia produziu um `sys.executable`;
+- comparar as estratégias pelo que gerenciam e por como são reproduzidas;
+- escolher uma estratégia para um projeto e justificar a escolha.
+
+## Antes da aula
+
+- Confira se o repositório `meu-ambiente-python`, da [aula 8](../aula-08/index.qmd), está no GitHub com o `hello.py` e o `onde_estou.py`.
+- Complete o diário de ambientes com as estratégias que você já usou. Ele é a base da comparação.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-10-slides.pdf"}
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| O que é o Codespaces | Onde ele roda e a diferença para o Colab | 10 min |
+| Olá, Mundo! em um codespace | Criar e executar | 15 min |
+| Um ambiente em um arquivo | `devcontainer.json`, reconstruir e enviar | 15 min |
+| Cota e limpeza | O que é gratuito; parar e apagar | 5 min |
+| Comparar as estratégias | As tabelas do curso, o jogo dos caminhos e os diários em grupo | 25 min |
+| Escolher a sua | Casos para decidir e justificar | 20 min |
+| Entrega final e fechamento | Orientações da entrega e as respostas da aula | 10 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Entrega final
+
+::: {.callout-important}
+## A definir pelo professor
+O formato da entrega, os critérios de avaliação e o prazo serão divulgados aqui.
+:::
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| A aba **Codespaces** não aparece | Confira se você entrou na sua conta do GitHub e se o repositório é seu |
+| O codespace demora a abrir | A primeira preparação leva alguns minutos. Se travar, recarregue a página |
+| O `onde_estou.py` ainda mostra outra versão depois do `devcontainer.json` | Faltou reconstruir: na paleta de comandos, **Codespaces: Rebuild Container** |
+| Depois de reconstruir, o codespace avisa que está em modo de recuperação | Há um erro no `devcontainer.json`. Confira as aspas, as chaves e o nome da imagem, e reconstrua |
+| Aviso de cota esgotada | Pare e apague os codespaces que não usa. A cota volta no início do próximo ciclo mensal |

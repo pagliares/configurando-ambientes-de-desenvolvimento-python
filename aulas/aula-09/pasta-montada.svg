@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e92"/></marker></defs>
+  <rect x="10" y="40" width="380" height="165" rx="14" fill="#fff" stroke="#0a1830" stroke-width="2"/>
+  <rect x="610" y="40" width="380" height="165" rx="14" fill="#0a1830"/>
+  <g text-anchor="middle" font-size="24" font-weight="600" fill="#0a1830"><text x="200" y="27">O seu computador</text><text x="800" y="27">O contêiner</text></g>
+  <rect x="40" y="62" width="320" height="88" rx="8" fill="#e6f5f3"/><rect x="640" y="62" width="320" height="88" rx="8" fill="#1d3358"/>
+  <g text-anchor="middle" font-size="21" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" fill="#0a1830"><text x="200" y="98">meu-ambiente-python</text><text x="200" y="132">hello.py</text><text x="800" y="98" fill="#fff">/app</text><text x="800" y="132" fill="#fff">hello.py</text></g>
+  <g text-anchor="middle" font-size="20" fill="#4a5566"><text x="200" y="185">o arquivo está aqui</text><text x="800" y="185" fill="#cfdcf0">o Python está aqui</text></g>
+  <path d="M368 106H632" stroke="#1f9e92" stroke-width="4" marker-end="url(#s)"/>
+  <g text-anchor="middle" font-size="20" fill="#0a1830"><text x="500" y="92">só leitura</text><text x="500" y="136">a mesma pasta</text></g>
+</svg>

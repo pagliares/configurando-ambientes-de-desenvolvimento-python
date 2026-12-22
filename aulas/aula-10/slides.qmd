@@ -1,0 +1,313 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 10 · GitHub Codespaces, comparação e entrega final"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# GitHub Codespaces, comparação e entrega final {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 10
+:::
+
+## Hoje: a última estratégia e a sua escolha
+
+- Vamos executar o `hello.py` em mais um lugar: um computador completo na nuvem, com VS Code, terminal, Git e Docker.
+- Depois, comparamos **todas** as estratégias do curso com a ajuda do seu diário de ambientes.
+- No fim, você escolhe a sua e diz por quê.
+
+## Roteiro da aula
+
+- O que é o Codespaces
+- Olá, Mundo! em um codespace
+- Um ambiente descrito em um arquivo
+- Cota e limpeza
+- Comparar as estratégias
+- Escolher a sua
+- Entrega final
+
+# O que é o Codespaces
+
+## Um ambiente inteiro emprestado
+
+![](onde-roda-codespace.svg){fig-alt="À esquerda, o seu computador, com o navegador que mostra o VS Code e o terminal. À direita, um computador do GitHub com um contêiner Linux, que tem Python e ferramentas, o Git já com a sua conta e o seu repositório clonado. O que você digita vai, e o que aparece na tela volta." width="100%"}
+
+Um **codespace** é um contêiner em um computador do GitHub. Você já sabe o que isso quer dizer.
+
+[Fonte: [GitHub, *What are GitHub Codespaces?*](https://docs.github.com/pt/codespaces/about-codespaces/what-are-codespaces)]{.secao-inline}
+
+## Colab ou Codespaces?
+
+| | Google Colab | GitHub Codespaces |
+|---|---|---|
+| Você trabalha com | Um notebook | Um projeto inteiro: pastas, terminal e Git |
+| Parte de | Um arquivo `.ipynb` | Um repositório do GitHub |
+| Editor | O do Colab | VS Code |
+| Os arquivos ficam | Somem com a máquina, menos o notebook | Guardados até você apagar o codespace |
+| Bom para | Explorar dados e ensinar | Desenvolver um projeto sem instalar nada |
+
+# Olá, Mundo! em um codespace
+
+## Criar
+
+1. Abra o seu repositório `meu-ambiente-python` no GitHub.
+2. Clique em **Code** e na aba **Codespaces**.
+3. Leia a mensagem embaixo: ela diz **de quem é a cota** que será usada.
+4. Clique no **+** e espere o VS Code abrir no navegador.
+
+Na primeira vez, a preparação demora um pouco. Se você já criou um codespace na aula 9, ele aparece nessa mesma aba: clique no nome dele para voltar.
+
+[Fonte: [GitHub, *Creating a codespace for a repository*](https://docs.github.com/pt/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository)]{.secao-inline}
+
+## Executar
+
+No terminal do codespace:
+
+```bash
+python hello.py
+python onde_estou.py
+```
+
+- O repositório já veio clonado. Não foi preciso instalar o Python nem o Git.
+- **Que versão do Python apareceu?** É a 3.13 que usamos no curso?
+- O caminho é de Linux, mesmo que o seu computador seja Windows ou macOS.
+
+Anote as duas respostas no diário de ambientes.
+
+## De quem é essa versão?
+
+- Ninguém disse ao Codespaces qual Python queremos. Ele usou a **imagem padrão**, que traz uma versão recente e muda com o tempo.
+- Daqui a alguns meses, o mesmo repositório pode abrir com outro Python.
+
+**Para conversar:** em que outra aula tivemos esse problema? Que arquivo o resolveu?
+
+[Fonte: [GitHub, *Introduction to dev containers*](https://docs.github.com/pt/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers)]{.secao-inline}
+
+# Um ambiente descrito em um arquivo
+
+## `devcontainer.json`
+
+No codespace, crie a pasta `.devcontainer` e, dentro dela, o arquivo `devcontainer.json`:
+
+```json
+{
+  "name": "Curso de ambientes Python",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13"
+}
+```
+
+- `image` escolhe a imagem de partida, como o `FROM` do Dockerfile.
+- Essa imagem é preparada para desenvolver: traz o Python 3.13, o Git e outras ferramentas.
+
+[Fonte: [imagem Python para *dev containers*](https://github.com/devcontainers/images/tree/main/src/python)]{.secao-inline}
+
+## Reconstruir e conferir
+
+1. Abra a paleta de comandos: **Ctrl+Shift+P**, ou **Cmd+Shift+P** no macOS.
+2. Digite `rebuild` e escolha **Codespaces: Rebuild Container**.
+3. Quando o VS Code voltar, execute de novo:
+
+```bash
+python onde_estou.py
+```
+
+```
+Versão do Python: 3.13.18 (main, Nov  5 2026, 09:37:13) [GCC 14.2.0]
+Onde o Python está: /usr/local/bin/python
+```
+
+Os números podem ser outros, mas agora começam com **3.13**.
+
+[Fonte: [GitHub, *Rebuilding the container in a codespace*](https://docs.github.com/pt/codespaces/developing-in-a-codespace/rebuilding-the-container-in-a-codespace)]{.secao-inline}
+
+## Guardar no repositório
+
+```bash
+git add .devcontainer
+git commit -m "Define o ambiente do Codespaces"
+git push
+```
+
+- Quem abrir um codespace a partir do seu repositório recebe **o mesmo ambiente**.
+- O arquivo também funciona no seu computador, com o Docker e a extensão **Dev Containers** do VS Code.
+- Enquanto você não faz `push`, a mudança existe **só naquele codespace**.
+
+# Cota e limpeza
+
+## Quanto posso usar de graça
+
+Uma conta pessoal gratuita do GitHub recebe, **por mês**:
+
+| O quê | Cota | Na prática |
+|---------------|-------------------|---------------------------------|
+| Processamento | 120 horas de núcleo | 60 horas na máquina de 2 núcleos |
+| Armazenamento | 15 GB-mês | Conta mesmo com ele **parado** |
+
+- Sem forma de pagamento cadastrada, o uso é **bloqueado** quando a cota acaba, até o mês seguinte.
+- A imagem escolhida no `devcontainer.json` ocupa espaço.
+
+[Fonte: [GitHub, *GitHub Codespaces billing*](https://docs.github.com/pt/billing/concepts/product-billing/github-codespaces), consultada em dezembro de 2026]{.secao-inline}
+
+## Fechar a aba não desliga
+
+| Ação | O que acontece |
+|------------------|------------------------------------|
+| Fechar a aba | O codespace **continua ligado** até ficar 30 minutos sem uso |
+| Parar (**Stop codespace**) | Desliga. Os arquivos ficam guardados |
+| Apagar (**Delete**) | Tudo some, inclusive o que não foi enviado ao GitHub |
+| Esquecer | Depois de 30 dias parado, é apagado sozinho |
+
+Em [github.com/codespaces](https://github.com/codespaces), use o menu **...** ao lado do codespace. Antes de apagar, confira com `git status` se está tudo enviado.
+
+[Fonte: [GitHub, *Understanding the codespace lifecycle*](https://docs.github.com/pt/codespaces/about-codespaces/understanding-the-codespace-lifecycle)]{.secao-inline}
+
+# Comparar as estratégias
+
+## O que cada estratégia gerencia
+
+| Estratégia | O que gerencia | Como reproduzir |
+|-------------|-----------------------|------------------------|
+| Python.org | O interpretador | A mesma versão |
+| Homebrew, apt, dnf | Python e outros programas | O mesmo pacote e um venv |
+| venv e pip | O ambiente e os pacotes | `requirements.txt` e a versão |
+| pyenv | As versões do Python | `.python-version` e um venv |
+| conda | Python, ambientes e pacotes | `environment.yml` |
+| uv | Python, ambiente e dependências | `pyproject.toml` e `uv.lock` |
+| Docker | Um Linux com o programa | `Dockerfile` e imagem |
+
+## E as que rodam na nuvem
+
+| Estratégia | O que já vem pronto | Como outra pessoa reproduz |
+|----------------|--------------------------|--------------------------|
+| Google Colab | Python e muitas bibliotecas, em um notebook | Abre uma cópia do notebook |
+| Kaggle | Python, bibliotecas e conjuntos de dados | Copia o notebook |
+| GitHub Codespaces | VS Code, terminal, Git, Docker e Python | Abre um codespace do repositório, com o `devcontainer.json` |
+
+No Colab, no Kaggle e no Codespaces, sem uma versão definida, quem escolhe o Python é o **serviço**.
+
+## Instalar, isolar, reproduzir
+
+São três problemas diferentes, e muitas estratégias se combinam:
+
+| Problema | Pergunta | Quem ajuda |
+|-----------|----------------------|----------------------------------|
+| Instalar | De onde vem o Python? | Python.org, Homebrew, pyenv, uv, conda |
+| Isolar | Um projeto atrapalha o outro? | venv, uv, conda, Docker |
+| Reproduzir | Funciona no computador do colega? | `requirements.txt`, `uv.lock`, `environment.yml`, Dockerfile, `devcontainer.json` |
+
+Por exemplo: Python.org para instalar, venv para isolar e `requirements.txt` para reproduzir.
+
+## Que Python é este?
+
+Em duplas: que estratégia produziu cada `sys.executable`?
+
+| | Caminho |
+|---|---|
+| A | `/usr/local/bin/python`, com a imagem `python:3.13-slim` |
+| B | `/Users/ana/.pyenv/versions/3.13.17/bin/python` |
+| C | `/Users/ana/miniforge3/envs/hello-conda/bin/python` |
+| D | `C:\Users\ana\python-labs\projeto\.venv\Scripts\python.exe` |
+| E | `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3` |
+
+[5 minutos]{style="color:#1f9e92;font-weight:600"}
+
+## Respostas
+
+| | Estratégia | A pista |
+|---|---|---|
+| A | Docker | A imagem oficial guarda o Python nesse lugar |
+| B | pyenv | `.pyenv/versions` |
+| C | conda | `envs` e o nome do ambiente |
+| D | venv **ou** uv | `.venv`: os dois criam essa pasta |
+| E | Python.org no macOS | `/Library/Frameworks` |
+
+Na letra D, o caminho não basta. Um `uv.lock` na pasta do projeto indica que foi o uv.
+
+## Compare os diários
+
+Em grupos de três ou quatro, com sistemas diferentes, se possível:
+
+1. Em que estratégias o `sys.version` foi **igual** para todos? E o `sys.executable`?
+2. Qual exigiu mais tempo de instalação?
+3. Qual vocês conseguiriam explicar a alguém que está começando?
+
+[10 minutos]{style="color:#1f9e92;font-weight:600"}
+
+# Escolher a sua
+
+## Não existe a melhor de todas
+
+| Se você precisa de | Comece por | Por quê |
+|----------------------------|-------------|------------------------|
+| Experimentar uma ideia agora | Colab | Nada para instalar |
+| Um projeto de estudo ou dados | uv ou venv | Leves, na pasta do projeto |
+| Bibliotecas difíceis de instalar | conda | Traz o que não é Python |
+| Várias versões do Python | pyenv ou uv | Uma versão por pasta |
+| Rodar igual em outra máquina | Docker | O sistema vai junto |
+| Usar um computador emprestado | Codespaces | Basta o navegador |
+
+## Qual você usaria?
+
+Para cada caso, escolha uma estratégia e **justifique em uma frase**:
+
+1. Uma oficina de duas horas para 40 pessoas.
+2. O trabalho de conclusão de curso, com dados que você vai analisar por um ano.
+3. Um programa que precisa rodar todo dia em um servidor Linux.
+4. Um computador antigo, com internet instável.
+5. Um projeto em grupo, no Windows e no macOS.
+
+[10 minutos. Pode haver mais de uma boa resposta.]{style="color:#1f9e92;font-weight:600"}
+
+## Uma ordem para decidir
+
+1. **Posso instalar programas neste computador?** Se não, Colab ou Codespaces.
+2. **Só o Python basta?** Se sim, uv, ou venv e pip.
+3. **Preciso de bibliotecas difíceis de instalar?** Experimente o conda.
+4. **O sistema também precisa ser igual?** Docker.
+
+Na dúvida, comece pela mais **simples** que resolve e mude quando ela não bastar. Se o projeto estiver no Git, com as dependências anotadas, mudar é fácil.
+
+## O que fica do curso
+
+- **Qual Python** está executando o meu programa? `sys.version`
+- **Onde ele está?** `sys.executable`
+- **Um ambiente por projeto**, sempre.
+- **Anote o ambiente em um arquivo** e guarde-o no Git.
+- Na dúvida sobre um comando, vá à **documentação oficial**. As ferramentas mudam.
+
+# Entrega final
+
+## Entrega final
+
+::: {.callout-important}
+## A definir pelo professor
+
+O formato da entrega, os critérios de avaliação e o prazo serão divulgados aqui.
+:::
+
+O que você já tem do curso e pode ajudar:
+
+- o repositório `meu-ambiente-python` no GitHub;
+- o diário de ambientes, com uma linha por estratégia;
+- a estratégia que você escolheu hoje e a sua justificativa.
+
+## Antes de sair, responda
+
+- O que o `devcontainer.json` tem em comum com o Dockerfile?
+- Qual estratégia você vai usar no seu próximo projeto? Por quê?
+- O seu codespace está **parado**?
+- O seu diário está completo e no GitHub?

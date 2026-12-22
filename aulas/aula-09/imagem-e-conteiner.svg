@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e92"/></marker></defs>
+  <rect x="10" y="95" width="210" height="110" rx="12" fill="#fff" stroke="#0a1830" stroke-width="2"/>
+  <rect x="380" y="95" width="210" height="110" rx="12" fill="#0a1830"/>
+  <g fill="#e6f5f3" stroke="#1f9e92" stroke-width="2"><rect x="760" y="14" width="230" height="76" rx="12"/><rect x="760" y="112" width="230" height="76" rx="12"/><rect x="760" y="210" width="230" height="76" rx="12"/></g>
+  <g text-anchor="middle" font-size="25" font-weight="600" fill="#0a1830"><text x="115" y="143">Dockerfile</text><text x="485" y="143" fill="#fff">Imagem</text><text x="875" y="60">Contêiner</text><text x="875" y="158">Contêiner</text><text x="875" y="256">Contêiner</text></g>
+  <g text-anchor="middle" font-size="20" fill="#4a5566"><text x="115" y="176">a receita escrita</text><text x="485" y="176" fill="#cfdcf0">o pacote pronto</text></g>
+  <g stroke="#1f9e92" stroke-width="4" fill="none"><path d="M228 150H372" marker-end="url(#s)"/><path d="M598 150H752" marker-end="url(#s)"/><path d="M598 132L752 56" marker-end="url(#s)"/><path d="M598 168L752 244" marker-end="url(#s)"/></g>
+  <g text-anchor="middle" font-size="18" fill="#0a1830" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace"><text x="300" y="134">docker</text><text x="300" y="176">build</text><text x="640" y="74">docker</text><text x="640" y="96">run</text></g>
+</svg>
