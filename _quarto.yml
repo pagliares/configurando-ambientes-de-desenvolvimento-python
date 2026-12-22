@@ -9,9 +9,11 @@ project:
 
 lang: pt-BR
 
-# Texto justificado nos slides (ver recursos/slides-alinhamento.html)
+# Nos slides: texto justificado (ver recursos/slides-alinhamento.html) e slide
+# final "Dúvidas?" em todos os decks
 filters:
   - recursos/slides-alinhamento.lua
+  - recursos/slide-duvidas.lua
 
 website:
   title: "Ambientes de Desenvolvimento Python"
