@@ -55,6 +55,10 @@ No macOS, quem terminar o instalador do python.org segue para o Homebrew. Quem f
 | No macOS, `brew` não é encontrado | Execute os comandos que o instalador mostrou em **Next steps** e reabra o Terminal |
 | No Linux, `python` não existe | Use `python3` |
 
+## Para praticar em casa
+
+Faça o [exercício 3](../../exercicios/exercicio-03.qmd): descobrir qual Python respondeu, conversar com ele no modo interativo e acrescentar uma linha ao diário de ambientes. Leva cerca de uma hora.
+
 ## Palavras da aula
 
 Gerenciador de pacotes

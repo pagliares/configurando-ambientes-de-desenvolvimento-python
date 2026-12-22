@@ -1,0 +1,98 @@
+---
+title: "Exercício 4 · Caça aos bugs"
+subtitle: "Individual · depois da aula 4 · cerca de 1h"
+---
+
+## Objetivo
+
+Usar o depurador para encontrar a causa de três erros que o Python não acusa e passar o diário de ambientes para um arquivo no seu computador.
+
+## Preparação
+
+1. No VS Code, abra a pasta `python-labs`, como na [aula 4](../aulas/aula-04/index.qmd).
+2. No Explorer, crie com **New Folder** a pasta `exercicio-04`.
+3. Confira, na barra de status, se o Python escolhido é o que você instalou.
+
+Quem usa o PyCharm pode fazer tudo nele. Os nomes de alguns botões mudam, como mostra a comparação nos [slides](../aulas/aula-04/slides.qmd).
+
+## Parte 1: três programas com defeito
+
+Os três programas executam sem mensagem de erro, mas dão a resposta errada. Crie cada um dentro de `exercicio-04`.
+
+**`media.py`** deveria mostrar `Média: 8.0`. A barra `/` faz a divisão.
+
+```python
+nota1 = 7
+nota2 = 9
+media = nota1 + nota2 / 2
+print("Média:", media)
+```
+
+**`viagem.py`** deveria mostrar `Custo: 150.0`. O carro anda 12 km com um litro.
+
+```python
+distancia = 300
+km_por_litro = 12
+preco_do_litro = 6
+litros = distancia * km_por_litro
+custo = litros * preco_do_litro
+print("Custo:", custo)
+```
+
+**`troca.py`** deveria trocar as bebidas: Ana fica com chá, e Beto, com café.
+
+```python
+ana = "café"
+beto = "chá"
+ana = beto
+beto = ana
+print("Ana:", ana)
+print("Beto:", beto)
+```
+
+Para cada programa:
+
+1. Execute e anote o que ele mostra.
+2. Ponha um *breakpoint* na linha 1, aperte **F5** e avance com **F10**, olhando o painel **Variables**.
+3. Anote em que linha surgiu o **primeiro** valor errado.
+4. Corrija, salve e execute de novo.
+
+| Programa | O que mostrou | Linha do primeiro valor errado | O que mudei |
+|---|---|:-:|---|
+| `media.py` | | | |
+| `viagem.py` | | | |
+| `troca.py` | | | |
+
+::: {.callout-tip collapse="true"}
+## Uma dica para cada um, se precisar
+
+- **`media.py`:** o Python faz a divisão antes da soma, como na matemática. O que muda essa ordem?
+- **`viagem.py`:** com o programa parado, teste outras contas no **Debug Console**.
+- **`troca.py`:** depois da linha 3, onde está guardado o café? Se você tivesse de trocar o conteúdo de duas xícaras, do que precisaria?
+:::
+
+## Parte 2: o diário vira um arquivo
+
+Até aqui, o diário ficou em um notebook no Google Drive. Agora ele passa para a pasta do curso.
+
+1. Na pasta `python-labs`, crie o arquivo `diario.md`. A extensão `.md` indica um texto em **Markdown**, a mesma escrita das células de texto do Colab.
+2. Copie para ele a tabela do notebook `exercicio-01.ipynb`. No Colab, dê dois cliques na célula para ver o texto da tabela.
+3. Salve e veja o resultado: na Command Palette, escolha *Markdown: Open Preview*.
+4. Execute o `onde_estou.py` pelo VS Code e compare o caminho com a linha que você preencheu depois da aula 3. É o mesmo Python? Registre a resposta na coluna **Observações**.
+
+Instalar um editor **não** acrescenta uma linha ao diário. Explique por quê, em uma frase, abaixo da tabela.
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Três programas com defeito | 40 min |
+| Diário em arquivo | 20 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] `media.py` mostra `8.0`, `viagem.py` mostra `150.0` e `troca.py` mostra chá para Ana e café para Beto.
+- [ ] Em `troca.py`, a correção foi feita sem escrever `"café"` ou `"chá"` de novo.
+- [ ] O `diario.md` está em `python-labs` e aparece como tabela na visualização.
+- [ ] Todos os arquivos estão salvos, sem bolinha na aba.

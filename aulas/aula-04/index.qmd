@@ -51,6 +51,10 @@ Ao final da aula, você consegue:
 | O programa não para | O *breakpoint* precisa estar em uma linha com código, e a execução precisa começar por **F5** |
 | `code .` não é reconhecido | Reabra o terminal. No macOS, ative o comando pela Command Palette: *Shell Command: Install 'code'* |
 
+## Para praticar em casa
+
+Faça o [exercício 4](../../exercicios/exercicio-04.qmd): encontrar três *bugs* com o depurador e passar o diário de ambientes para um arquivo no seu computador. Leva cerca de uma hora.
+
 ## Palavras da aula
 
 Editor de código

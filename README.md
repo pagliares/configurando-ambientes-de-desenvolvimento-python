@@ -46,6 +46,7 @@ Instale o [Quarto](https://quarto.org/docs/get-started/) e rode `quarto preview`
 1. Copie a pasta `aulas/aula-01` para `aulas/aula-NN` e adapte `index.qmd`, `slides.qmd` e, se houver, `notebook.ipynb`. Troque o número da aula também nos links do Colab e no nome do PDF.
 2. Em `_cronograma_tabela.md`, transforme o tema da aula em link.
 3. Os tempos do **Roteiro da aula** devem somar 1h40.
+4. Crie o enunciado em `exercicios/exercicio-NN.qmd`. A página **Exercícios** o lista sozinha.
 
 ### Slide final "Dúvidas?"
 
