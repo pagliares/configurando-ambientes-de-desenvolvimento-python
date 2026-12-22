@@ -50,6 +50,10 @@ Ao final da aula, você consegue:
 | O arquivo se chama `hello.py.txt` | Mostre as extensões, como nos slides, e renomeie o arquivo |
 | O *prompt* não volta, ou aparece só `>` | Faltou fechar as aspas. Aperte **Ctrl+C** e digite de novo |
 
+## Para praticar em casa
+
+Faça o [exercício 2](../../exercicios/exercicio-02.qmd): construir uma árvore de pastas pelo terminal, prever caminhos e montar o seu cartão de comandos. Leva cerca de uma hora.
+
 ## Palavras da aula
 
 Arquivo

@@ -1,0 +1,93 @@
+---
+title: "Exercício 2 · Pelo terminal, sem o mouse"
+subtitle: "Individual · depois da aula 2 · cerca de 1h"
+---
+
+## Objetivo
+
+Criar pastas e arquivos pelo terminal, prever aonde um caminho leva e reconhecer as mensagens de erro mais comuns.
+
+## Preparação
+
+- Use o **PowerShell** no Windows ou o **Terminal** no macOS e no Linux. Ainda não é preciso ter o Python instalado.
+- Você precisa da pasta `python-labs` com o `hello.py`, criada na [aula 2](../aulas/aula-02/index.qmd).
+- Anote as respostas em um caderno ou em um documento de texto.
+
+## Parte 1: construa a árvore
+
+Só com o terminal, crie esta estrutura dentro de `python-labs`:
+
+```
+python-labs
+├── hello.py
+└── exercicio-02
+    ├── programas
+    │   ├── eu.py
+    │   └── hello.py
+    └── rascunhos
+```
+
+- O `hello.py` de dentro de `programas` é uma **cópia** do que já existe.
+- O `eu.py` tem um `print` com o seu nome.
+
+Para criar o `eu.py`, entre na pasta `programas` e adapte o comando do seu sistema:
+
+| Sistema | Comando |
+|---|---|
+| Windows | `Set-Content eu.py 'print("Ana")' -Encoding utf8` |
+| macOS e Linux | `echo 'print("Ana")' > eu.py` |
+
+: {tbl-colwidths="[25,75]"}
+
+Ao terminar, confira com `ls` e `cat`. Depois, abra a pasta na janela do sistema e compare com o desenho.
+
+## Parte 2: preveja antes de executar
+
+Entre na pasta `programas`. Para cada caminho da tabela, escreva **primeiro** o que você espera encontrar. Só depois confira com `ls` seguido do caminho: `ls ..` lista a pasta de fora, por exemplo.
+
+| Caminho | O que espero encontrar | O que encontrei |
+|---|---|---|
+| `.` | | |
+| `..` | | |
+| `../rascunhos` | | |
+| `../..` | | |
+| `~/python-labs` | | |
+
+Depois, responda:
+
+1. Qual desses caminhos continuaria levando ao mesmo lugar se você estivesse em outra pasta? Por quê?
+2. Qual é o caminho **absoluto** do seu `eu.py`?
+3. A pasta `rascunhos` está vazia. O que o `ls` mostra nesse caso?
+
+## Parte 3: erros de propósito
+
+Provoque os três erros abaixo. Para cada um, anote a parte da mensagem que explica o problema e o que você faria para resolver.
+
+1. Digite um comando com o nome errado, como `pdw`.
+2. Peça para ver um arquivo que não existe: `cat nada.py`.
+3. Em `python-labs`, crie de novo a pasta `exercicio-02`.
+
+## Parte 4: seu cartão de comandos
+
+Escreva, **com as suas palavras**, para que serve cada comando e dê um exemplo que você usou: `pwd`, `ls`, `cd`, `mkdir`, `cat` e `cp`. Acrescente a tecla **Tab** e a **seta para cima**. Guarde o cartão, porque ele será útil em todas as próximas aulas.
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Construir a árvore | 20 min |
+| Prever caminhos | 15 min |
+| Erros de propósito | 10 min |
+| Cartão de comandos | 15 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] `ls ~/python-labs/exercicio-02/programas` mostra `eu.py` e `hello.py`.
+- [ ] `cat ~/python-labs/hello.py` ainda mostra o programa original.
+- [ ] Os nomes não terminam em `.py.txt`.
+- [ ] Você fez a previsão de cada caminho antes de executar.
+
+::: {.callout-note}
+Algo ficou no lugar errado? Crie de novo no lugar certo e apague o que sobrou **pela janela do sistema**, onde existe lixeira.
+:::

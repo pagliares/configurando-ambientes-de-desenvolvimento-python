@@ -1,12 +1,18 @@
 ---
 title: "Exercícios"
 toc: false
+listing:
+  # Lista sozinha todo arquivo exercicio-NN.qmd desta pasta, em ordem de número.
+  contents: "exercicio-*.qmd"
+  type: table
+  sort: "filename"
+  fields: [title, subtitle]
+  field-display-names:
+    title: "Exercício"
+    subtitle: "Quando fazer e quanto tempo leva"
+  sort-ui: false
+  filter-ui: false
+  page-size: 20
 ---
 
-Os exercícios praticam em casa o que fizemos em aula. Cada um acrescenta uma parte ao seu **diário de ambientes**, a tabela que usaremos na aula 10 para comparar todas as estratégias.
-
-| Exercício | Tema | Depois da aula |
-|---|---|:-:|
-| [Exercício 1](exercicio-01.qmd) | Meu primeiro programa e o diário de ambientes | 1 |
-
-Os próximos enunciados serão publicados junto com as aulas.
+Os exercícios praticam em casa o que fizemos em aula. Ao longo deles, você preenche o seu **diário de ambientes**, a tabela que usaremos na aula 10 para comparar todas as estratégias.

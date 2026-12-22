@@ -1,0 +1,103 @@
+---
+title: "Exercício 3 · Qual Python respondeu?"
+subtitle: "Individual · depois da aula 3 · cerca de 1h"
+---
+
+## Objetivo
+
+Executar programas com o Python instalado no seu computador, identificar qual instalação respondeu e diferenciar o modo interativo de um arquivo.
+
+## Preparação
+
+- Você precisa do Python instalado na [aula 3](../aulas/aula-03/index.qmd) e da pasta `python-labs`.
+- Abra um terminal **novo**.
+- No Windows, use `python` onde estiver escrito `python3`.
+
+::: {.callout-note}
+A instalação não funcionou? Consulte a seção **Se algo não funcionar** da [aula 3](../aulas/aula-03/index.qmd). Se ainda assim não der certo, anote o que você fez e a mensagem que apareceu, e traga para a próxima aula.
+:::
+
+## Parte 1: execute de dois lugares
+
+Se você ainda não criou a pasta `01-oficial` em aula, crie-a dentro de `python-labs` e copie o `hello.py` para ela.
+
+1. Entre em `01-oficial` e execute `python3 hello.py`.
+2. Vá para a pasta pessoal com `cd ~` e execute o mesmo arquivo **sem sair dela**.
+3. Ainda na pasta pessoal, execute `python3 hello.py`. Leia a mensagem: quem está avisando do problema, o terminal ou o Python? Como você sabe?
+
+## Parte 2: diário de ambientes
+
+Execute:
+
+```bash
+python3 -c "import sys; print(sys.version, sys.executable)"
+```
+
+Depois, veja quais outras instalações existem:
+
+| Sistema | Comando |
+|---|---|
+| Windows | `py list` |
+| macOS e Linux | `which -a python3` |
+
+: {tbl-colwidths="[25,75]"}
+
+Abra o notebook `exercicio-01.ipynb`, em que você começou o diário, e acrescente uma linha para o Python de hoje. O nome da estratégia depende do seu sistema:
+
+| Sistema | Estratégia |
+|---|---|
+| Windows | Python install manager |
+| macOS | Instalador do python.org |
+| Linux | Python da distribuição |
+
+: {tbl-colwidths="[25,75]"}
+
+Na coluna **Observações**, conte o que deu trabalho e como você resolveu.
+
+**Só no macOS, se você instalou o Homebrew:** acrescente também uma linha para o Python dele. Para isso, use o caminho completo mostrado nos [slides](../aulas/aula-03/slides.qmd#/macos).
+
+## Parte 3: converse com o Python
+
+Abra o modo interativo com `python3`, sem nome de arquivo. Antes de cada linha, tente prever a resposta.
+
+```python
+2 + 3
+print("2 + 3")
+cidade = "Varginha"
+cidade
+print("Moro em", cidade)
+```
+
+Agora saia com `exit()`, entre de novo e digite só `cidade`. O que aconteceu? Por quê?
+
+## Parte 4: a mesma conta em um arquivo
+
+Em `01-oficial`, crie o arquivo `conta.py`:
+
+| Sistema | Comando |
+|---|---|
+| Windows | `Set-Content conta.py '2 + 3' -Encoding utf8` |
+| macOS e Linux | `echo '2 + 3' > conta.py` |
+
+: {tbl-colwidths="[25,75]"}
+
+1. Execute `python3 conta.py`. O que apareceu na tela?
+2. O Python fez a conta? Explique a diferença em relação à parte 3.
+3. Crie o arquivo de novo, agora de modo que o resultado apareça.
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Executar de dois lugares | 15 min |
+| Diário de ambientes | 20 min |
+| Modo interativo | 15 min |
+| Conta em um arquivo | 10 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] O diário tem pelo menos duas linhas: a do Colab e a do seu computador.
+- [ ] Os caminhos das duas linhas são diferentes.
+- [ ] `python3 conta.py` mostra `5`.
+- [ ] Você sabe dizer, só pelo *prompt*, se está falando com o terminal ou com o Python.
