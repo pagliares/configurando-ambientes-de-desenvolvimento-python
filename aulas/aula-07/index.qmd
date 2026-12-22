@@ -24,6 +24,7 @@ Ao final da aula, você consegue:
 ## Materiais
 
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-07-slides.pdf"}
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/configurando-ambientes-de-desenvolvimento-python/blob/main/aulas/aula-07/notebook.ipynb) · para usar no JupyterLab ou no Kaggle, clique com o botão direito [neste arquivo](https://raw.githubusercontent.com/pagliares/configurando-ambientes-de-desenvolvimento-python/main/aulas/aula-07/notebook.ipynb) e salve o link na pasta `07-jupyter`, com o nome `notebook.ipynb`
 
 ## Roteiro da aula
 
@@ -49,6 +50,10 @@ Ao final da aula, você consegue:
 | O `import` falha depois do `%pip install` | Reinicie o kernel e execute tudo de novo |
 | O `%pip install` falha no Kaggle | Ligue a internet nas configurações do notebook. Se a opção não aparecer, confirme o telefone na sua conta |
 | Os arquivos sumiram do Colab | A sessão terminou. Guarde no Drive o que precisa ficar |
+
+## Para praticar em casa
+
+Faça o [exercício 7](../../exercicios/exercicio-07.qmd): o mesmo notebook no seu computador e na nuvem, e o que some quando a sessão termina. Leva cerca de uma hora.
 
 ## Palavras da aula
 

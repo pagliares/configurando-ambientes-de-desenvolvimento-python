@@ -68,6 +68,10 @@ Se quiser experimentar, instale cada um em uma pasta própria e não deixe mais 
 | `(base)` aparece em todo terminal novo | O conda foi inicializado. Para desligar, execute `conda config --set auto_activate false` |
 | O Python errado responde | Saia dos ambientes ativos, abra outro terminal e execute `onde_estou.py` |
 
+## Para praticar em casa
+
+Faça o [exercício 6](../../exercicios/exercicio-06.qmd): o cartão de visita com o uv, mais uma ferramenta à sua escolha e três casos para justificar. Leva cerca de uma hora.
+
 ## Palavras da aula
 
 Gerenciador de versões

@@ -373,7 +373,7 @@ cowsay.cow("Olá, Mundo!")
 
 Acrescente uma linha para a estratégia de hoje:
 
-| Estratégia | Versão | Onde o Python está | Como recriar |
+| Estratégia | Versão | Onde o Python está | Observações: como recriar |
 |---|---|---|---|
 | venv e pip | | | `requirements.txt` |
 

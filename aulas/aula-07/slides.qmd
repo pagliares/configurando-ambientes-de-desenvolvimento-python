@@ -336,7 +336,7 @@ print("Nome do computador:", platform.node())
 
 ## No diário de ambientes
 
-| Estratégia | Versão | Onde o Python está | Como recriar |
+| Estratégia | Versão | Onde o Python está | Observações: como recriar |
 |---|---|---|---|
 | JupyterLab | | | `requirements.txt` |
 | Colab | | | Versão do ambiente e `%pip` |

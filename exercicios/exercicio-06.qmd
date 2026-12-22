@@ -1,0 +1,126 @@
+---
+title: "Exercício 6 · Escolher a ferramenta e justificar"
+subtitle: "Individual · depois da aula 6 · cerca de 1h"
+---
+
+## Objetivo
+
+Refazer o seu cartão de visita como um projeto do uv, experimentar mais uma ferramenta e justificar a escolha de uma delas para três situações.
+
+## Preparação
+
+Você vai precisar do uv instalado, como na aula 6, e do `cartao.py` do [exercício 5](exercicio-05.qmd). Se ainda não instalou o uv, siga os [slides da aula 6](../aulas/aula-06/slides.qmd).
+
+## Parte 1: o cartão com o uv
+
+Os comandos são os mesmos no Windows (PowerShell), no macOS e no Linux.
+
+1. Crie o projeto e copie o programa:
+
+```bash
+mkdir ~/python-labs/06-cartao
+cd ~/python-labs/06-cartao
+cp ../05-cartao/cartao.py .
+uv init --bare --python 3.13
+uv python pin 3.13
+```
+
+2. Execute `uv run cartao.py` **antes** de acrescentar o pacote. Que erro aparece?
+3. Acrescente com `uv add` o pacote que o seu cartão usa e execute de novo.
+4. Confira com `pwd` se você está em `06-cartao`. Apague só o ambiente, com `rm -r .venv`, e execute o programa mais uma vez.
+
+Crie o arquivo `respostas.txt` e responda:
+
+- O que aconteceu quando você executou o programa sem a `.venv`?
+- Abra o `pyproject.toml` e o `uv.lock` no VS Code. Em qual deles está a versão **exata** do pacote?
+- Quais passos do exercício 5 você não precisou fazer desta vez?
+
+## Parte 2: mais uma ferramenta
+
+Escolha **uma** das opções. As duas usam o `onde_estou.py`, que está na sua pasta `python-labs`.
+
+### Opção A: conda
+
+1. Crie a pasta `06-conda-casa`, dentro de `python-labs`, e copie o `onde_estou.py` para ela. No Windows, faça isso no PowerShell.
+2. Abra o conda. No Windows, use o **Miniforge Prompt** e entre na pasta com `cd %USERPROFILE%\python-labs\06-conda-casa`. No macOS e no Linux, execute `source ~/miniforge3/etc/profile.d/conda.sh`.
+3. Crie um ambiente chamado `casa`, com o Python 3.12, ative-o e execute o programa:
+
+```bash
+conda create -n casa python=3.12
+conda activate casa
+python onde_estou.py
+```
+
+4. Gere o `environment.yml` e saia do ambiente:
+
+```bash
+conda env export --from-history --file environment.yml
+conda deactivate
+```
+
+### Opção B: duas versões do Python
+
+Execute o `onde_estou.py` com o Python 3.12 e com o 3.13, na pasta `python-labs`.
+
+**Windows:**
+
+```powershell
+cd ~/python-labs
+py install 3.12
+py -V:3.12 onde_estou.py
+py -V:3.13 onde_estou.py
+```
+
+**macOS e Linux,** com o pyenv instalado e carregado nesta janela do terminal:
+
+```bash
+mkdir ~/python-labs/06-pyenv-casa
+cd ~/python-labs/06-pyenv-casa
+cp ../onde_estou.py .
+pyenv install 3.12 3.13
+pyenv local 3.12
+python onde_estou.py
+pyenv local 3.13
+python onde_estou.py
+```
+
+A instalação pode levar vários minutos, porque o pyenv compila o Python. Se ela falhar, faça a opção A.
+
+## Parte 3: qual você indicaria?
+
+No `respostas.txt`, indique uma ferramenta para cada caso e justifique em duas ou três frases. Pode haver mais de uma resposta boa: o que conta é a justificativa.
+
+1. Uma professora vai enviar um projeto a 30 alunos, com Windows, macOS e Linux. Ela quer que todos usem exatamente as mesmas versões dos pacotes.
+2. Um grupo de pesquisa usa Python e R no mesmo trabalho.
+3. Você precisa executar um programa pequeno, com um só pacote, em um computador emprestado que já tem o Python.
+
+## Parte 4: diário de ambientes
+
+Acrescente à sua tabela a linha do uv e a da ferramenta da parte 2:
+
+```markdown
+| uv | | | | |
+| conda (ou pyenv, ou py) | | | | |
+```
+
+Para descobrir a versão e o caminho do uv, copie o `onde_estou.py` para `06-cartao` e execute `uv run onde_estou.py`. Em **Observações**, anote que arquivo permite recriar cada ambiente.
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| O cartão com o uv | 20 min |
+| Mais uma ferramenta | 15 min |
+| Qual você indicaria? | 15 min |
+| Diário de ambientes | 10 min |
+| **Total** | **1h** |
+
+O tempo não inclui as instalações, que dependem da sua internet.
+
+## Confira antes de terminar
+
+- [ ] `uv run cartao.py` funciona mesmo depois de apagar a `.venv`.
+- [ ] A pasta `06-cartao` tem os arquivos `pyproject.toml`, `uv.lock` e `.python-version`.
+- [ ] Você executou o `onde_estou.py` com a ferramenta da parte 2.
+- [ ] O `respostas.txt` tem as respostas da parte 1 e as três justificativas da parte 3.
+- [ ] O diário ganhou duas linhas.

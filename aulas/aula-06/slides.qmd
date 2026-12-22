@@ -403,7 +403,7 @@ Para cada caso, escrevam **uma frase** que justifique a escolha.
 
 Acrescente uma linha para cada ferramenta que você executou:
 
-| Estratégia | Versão | Onde o Python está | Como recriar |
+| Estratégia | Versão | Onde o Python está | Observações: como recriar |
 |---|---|---|---|
 | pyenv ou `py` | | | `.python-version` ou `-V:` |
 | uv | | | `pyproject.toml` e `uv.lock` |
