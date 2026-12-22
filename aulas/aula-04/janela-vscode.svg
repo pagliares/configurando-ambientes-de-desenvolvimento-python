@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="10" y="8" width="600" height="384" rx="10" fill="#fff" stroke="#0a1830" stroke-width="2"/>
+  <path d="M10 18a10 10 0 0 1 10-10H60V360H10z" fill="#0a1830"/>
+  <rect x="60" y="9" width="140" height="351" fill="#e6ecf6"/>
+  <rect x="200" y="9" width="409" height="34" fill="#d3ddec"/>
+  <rect x="200" y="240" width="409" height="120" fill="#1d3358"/>
+  <path d="M10 360H610V382a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#1f7f76"/>
+  <g font-size="15" fill="#0a1830"><text x="74" y="66" font-weight="600">PYTHON-LABS</text><text x="84" y="96">hello.py</text><text x="84" y="122">onde_estou.py</text><text x="214" y="32">hello.py</text></g>
+  <path d="M572 17l16 9-16 9z" fill="#1f7f76"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="18"><text x="218" y="80" fill="#8a8f98">1</text><text x="246" y="80" fill="#0a1830">print("Olá, Mundo!")</text><text x="214" y="290" fill="#cfdcf0">Olá, Mundo!</text></g>
+  <text x="490" y="382" font-size="16" fill="#fff">Python 3.13</text>
+  <g fill="#2ec4b6"><circle cx="35" cy="40" r="15"/><circle cx="130" cy="180" r="15"/><circle cx="400" cy="140" r="15"/><circle cx="545" cy="26" r="15"/><circle cx="400" cy="315" r="15"/><circle cx="468" cy="376" r="13"/></g>
+  <g font-size="19" font-weight="700" fill="#0a1830" text-anchor="middle"><text x="35" y="47">1</text><text x="130" y="187">2</text><text x="400" y="147">3</text><text x="545" y="33">4</text><text x="400" y="322">5</text><text x="468" y="383">6</text></g>
+  <g font-size="22" fill="#0a1830" font-weight="600"><text x="640" y="40">1  Barra de atividades</text><text x="640" y="104">2  Explorer</text><text x="640" y="168">3  Editor</text><text x="640" y="232">4  Botão de executar</text><text x="640" y="296">5  Terminal</text><text x="640" y="360">6  Barra de status</text></g>
+  <g font-size="19" fill="#4a5566"><text x="664" y="64">arquivos, extensões, depurador</text><text x="664" y="128">os arquivos da pasta aberta</text><text x="664" y="192">onde você escreve o código</text><text x="664" y="256">Run Python File</text><text x="664" y="320">o mesmo da aula 2, dentro do editor</text><text x="664" y="384">mostra qual Python está escolhido</text></g>
+</svg>
