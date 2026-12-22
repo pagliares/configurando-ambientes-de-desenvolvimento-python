@@ -31,6 +31,15 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
           node scripts/slides-pdf.js _site
+      - name: Comprimir os PDFs
+        # O fundo dos slides se repete em cada página; sem isto, cada PDF passa de 20 MB.
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ghostscript
+          for pdf in _site/aulas/*/*.pdf; do
+            gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -sOutputFile="$pdf.menor" "$pdf"
+            mv "$pdf.menor" "$pdf"
+          done
+          ls -lh _site/aulas/*/*.pdf
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
