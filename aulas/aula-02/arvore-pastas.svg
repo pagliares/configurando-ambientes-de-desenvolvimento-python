@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <g stroke="#1f9e92" stroke-width="3" fill="none">
+    <path d="M60 62V278M60 105H100M60 278H100M140 128V192H180M140 192V235H180"/>
+  </g>
+  <g font-size="22">
+    <rect x="20" y="18" width="230" height="44" rx="8" fill="#0a1830"/><text x="38" y="47" fill="#fff" font-weight="600">ana (pasta pessoal)</text>
+    <rect x="100" y="84" width="200" height="44" rx="8" fill="#1d3358"/><text x="118" y="113" fill="#fff">python-labs</text>
+    <rect x="180" y="170" width="200" height="44" rx="8" fill="#fff" stroke="#0a1830" stroke-width="2"/><text x="198" y="199" fill="#0a1830">hello.py</text>
+    <rect x="180" y="222" width="200" height="44" rx="8" fill="#1d3358"/><text x="198" y="251" fill="#fff">teste</text>
+    <rect x="100" y="274" width="200" height="44" rx="8" fill="#1d3358"/><text x="118" y="303" fill="#fff">Downloads</text>
+  </g>
+  <g font-size="22" fill="#4a5566">
+    <text x="440" y="47">Cada pessoa tem a sua no computador</text>
+    <text x="440" y="113">A pasta do curso, que você cria hoje</text>
+    <text x="440" y="199">Um arquivo dentro de python-labs</text>
+    <text x="440" y="251">Uma pasta dentro de python-labs</text>
+    <text x="440" y="303">Fica ao lado de python-labs, e não dentro</text>
+  </g>
+</svg>

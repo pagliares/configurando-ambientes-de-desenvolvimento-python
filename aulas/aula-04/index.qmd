@@ -1,0 +1,69 @@
+---
+title: "Aula 4 · VS Code: escrever, executar e depurar"
+subtitle: "Semana 2 · 1h40"
+---
+
+Nesta aula você instala um editor de código, executa o `hello.py` nele e usa o depurador para encontrar um erro que o Python não acusa.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- distinguir o editor, a extensão e o interpretador;
+- instalar o VS Code e a extensão Python;
+- abrir uma pasta e escolher qual Python executa o código;
+- escrever, salvar e executar um programa no editor;
+- usar um *breakpoint* e o passo a passo para achar a causa de um erro.
+
+## Antes da aula
+
+- Traga o computador com o Python instalado na [aula 3](../aula-03/index.qmd) e a pasta `python-labs`.
+- Se a internet da sala for lenta, baixe antes o [VS Code](https://code.visualstudio.com/).
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-04-slides.pdf"}
+- Documentação oficial: [Python no VS Code](https://code.visualstudio.com/docs/python/python-tutorial) e [primeiro projeto no PyCharm](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html)
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Abertura | Por que usar um editor; editor, extensão e interpretador | 10 min |
+| Instalar | VS Code, extensão Python e um passeio pela janela | 20 min |
+| Abrir e escolher | Abrir a pasta `python-labs` e selecionar o interpretador | 10 min |
+| Escrever e executar | `hello.py`, `onde_estou.py` e os avisos do editor | 15 min |
+| Depurar | *Breakpoint* no `hello.py` e a busca do erro no `idade.py` | 25 min |
+| PyCharm | O que muda e o que é igual | 5 min |
+| Desafio e fechamento | Encontrar o erro do `troco.py` e trocar *bugs* com o colega | 15 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| Não há botão de executar | Instale a extensão **Python**, da Microsoft, e confira se o arquivo termina em `.py` |
+| O Python instalado não aparece na lista | Feche e abra o VS Code. Se continuar, confira no terminal se ele funciona, como na aula 3 |
+| O resultado não muda | O arquivo não foi salvo. Use **Ctrl+S** (**⌘S** no macOS) |
+| F5 muda o brilho ou o som em vez de depurar | Segure **Fn** ao apertar F5, ou use o menu **Run → Start Debugging** |
+| O programa não para | O *breakpoint* precisa estar em uma linha com código, e a execução precisa começar por **F5** |
+| `code .` não é reconhecido | Reabra o terminal. No macOS, ative o comando pela Command Palette: *Shell Command: Install 'code'* |
+
+## Palavras da aula
+
+Editor de código
+: Programa para escrever código, com cores, sugestões e avisos.
+
+Extensão
+: Complemento que acrescenta recursos ao VS Code. Não confunda com a extensão do nome do arquivo.
+
+*Bug*
+: Erro que faz o programa se comportar de um jeito diferente do esperado.
+
+Depurar
+: Procurar a causa de um *bug*.
+
+*Breakpoint*
+: Marca em uma linha do código que faz o programa parar ali durante a depuração.

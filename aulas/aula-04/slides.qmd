@@ -1,0 +1,336 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 4 · VS Code: escrever, executar e depurar"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# VS Code: escrever, executar e depurar {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 4
+:::
+
+## De onde paramos
+
+- O Python está instalado, e o `hello.py` roda pelo terminal.
+- Escrever código com `echo` e `Set-Content` funciona para uma linha. Para dez, já não dá.
+- Hoje a bancada ganha um **editor**: um lugar para escrever, executar e procurar erros.
+
+## Roteiro da aula
+
+- Três peças: editor, extensão e interpretador
+- Instalar o VS Code
+- Abrir a pasta e escolher o Python
+- Escrever e executar
+- Depurar passo a passo
+- PyCharm, uma alternativa
+
+# Três peças
+
+## Quem faz o quê
+
+| Peça | O que faz | Na cozinha |
+|---|---|---|
+| **VS Code** | Editor: onde você escreve e organiza o código | A bancada |
+| **Extensão Python** | Ensina o VS Code a trabalhar com Python: sugerir, executar e depurar | Os utensílios |
+| **Interpretador** | Executa o código. É o que você instalou na aula 3 | O cozinheiro |
+
+: {tbl-colwidths="[22,58,20]"}
+
+A extensão **não** traz o Python. Sem o interpretador, o editor abre, mas nada é executado.
+
+[Fonte: [VS Code, Getting Started with Python](https://code.visualstudio.com/docs/python/python-tutorial)]{style="font-size:0.65em;color:#5b6675"}
+
+## O que um editor de código oferece
+
+- **Cores** que separam textos, nomes e palavras da linguagem.
+- **Sugestões** enquanto você digita.
+- **Avisos** de erro antes de executar.
+- O **terminal** na mesma janela.
+- Um **depurador**, que executa o programa uma linha por vez.
+
+O arquivo continua sendo o mesmo texto simples. Você pode abrir o `hello.py` em outro editor quando quiser.
+
+# Instalar o VS Code
+
+## Instale o editor
+
+Baixe em [code.visualstudio.com](https://code.visualstudio.com/). É gratuito.
+
+| Sistema | Como instalar |
+|---|---|
+| Windows | Execute o instalador **User setup**. Não precisa de administrador |
+| macOS | Abra o `.dmg` e arraste o **Visual Studio Code** para **Aplicativos** |
+| Ubuntu e Debian | Baixe o `.deb` e execute `sudo apt install ./arquivo.deb` |
+
+: {tbl-colwidths="[22,78]"}
+
+Se o instalador oferecer o **GitHub Copilot CLI**, recuse. É outro produto, pede assinatura e não será usado no curso.
+
+[Fontes: instalação no [Windows](https://code.visualstudio.com/docs/setup/windows), no [macOS](https://code.visualstudio.com/docs/setup/mac) e no [Linux](https://code.visualstudio.com/docs/setup/linux)]{style="font-size:0.65em;color:#5b6675"}
+
+## Instale a extensão Python
+
+1. Clique no ícone **Extensions** na barra à esquerda, ou use o atalho **Ctrl+Shift+X** (**⇧⌘X** no macOS).
+2. Procure por **Python**.
+3. Escolha a que é publicada pela **Microsoft** e clique em **Install**.
+
+- Há extensões com nomes parecidos. Confira sempre quem publicou.
+- O **Python Debugger**, que usaremos para depurar, é instalado junto.
+
+[Fonte: [VS Code, Python debugging](https://code.visualstudio.com/docs/python/debugging)]{style="font-size:0.65em;color:#5b6675"}
+
+## Conheça a janela
+
+![](janela-vscode.svg){fig-alt="Esquema da janela do VS Code com seis partes numeradas: 1, barra de atividades, à esquerda; 2, Explorer, com os arquivos da pasta; 3, editor, no centro; 4, botão de executar, no canto superior direito; 5, terminal, embaixo; 6, barra de status, no rodapé, com a versão do Python." width="100%"}
+
+# Abrir a pasta e escolher o Python
+
+## Abra a pasta, e não o arquivo
+
+1. Use **File → Open Folder** e escolha a pasta `python-labs`.
+2. O VS Code pergunta se você confia nos autores dos arquivos. A pasta é sua: confirme.
+3. Clique em `hello.py` na lista à esquerda.
+
+- O VS Code trabalha com **pastas**: a que está aberta é o seu projeto.
+- Pelo terminal, `code .` abre a pasta atual. No macOS, é preciso ativar esse comando antes, na **Command Palette**: *Shell Command: Install 'code'*.
+
+## A Command Palette
+
+- **Ctrl+Shift+P** no Windows e no Linux, **⇧⌘P** no macOS.
+- É uma busca por **tudo** o que o VS Code sabe fazer. Digite parte do nome do comando e escolha na lista.
+- Quando não souber em que menu está uma opção, procure ali.
+
+**Teste:** abra a Command Palette e digite `theme`. Escolha *Preferences: Color Theme* e mude as cores da janela.
+
+## Escolha o interpretador
+
+1. Com o `hello.py` aberto, olhe a **barra de status**, no rodapé. Ela mostra a versão do Python em uso.
+2. Clique nela, ou use *Python: Select Interpreter* na Command Palette.
+3. Escolha o Python 3.13 que você instalou na aula 3. No Linux, o do sistema.
+
+- A lista mostra o **caminho** de cada instalação. São os mesmos caminhos do seu diário.
+- É o “qual Python?” da aula 3, agora com o mouse.
+
+[Fonte: [VS Code, Python environments](https://code.visualstudio.com/docs/python/environments)]{style="font-size:0.65em;color:#5b6675"}
+
+# Escrever e executar
+
+## Execute o hello.py
+
+Clique no botão **▷ Run Python File**, no canto superior direito do editor.
+
+```
+Olá, Mundo!
+```
+
+- O resultado aparece no **terminal**, na parte de baixo da janela.
+- Leia a linha acima do resultado: o VS Code escreveu ali o comando que executou, com o caminho do Python e o do arquivo.
+
+Não há mágica. O botão digita por você o que você já sabe digitar.
+
+## Escreva um arquivo novo
+
+No Explorer, clique em **New File**, dê o nome `onde_estou.py` e digite:
+
+```python
+import sys
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+```
+
+1. Salve com **Ctrl+S** (**⌘S** no macOS). Uma bolinha na aba indica que há mudanças **não salvas**.
+2. Execute pelo botão.
+3. Compare com a resposta que você anotou na aula 3. É o mesmo Python?
+
+## O editor avisa antes de executar
+
+Apague a última aspa do `hello.py`:
+
+```python
+print("Olá, Mundo!)
+```
+
+- O trecho fica sublinhado em vermelho. Passe o mouse para ler o aviso.
+- É o `SyntaxError` da aula 1, só que mostrado **antes** da execução.
+- Corrija com **Ctrl+Z** (**⌘Z**) e salve.
+
+O editor percebe erros de escrita. Os erros de **raciocínio** são com você, e para eles existe o depurador.
+
+# Depurar passo a passo
+
+## O programa roda, mas está errado
+
+Crie o arquivo `idade.py` e execute:
+
+```python
+nome = "Ana"
+nascimento = 2005
+ano = 2027
+idade = nascimento - ano
+print("Olá,", nome)
+print("Em 2027 você completa", idade, "anos")
+```
+
+```
+Olá, Ana
+Em 2027 você completa -22 anos
+```
+
+Não houve mensagem de erro. O Python fez o que foi pedido, e o pedido estava errado. Isso é um ***bug***.
+
+## O que é depurar
+
+- **Depurar** (*debug*) é procurar a causa de um comportamento errado.
+- O **depurador** executa o programa em câmera lenta: para onde você mandar, mostra o valor de cada variável e avança uma linha por vez.
+- Um **breakpoint** é a marca que diz “pare aqui”.
+
+É melhor do que reler o código procurando o erro, porque você vê o que o programa **fez**, e não o que você acha que ele faz.
+
+## Primeiro, com o hello.py
+
+1. No `hello.py`, clique à esquerda do número da linha 1. Aparece uma bolinha vermelha: é o **breakpoint**.
+2. Aperte **F5**. Se o VS Code perguntar, escolha **Python Debugger** e **Python File**.
+3. O programa **para antes** de executar a linha marcada. O terminal ainda não mostra a mensagem.
+4. Aperte **F5** de novo para continuar. Agora ela aparece.
+
+Em alguns notebooks, é preciso segurar **Fn** para usar as teclas F5 a F11.
+
+[Fonte: [VS Code, Getting Started with Python](https://code.visualstudio.com/docs/python/python-tutorial)]{style="font-size:0.65em;color:#5b6675"}
+
+## Os botões do depurador
+
+| Botão | Tecla | O que faz |
+|---|:-:|---|
+| **Continue** | F5 | Segue até o próximo breakpoint ou até o fim |
+| **Step Over** | F10 | Executa a linha atual e para na seguinte |
+| **Step Into** | F11 | Entra na função chamada na linha |
+| **Restart** | | Recomeça do início |
+| **Stop** | Shift+F5 | Encerra |
+
+Hoje usaremos quase só o **Step Over**.
+
+[Fonte: [VS Code, Debugging](https://code.visualstudio.com/docs/debugtest/debugging)]{style="font-size:0.65em;color:#5b6675"}
+
+## Agora, encontre o bug
+
+1. No `idade.py`, ponha um breakpoint na **linha 1** e aperte **F5**.
+2. À esquerda, abra o painel **Variables**. Ele ainda não tem `nome`.
+3. Aperte **F10**. A linha 1 foi executada, e `nome` apareceu com o valor `'Ana'`.
+4. Continue com **F10**, observando o painel. **Em que linha surge o primeiro valor errado?**
+
+A linha destacada é a que será executada **a seguir**. O resultado dela só aparece depois do próximo F10.
+
+[10 minutos]{style="color:#1f9e92;font-weight:600"}
+
+## A causa e a correção
+
+| Depois da linha | `nascimento` | `ano` | `idade` |
+|:-:|:-:|:-:|:-:|
+| 2 | 2005 | | |
+| 3 | 2005 | 2027 | |
+| 4 | 2005 | 2027 | **-22** |
+
+- Os valores estavam certos até a linha 3. O erro está na **linha 4**: a conta está invertida.
+
+```python
+idade = ano - nascimento
+```
+
+- Encerre com **Shift+F5**, corrija, salve e execute de novo. O resultado deve ser `22`.
+
+## Faça perguntas ao programa parado
+
+Com o programa parado em um breakpoint, abra o **Debug Console** (menu **View**) e digite:
+
+```python
+nascimento
+ano - nascimento
+```
+
+- Ele responde com os valores daquele momento, como o modo interativo da aula 3.
+- Serve para **testar a correção** antes de mudar o arquivo.
+
+[Fonte: [VS Code, Debugging](https://code.visualstudio.com/docs/debugtest/debugging)]{style="font-size:0.65em;color:#5b6675"}
+
+# PyCharm, uma alternativa
+
+## Outro editor, as mesmas ideias
+
+- O **PyCharm**, da JetBrains, é feito só para Python. Já vem com o que no VS Code é extensão.
+- Os recursos básicos são **gratuitos**. A instalação começa com 30 dias de teste da versão Pro. Depois, é possível continuar só com a parte gratuita.
+- Costuma ocupar mais espaço e memória do que o VS Code.
+
+No curso, os slides usam o VS Code. Quem já usa o PyCharm pode continuar com ele.
+
+[Fonte: [JetBrains, Unified PyCharm](https://www.jetbrains.com/help/pycharm/unified-pycharm.html)]{style="font-size:0.65em;color:#5b6675"}
+
+## O que você aprendeu serve nos dois
+
+| Para | VS Code | PyCharm |
+|---|---|---|
+| Abrir a pasta | **File → Open Folder** | **File → Open** |
+| Escolher o Python | Barra de status | Ao criar o projeto |
+| Executar | **▷ Run Python File** | Ícone na margem, **Run** |
+| Criar um breakpoint | Clique antes do número | Clique no número |
+| Depurar | **F5** | Ícone na margem, **Debug** |
+| Avançar uma linha | **Step Over** | **Step Over** |
+
+[Fontes: PyCharm, [primeiro projeto](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html) e [depuração](https://www.jetbrains.com/help/pycharm/debugging-your-first-python-application.html)]{style="font-size:0.65em;color:#5b6675"}
+
+# Quando dá errado
+
+## Problemas comuns
+
+| O que acontece | O que fazer |
+|---|---|
+| Não há botão de executar | Confira se a extensão Python está instalada e se o arquivo termina em `.py` |
+| O resultado não muda depois da edição | Salve o arquivo. Veja se há uma bolinha na aba |
+| O Python 3.13 não está na lista | Feche e abra o VS Code. Ele pode ter sido aberto antes da instalação |
+| O programa não para no breakpoint | Você usou o botão de executar. Para depurar, use **F5** |
+| O terminal do VS Code mostra `>>>` | Você está no modo interativo. Digite `exit()` |
+
+: {tbl-colwidths="[40,60]"}
+
+# Agora é com você
+
+## Desafio
+
+No arquivo `troco.py`, o resultado deveria ser 14, mas não é:
+
+```python
+preco = 12
+quantidade = 3
+pago = 50
+total = preco + quantidade
+troco = pago - total
+print("Troco:", troco)
+```
+
+1. Com o depurador, encontre a **primeira** variável com valor errado.
+2. Corrija e confirme.
+3. Crie um programa com um bug de propósito e troque com o colega.
+
+## Antes de sair, responda
+
+- Qual é a diferença entre o **editor**, a **extensão** e o **interpretador**?
+- Onde o VS Code mostra qual Python está em uso?
+- O que é um **breakpoint**?
+- Por que o Python não avisou que a idade estava errada?
+
+Na próxima aula: bibliotecas e um ambiente separado para cada projeto.

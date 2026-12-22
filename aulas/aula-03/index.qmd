@@ -1,0 +1,70 @@
+---
+title: "Aula 3 · Instalação local do Python"
+subtitle: "Semana 2 · 1h40"
+---
+
+Nesta aula você instala o Python no seu computador, executa o `hello.py` com ele e descobre qual instalação respondeu.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- instalar o Python 3.13 no Windows ou no macOS, ou preparar o Python da sua distribuição Linux;
+- dizer o que é um gerenciador de pacotes, como o Homebrew e o `apt`;
+- executar `hello.py` pelo terminal;
+- explicar para que serve o `PATH` e descobrir qual Python responde primeiro;
+- usar o modo interativo (REPL) e voltar ao terminal.
+
+## Antes da aula
+
+- Traga o seu computador, com a **senha de administrador** (macOS e Linux) e a pasta `python-labs` da [aula 2](../aula-02/index.qmd).
+- No Windows, atualize o sistema antes, em **Configurações → Windows Update**.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-03-slides.pdf"}
+- Vá direto ao seu sistema: [Windows](slides.qmd#/windows) · [macOS](slides.qmd#/macos) · [Linux](slides.qmd#/linux)
+- Documentação oficial: Python no [Windows](https://docs.python.org/3/using/windows.html), no [macOS](https://docs.python.org/3/using/mac.html) e no [Linux](https://docs.python.org/3/using/unix.html)
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Abertura | O arquivo está pronto; falta o interpretador | 5 min |
+| Antes de instalar | O Python do sistema, a versão do curso e os jeitos de instalar | 10 min |
+| Instalação | Cada um segue o roteiro do seu sistema e executa o `hello.py` | 35 min |
+| Qual Python executou? | `sys.version`, `sys.executable` e o `PATH`, com comparação em duplas | 20 min |
+| Modo interativo | Conversar com o Python e reconhecer os dois *prompts* | 10 min |
+| Quando dá errado | Os problemas mais comuns da instalação | 5 min |
+| Desafio e fechamento | Chamar o Python pelo caminho absoluto e preencher o diário | 15 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+No macOS, quem terminar o instalador do python.org segue para o Homebrew. Quem ficar sem tempo pode fazer essa parte em casa.
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| O comando não é encontrado logo depois da instalação | Feche o terminal e abra de novo |
+| No Windows, `python` ou `py` não funciona, ou abre a Microsoft Store | Confirme que o Python install manager está instalado. Depois, no menu Iniciar, abra **Gerenciar aliases de execução do aplicativo** e ligue os itens do Python |
+| No Windows, `py install` não é reconhecido como comando de instalação | Há um iniciador antigo no computador. Em **Aplicativos instalados**, remova o **Python launcher** |
+| No Windows, não é possível instalar o gerenciador | Use o instalador `.exe` do [Python 3.13.17](https://www.python.org/downloads/release/python-31317/) e marque a opção de incluir o Python no `PATH` |
+| No macOS, `python3` pede para instalar ferramentas de desenvolvedor | O seu terminal ainda usa o atalho da Apple. Cancele, instale o Python do python.org e reabra o Terminal |
+| No macOS, `brew` não é encontrado | Execute os comandos que o instalador mostrou em **Next steps** e reabra o Terminal |
+| No Linux, `python` não existe | Use `python3` |
+
+## Palavras da aula
+
+Gerenciador de pacotes
+: Programa que baixa, instala, atualiza e remove outros programas. Exemplos: Homebrew, `apt` e `dnf`.
+
+Série e revisão
+: Em `3.13.17`, a série é 3.13 e a revisão é 17.
+
+`PATH`
+: Lista de pastas em que o terminal procura os comandos. Vale a primeira que tiver o nome digitado.
+
+Modo interativo ou REPL
+: Modo em que o Python executa cada linha assim que você a digita. O *prompt* é `>>>`.

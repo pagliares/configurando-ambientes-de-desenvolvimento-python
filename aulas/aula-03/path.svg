@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e92"/></marker></defs>
+  <rect x="10" y="100" width="230" height="90" rx="12" fill="#0a1830"/>
+  <text x="125" y="137" text-anchor="middle" fill="#9fb6d6" font-size="20">Você digita</text>
+  <text x="125" y="169" text-anchor="middle" fill="#fff" font-size="26" font-family="Consolas, Menlo, monospace">python3</text>
+  <path d="M246 145H322" stroke="#1f9e92" stroke-width="4" marker-end="url(#s)"/>
+  <text x="600" y="28" text-anchor="middle" font-size="23" font-weight="600" fill="#0a1830">O terminal procura nas pastas do PATH, em ordem</text>
+  <g stroke="#0a1830" stroke-width="2">
+    <rect x="334" y="48" width="656" height="66" rx="10" fill="#fff"/>
+    <rect x="334" y="126" width="656" height="66" rx="10" fill="#d5f1ed" stroke="#1f9e92" stroke-width="4"/>
+    <rect x="334" y="204" width="656" height="66" rx="10" fill="#fff" stroke-dasharray="7 6"/>
+  </g>
+  <g font-size="22" font-weight="600" fill="#0a1830"><text x="354" y="89">1ª pasta</text><text x="354" y="167">2ª pasta</text><text x="354" y="245">3ª pasta</text></g>
+  <g font-size="22" fill="#4a5566"><text x="470" y="89">não tem python3: segue para a próxima</text><text x="470" y="167" fill="#0a1830">tem python3: usa este e para de procurar</text><text x="470" y="245">também tem, mas não chega a ser usada</text></g>
+</svg>

@@ -1,0 +1,89 @@
+---
+title: "Aula 6 · pyenv, uv e conda: quando usar cada um"
+subtitle: "Semana 3 · 1h40"
+---
+
+Nesta aula você executa o mesmo programa com três ferramentas que cuidam de versões do Python, de ambientes e de pacotes. O objetivo não é decorar comandos, e sim saber escolher.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- dizer o que cada ferramenta administra: versões do Python, ambientes ou pacotes;
+- usar duas versões do Python no mesmo computador;
+- criar um projeto com o uv, acrescentar um pacote e recriar o ambiente;
+- criar um ambiente com o conda, a partir do Miniforge;
+- escolher uma ferramenta para um projeto e justificar a escolha.
+
+## Antes da aula
+
+- Termine a pasta `05-venv` da aula 5. Vamos reaproveitar os programas dela.
+- Reserve cerca de 3 GB livres no computador.
+- Se puder, baixe em casa o instalador do [Miniforge](https://conda-forge.org/download/).
+- **macOS e Linux:** se quiser acompanhar o pyenv no seu computador, instale antes as [dependências de compilação](https://github.com/pyenv/pyenv/wiki#suggested-build-environment).
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-06-slides.pdf"}
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Abertura | O que faltou no venv com pip; quem cuida de quê | 10 min |
+| pyenv | Demonstração: duas versões do Python; `py` no Windows | 15 min |
+| uv | Instalar, criar o projeto, acrescentar um pacote e recriar | 30 min |
+| conda | Miniforge, ambiente com nome próprio e `environment.yml` | 25 min |
+| Qual usar? | Critérios de escolha e casos em trios | 15 min |
+| Fechamento | Diário de ambientes e respostas da aula | 5 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Leitura opcional: Miniconda e Anaconda
+
+O Miniconda e o Anaconda Distribution instalam o mesmo conda do Miniforge. Mudam os pacotes que já vêm prontos e o repositório de onde os outros são baixados.
+
+- **[Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main)** traz só o conda, o Python e o necessário para eles funcionarem.
+- **[Anaconda Distribution](https://www.anaconda.com/download)** traz centenas de pacotes de ciência de dados. É prático sem internet, mas ocupa vários gigabytes.
+
+Os dois usam o repositório da empresa Anaconda, que tem termos próprios. Segundo os [termos de serviço](https://www.anaconda.com/legal/terms/terms-of-service) e a [política acadêmica](https://www.anaconda.com/legal/terms/academic), consultados em dezembro de 2026:
+
+- quem usa em nome de uma instituição de ensino superior tem acesso gratuito, **desde que aceite a licença acadêmica** e se cadastre no programa, só para fins educacionais e não comerciais;
+- empresas com fins lucrativos e mais de 200 pessoas, entre empregados e contratados, precisam pagar.
+
+Os termos mudam. Leia a versão atual antes de adotar uma dessas ferramentas em uma instituição. O Miniforge usa por padrão só o canal conda-forge e não depende desse repositório.
+
+Se quiser experimentar, instale cada um em uma pasta própria e não deixe mais de um deles inicializar o terminal.
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| `uv` não é reconhecido logo depois de instalar | Feche o terminal e abra outro |
+| `pyenv install` termina com erro de compilação | Faltam as [dependências de compilação](https://github.com/pyenv/pyenv/wiki#suggested-build-environment) do seu sistema. Instale-as e repita |
+| `pyenv local` funcionou, mas a versão não mudou | O pyenv não foi carregado nesta janela. Execute de novo as linhas de preparação do terminal |
+| `conda` não é reconhecido no Windows | Use o **Miniforge Prompt**, e não o PowerShell |
+| `conda` não é reconhecido no macOS ou no Linux | Execute `source ~/miniforge3/etc/profile.d/conda.sh` nesta janela |
+| `(base)` aparece em todo terminal novo | O conda foi inicializado. Para desligar, execute `conda config --set auto_activate false` |
+| O Python errado responde | Saia dos ambientes ativos, abra outro terminal e execute `onde_estou.py` |
+
+## Palavras da aula
+
+Gerenciador de versões
+: Programa que instala várias versões do Python e permite escolher entre elas, como o pyenv.
+
+`pyproject.toml`
+: Arquivo que descreve um projeto Python, inclusive os pacotes de que ele precisa.
+
+Arquivo de trava (*lockfile*)
+: Registro das versões exatas de todos os pacotes instalados, como o `uv.lock`.
+
+Canal
+: Lugar de onde o conda baixa os pacotes. O Miniforge usa o conda-forge.
+
+## Fontes
+
+- pyenv: [instalação e uso](https://github.com/pyenv/pyenv) e [ambiente de compilação](https://github.com/pyenv/pyenv/wiki#suggested-build-environment); no Windows, [pyenv-win](https://github.com/pyenv-win/pyenv-win) e o [gerenciador oficial do Python](https://docs.python.org/pt-br/3/using/windows.html)
+- uv: [instalação](https://docs.astral.sh/uv/getting-started/installation/) e [projetos](https://docs.astral.sh/uv/guides/projects/)
+- conda: [Miniforge](https://github.com/conda-forge/miniforge) e [gerenciamento de ambientes](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html)

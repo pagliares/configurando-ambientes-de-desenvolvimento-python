@@ -1,0 +1,375 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 3 · Instalação local do Python"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+# Versão de referência: trocar aqui muda todos os slides desta aula
+python-serie: "3.13"
+python-instalador: "3.13.17"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Instalação local do Python {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 3
+:::
+
+## De onde paramos
+
+- A pasta `python-labs` está no seu computador, com o `hello.py` dentro.
+- O arquivo é só texto. Falta quem o leia e execute: o **interpretador**.
+- Hoje você instala o Python, executa o `hello.py` e descobre **qual** Python o executou.
+
+Essa última pergunta parece estranha agora. Ela vai fazer sentido quando houver mais de um.
+
+## Roteiro da aula
+
+- Antes de instalar
+- A instalação no Windows, no macOS ou no Linux
+- Qual Python executou o meu programa?
+- Conversar com o Python: o modo interativo
+- Quando dá errado
+
+Na parte da instalação, siga **apenas os slides do seu sistema**.
+
+# Antes de instalar
+
+## Talvez já exista um Python aí
+
+- Muitas distribuições **Linux** já vêm com o Python, porque partes do sistema dependem dele.
+- O **macOS** pode ter um em `/usr/bin/python3`, das ferramentas de desenvolvimento da Apple. Costuma ser antigo.
+- O **Windows** não traz o Python.
+
+**Regra do curso:** não altere nem apague o Python que veio com o sistema. Instalaremos o nosso ao lado dele.
+
+[Fonte: documentação do Python para [Windows](https://docs.python.org/3/using/windows.html), [macOS](https://docs.python.org/3/using/mac.html) e [Unix](https://docs.python.org/3/using/unix.html)]{style="font-size:0.65em;color:#5b6675"}
+
+## Qual versão?
+
+- Uma versão do Python tem três números, como `{{< meta python-instalador >}}`. Os dois primeiros formam a **série**, e o último é a revisão, com correções.
+- O curso usa a série **{{< meta python-serie >}}**. Ela não é a mais nova, e tudo bem: projetos reais escolhem uma versão e ficam nela.
+- Usar a mesma série facilita comparar os resultados. Se a sua revisão for diferente da do colega, não há problema.
+
+[Fonte: [python.org, situação de cada série](https://www.python.org/downloads/)]{style="font-size:0.65em;color:#5b6675"}
+
+## Dois jeitos de instalar
+
+| | Pelo python.org | Por um gerenciador de pacotes |
+|---|---|---|
+| Como é | Baixar da página oficial e instalar | Pedir pelo terminal a um programa que instala outros |
+| Windows | Gerenciador de instalação do Python | |
+| macOS | Instalador `.pkg` | Homebrew |
+| Linux | | `apt`, `dnf` e outros, conforme a distribuição |
+
+: {tbl-colwidths="[14,40,46]"}
+
+Um **gerenciador de pacotes** baixa, instala, atualiza e remove programas, como a loja de aplicativos do celular, só que por comandos.
+
+# Instalação no Windows {#windows}
+
+## Windows: instale o gerenciador
+
+O **Python install manager** é o instalador oficial do Python.
+
+1. Abra [python.org/downloads](https://www.python.org/downloads/) e clique em **Download Python install manager**.
+2. Abra o arquivo baixado e clique em **Instalar**. Também dá para instalar pela Microsoft Store.
+3. **Feche** o PowerShell e abra de novo.
+4. Confira se o comando `py` responde:
+
+```powershell
+py help
+```
+
+[Fonte: [Python no Windows](https://docs.python.org/3/using/windows.html)]{style="font-size:0.65em;color:#5b6675"}
+
+## Windows: instale o Python {{< meta python-serie >}}
+
+```powershell
+py install {{< meta python-serie >}}
+py list
+```
+
+- `py install` baixa e instala a versão pedida. Se ele perguntar sobre incluir uma pasta no `PATH`, aceite.
+- `py list` mostra o que está instalado e qual é a versão padrão.
+- Faça isso **antes** de digitar `python`. Sem nenhuma versão instalada, o comando `python` instala sozinho a mais recente.
+
+[Fonte: [Python no Windows](https://docs.python.org/3/using/windows.html)]{style="font-size:0.65em;color:#5b6675"}
+
+## Windows: execute o hello.py
+
+```powershell
+cd ~\python-labs
+py -V:{{< meta python-serie >}} hello.py
+```
+
+```
+Olá, Mundo!
+```
+
+- `-V:{{< meta python-serie >}}` diz qual versão usar. Sem ele, `py hello.py` e `python hello.py` usam a versão **padrão**.
+- Nos próximos slides, onde aparecer `python3`, use `python`.
+
+# Instalação no macOS {#macos}
+
+## macOS: instale pelo python.org
+
+1. Abra a página do [Python {{< meta python-instalador >}}](https://www.python.org/downloads/release/python-31317/) e baixe o **macOS installer** (`.pkg`).
+2. Abra o arquivo e siga os passos. Será pedida a senha de administrador do Mac.
+3. Em **Aplicativos → Python {{< meta python-serie >}}**, dê dois cliques em **Install Certificates.command**.
+4. **Feche** o Terminal e abra de novo.
+
+O {{< meta python-instalador >}} é o último da série {{< meta python-serie >}} com instalador. As revisões seguintes trazem só correções de segurança, em código-fonte.
+
+[Fontes: [Python no macOS](https://docs.python.org/3/using/mac.html) e [Python {{< meta python-instalador >}}](https://www.python.org/downloads/release/python-31317/)]{style="font-size:0.65em;color:#5b6675"}
+
+## macOS: execute o hello.py
+
+```bash
+python{{< meta python-serie >}} --version
+cd ~/python-labs
+python{{< meta python-serie >}} hello.py
+```
+
+```
+Olá, Mundo!
+```
+
+- O comando é `python3` ou `python{{< meta python-serie >}}`, **com o número**. Só `python` pode não existir.
+- O instalador do python.org fica em `/Library/Frameworks/Python.framework`.
+
+Parabéns: o programa rodou no **seu** computador.
+
+## macOS: conheça o Homebrew {.codigo-compacto}
+
+O **Homebrew** é um gerenciador de pacotes para o macOS. Copie de [brew.sh](https://brew.sh/) o comando de instalação:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+- Ele explica o que vai fazer e espera a sua confirmação.
+- Ao final, execute os comandos que ele mostrar em **Next steps**, reabra o Terminal e confira com `brew --version`.
+- Pede macOS 15 ou mais novo. Em Mac com processador **Intel**, o suporte é limitado: fique com o instalador do python.org.
+
+[Fontes: [Homebrew](https://brew.sh/) e [requisitos de instalação](https://docs.brew.sh/Installation)]{style="font-size:0.65em;color:#5b6675"}
+
+## macOS: outro Python, pelo Homebrew
+
+```bash
+brew install python@{{< meta python-serie >}}
+```
+
+```bash
+cd ~/python-labs
+"$(brew --prefix python@{{< meta python-serie >}})/bin/python{{< meta python-serie >}}" hello.py
+```
+
+- `brew --prefix` responde em que pasta o Homebrew guardou o programa. Assim, chamamos **exatamente** aquele Python.
+- O do python.org continua instalado. Os dois convivem.
+
+[Fonte: [fórmula python@{{< meta python-serie >}}](https://formulae.brew.sh/formula/python@{{< meta python-serie >}})]{style="font-size:0.65em;color:#5b6675"}
+
+# Instalação no Linux {#linux}
+
+## Linux: veja o que já existe
+
+```bash
+python3 --version
+```
+
+- Na maioria das distribuições, a resposta aparece sem instalar nada.
+- A versão é a que a **distribuição** escolheu. No Ubuntu 24.04, por exemplo, é a 3.12.
+- Para os exercícios das próximas aulas, a versão do seu sistema serve. Na aula 6 veremos como ter a {{< meta python-serie >}} ao lado dela.
+
+[Fonte: [Python em plataformas Unix](https://docs.python.org/3/using/unix.html)]{style="font-size:0.65em;color:#5b6675"}
+
+## Linux: instale o que falta
+
+No **Ubuntu**, no **Debian** e no **Mint**:
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip
+```
+
+No **Fedora**:
+
+```bash
+sudo dnf install python3 python3-pip
+```
+
+- `sudo` executa o comando como administrador. Ele pede a sua senha, e **nada aparece** enquanto você digita.
+- `venv` e `pip` serão usados na aula 5. No Ubuntu, eles vêm em pacotes separados.
+
+## Linux: execute o hello.py
+
+```bash
+cd ~/python-labs
+python3 hello.py
+```
+
+```
+Olá, Mundo!
+```
+
+- O comando é `python3`, **com o 3**. Só `python` pode não existir.
+- Nunca remova o `python3` do sistema: programas da própria distribuição podem parar de funcionar.
+
+# Qual Python executou o meu programa?
+
+## As duas perguntas da aula 1
+
+```bash
+python3 -c "import sys; print(sys.version, sys.executable)"
+```
+
+- `-c` executa o código escrito ali mesmo, sem arquivo.
+- `sys.version` diz **qual** Python respondeu. `sys.executable` diz **onde** ele está.
+
+No Windows, use `python` no lugar de `python3`.
+
+## Respostas possíveis
+
+| Instalação | `sys.executable` se parece com |
+|---|---|
+| Windows, gerenciador de instalação | `C:\Users\Ana\AppData\Local\Python\...\python.exe` |
+| macOS, python.org | `/Library/Frameworks/.../{{< meta python-serie >}}/bin/python3` |
+| macOS, Homebrew | `/opt/homebrew/opt/python@{{< meta python-serie >}}/bin/python{{< meta python-serie >}}` |
+| Linux, `apt` ou `dnf` | `/usr/bin/python3` |
+
+: {tbl-colwidths="[38,62]"}
+
+O caminho é a **impressão digital** da instalação. Duas instalações podem ter a mesma versão, mas nunca o mesmo caminho.
+
+## Como o terminal encontra o Python
+
+![](path.svg){fig-alt="Você digita python3. O terminal procura nas pastas do PATH, em ordem. A primeira não tem python3, então ele segue. A segunda tem, e é usada. A terceira também tem, mas não chega a ser consultada." width="100%"}
+
+O **PATH** é a lista de pastas em que o terminal procura os comandos. **Vale a primeira que tiver o nome.**
+
+## Veja o seu PATH
+
+No **macOS** e no **Linux**:
+
+```bash
+echo "$PATH" | tr ":" "\n"
+which -a python3
+```
+
+No **Windows**:
+
+```powershell
+$env:Path -split ";"
+Get-Command python -All
+```
+
+- O primeiro comando mostra as pastas, na ordem da busca.
+- O segundo mostra **onde** o nome foi encontrado. O primeiro responde.
+- No Windows, ele é um atalho do gerenciador. Veja as versões com `py list`.
+
+## Por que reabrir o terminal?
+
+- O terminal lê o `PATH` **quando é aberto**.
+- Se o instalador acrescentou uma pasta à lista, a janela que já estava aberta não sabe disso.
+- “Instalei e não funciona” muitas vezes se resolve fechando e abrindo o terminal.
+
+**Em duplas:** compare o seu `PATH` com o do colega. Que pastas vocês têm em comum?
+
+[5 minutos]{style="color:#1f9e92;font-weight:600"}
+
+## Anote no diário de ambientes
+
+Cada instalação ganha uma linha. Preencha com as **suas** respostas:
+
+| Estratégia | Versão | Onde está | Como instalei |
+|---|---|---|---|
+| Colab | *aula 1* | *aula 1* | Já estava pronto |
+| Python do sistema, se houver | | | Veio com o sistema |
+| Python instalado hoje | | | |
+
+Na aula 10, esta tabela servirá para comparar todas as estratégias.
+
+# Conversar com o Python
+
+## O modo interativo
+
+Digite `python3` (ou `python`, no Windows) **sem** nome de arquivo:
+
+```python
+>>> print("Olá, Mundo!")
+Olá, Mundo!
+>>> 2 + 3
+5
+>>> exit()
+```
+
+- Cada linha é executada assim que você aperta **Enter**. Esse modo também se chama **REPL**.
+- Os sinais `>>>` são o *prompt* do Python. Não os digite.
+- `exit()` volta para o terminal.
+
+[Fonte: [tutorial do Python, modo interativo](https://docs.python.org/pt-br/3/tutorial/interpreter.html)]{style="font-size:0.65em;color:#5b6675"}
+
+## Com quem estou falando?
+
+| O que aparece | Quem está ouvindo | O que ele entende |
+|---|---|---|
+| `$`, `%` ou `PS C:\...>` | O **terminal** | `ls`, `cd`, `python3 hello.py` |
+| `>>>` | O **Python** | `print("Olá")`, `2 + 3`, `exit()` |
+
+Digitar `python3 hello.py` depois de `>>>` dá `SyntaxError`, porque isso é um comando do terminal, e não código Python. Saia com `exit()` e tente de novo.
+
+## Interativo ou arquivo?
+
+| | Modo interativo | Arquivo `.py` |
+|---|---|---|
+| Bom para | Testar uma ideia rápida | Guardar e repetir um programa |
+| O código fica salvo? | Não | Sim |
+| Mostra o valor de `2 + 3` sozinho? | Sim | Não: é preciso usar `print` |
+
+**Teste:** no modo interativo, execute `import sys` e depois `sys.executable`. A resposta é a mesma de antes?
+
+# Quando dá errado
+
+## Problemas comuns
+
+| O que acontece | O que fazer |
+|---|---|
+| `command not found` ou “não é reconhecido” | Reabra o terminal. No macOS e no Linux, use `python3` |
+| No Windows, `python` abre a Microsoft Store | O gerenciador não está instalado, ou o atalho está desligado. Veja a página da aula |
+| `can't open file ... No such file or directory` | O Python funciona, mas o arquivo não está nesta pasta. Use `pwd` e `ls` |
+| O `hello.py` dá erro de *Non-UTF-8 code* | Crie o arquivo de novo com `-Encoding utf8`, como na aula 2 |
+
+A terceira mensagem é uma boa notícia: quem está respondendo já é o **Python**.
+
+# Agora é com você
+
+## Desafio
+
+1. Crie a pasta `01-oficial` em `python-labs` e copie o `hello.py` para ela.
+2. Execute a cópia usando o **caminho absoluto** do Python que você instalou, e não só o nome dele.
+3. Entre na pasta pessoal e execute o mesmo arquivo **sem** voltar para `01-oficial`.
+4. Explique ao colega: o que mudou entre os passos 2 e 3, o interpretador ou o caminho do arquivo?
+
+[No PowerShell, comece com `&` se o caminho estiver entre aspas.]{style="font-size:0.8em"}
+
+## Antes de sair, responda
+
+- Quantos Pythons há no seu computador? Qual responde primeiro?
+- Para que serve o `PATH`?
+- O que muda quando o *prompt* é `>>>`?
+- As linhas de hoje estão no seu **diário de ambientes**?
+
+Na próxima aula: um editor de verdade para escrever, executar e depurar.

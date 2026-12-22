@@ -11,6 +11,13 @@ As instruções de instalação mudam com frequência. Por isso, a referência p
 - [Python no Windows](https://docs.python.org/pt-br/3/using/windows.html), [no macOS](https://docs.python.org/pt-br/3/using/mac.html) e [no Linux](https://docs.python.org/pt-br/3/using/unix.html)
 - [Homebrew](https://brew.sh/) (macOS) e a [fórmula do Python 3.13](https://formulae.brew.sh/formula/python@3.13)
 
+## Terminal e editores
+
+- [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), do Ubuntu; quase tudo vale para o macOS
+- [Arquivos e pastas no PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/samples/working-with-files-and-folders)
+- [Python no VS Code](https://code.visualstudio.com/docs/python/python-tutorial) e [depuração no VS Code](https://code.visualstudio.com/docs/debugtest/debugging)
+- [Primeiro projeto no PyCharm](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html)
+
 ## Pacotes, versões e ambientes
 
 - [venv](https://docs.python.org/pt-br/3/library/venv.html) e [guia do usuário do pip](https://pip.pypa.io/en/stable/user_guide/)
@@ -22,6 +29,7 @@ As instruções de instalação mudam com frequência. Por isso, a referência p
 
 - [Google Colab](https://colab.research.google.com/) e [perguntas frequentes](https://research.google.com/colaboratory/intl/pt-BR/faq.html)
 - [Projeto Jupyter](https://jupyter.org/)
+- [Notebooks do Kaggle](https://www.kaggle.com/docs/notebooks)
 
 ## Contêineres
 
