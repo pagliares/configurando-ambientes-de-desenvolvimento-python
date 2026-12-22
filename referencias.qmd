@@ -29,6 +29,7 @@ As instruções de instalação mudam com frequência. Por isso, a referência p
 
 - [Google Colab](https://colab.research.google.com/) e [perguntas frequentes](https://research.google.com/colaboratory/intl/pt-BR/faq.html)
 - [Projeto Jupyter](https://jupyter.org/)
+- [Notebooks do Kaggle](https://www.kaggle.com/docs/notebooks)
 
 ## Contêineres
 

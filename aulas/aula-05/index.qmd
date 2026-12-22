@@ -1,0 +1,82 @@
+---
+title: "Aula 5 · Pacotes e ambientes virtuais com venv e pip"
+subtitle: "Semana 3 · 1h40"
+---
+
+Nesta aula você instala o seu primeiro pacote e cria um ambiente separado para cada projeto. O programa ainda é o Olá, Mundo!, agora colorido.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- explicar o que é um pacote e de onde ele vem;
+- dizer por que cada projeto deve ter o seu ambiente;
+- criar e ativar um ambiente virtual, e sair dele;
+- instalar, listar e remover pacotes com o pip;
+- recriar o ambiente em outra pasta a partir do `requirements.txt`.
+
+## Antes da aula
+
+- Tenha o Python instalado (aula 3) e o VS Code funcionando (aula 4).
+- Confira se a pasta `python-labs` tem o `hello.py` e o `onde_estou.py`, da aula 4.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-05-slides.pdf"}
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Pacotes | Biblioteca padrão, PyPI e pip; o erro de um pacote ausente | 15 min |
+| Por que isolar | Dois projetos com versões diferentes; o que é um ambiente virtual | 10 min |
+| Criar e ativar | Criar a `.venv`, ativar, comparar os caminhos e sair | 25 min |
+| Instalar pacotes | `hello_cor.py`, comandos do pip e o interpretador no VS Code | 15 min |
+| Recriar o ambiente | `requirements.txt` e o mesmo ambiente em outra pasta | 15 min |
+| Desafio e fechamento | Troca de projetos com um colega, diário e respostas da aula | 20 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Comandos por sistema
+
+| Para | Windows (PowerShell) | macOS e Linux |
+|---|---|---|
+| Criar o ambiente | `py -V:3.13 -m venv .venv` | `python3 -m venv .venv` |
+| Ativar | `.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| Instalar um pacote | `python -m pip install colorama` | `python -m pip install colorama` |
+| Registrar os pacotes | `python -m pip freeze > requirements.txt` | `python -m pip freeze > requirements.txt` |
+| Sair | `deactivate` | `deactivate` |
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| O PowerShell diz que a execução de *scripts* foi desabilitada | Execute `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` e ative de novo |
+| No Ubuntu ou no Debian, o `venv` falha dizendo que falta o `ensurepip` | Execute `sudo apt install python3-venv` e crie o ambiente outra vez |
+| Aparece `externally-managed-environment` | O ambiente não está ativo. Ative-o e repita o comando |
+| Aparece `ModuleNotFoundError` depois de instalar o pacote | Confira se o `(.venv)` está no terminal. No VS Code, escolha o Python da `.venv` |
+| O ambiente parou de funcionar depois que a pasta mudou de nome ou de lugar | Apague a `.venv`, crie outra e instale o `requirements.txt` |
+| O `requirements.txt` parece estranho em outro programa, no Windows | O Windows PowerShell 5.1 grava o arquivo em UTF-16. O pip o lê sem problema. Para outros programas, abra-o no VS Code e salve com a codificação UTF-8 |
+
+## Palavras da aula
+
+Pacote
+: Código pronto, distribuído para ser instalado e usado em outros programas.
+
+PyPI
+: O catálogo público de pacotes de Python, em [pypi.org](https://pypi.org/).
+
+pip
+: O programa que instala, lista e remove pacotes de Python.
+
+Ambiente virtual
+: Pasta com um Python e os pacotes de um único projeto, isolados dos demais.
+
+Dependência
+: Pacote de que um projeto precisa para funcionar.
+
+## Fontes
+
+- Python: [venv, criação de ambientes virtuais](https://docs.python.org/pt-br/3/library/venv.html) e [Python no Windows](https://docs.python.org/pt-br/3/using/windows.html)
+- pip: [guia do usuário](https://pip.pypa.io/en/stable/user_guide/)

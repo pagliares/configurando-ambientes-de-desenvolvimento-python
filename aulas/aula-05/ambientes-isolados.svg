@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e92"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+  </defs>
+  <g text-anchor="middle" font-size="25" font-weight="600" fill="#0a1830"><text x="235" y="30">Tudo no mesmo Python</text><text x="765" y="30">Um ambiente por projeto</text></g>
+  <path d="M500 10V340" stroke="#b9c4d4" stroke-width="2" stroke-dasharray="6 6"/>
+  <g fill="#fff" stroke="#0a1830" stroke-width="2">
+    <rect x="10" y="55" width="210" height="100" rx="12"/><rect x="250" y="55" width="210" height="100" rx="12"/>
+    <rect x="540" y="55" width="210" height="100" rx="12"/><rect x="780" y="55" width="210" height="100" rx="12"/>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="600" fill="#0a1830"><text x="115" y="95">Projeto A</text><text x="355" y="95">Projeto B</text><text x="645" y="95">Projeto A</text><text x="885" y="95">Projeto B</text></g>
+  <g text-anchor="middle" font-size="20" fill="#4a5566"><text x="115" y="130">precisa da versão 1</text><text x="355" y="130">precisa da versão 2</text><text x="645" y="130">precisa da versão 1</text><text x="885" y="130">precisa da versão 2</text></g>
+  <rect x="80" y="235" width="310" height="90" rx="12" fill="#0a1830"/>
+  <g text-anchor="middle"><text x="235" y="272" font-size="23" font-weight="600" fill="#fff">Python do computador</text><text x="235" y="304" font-size="20" fill="#cfdcf0">pacote, versão 2</text></g>
+  <g fill="#0a1830"><rect x="540" y="235" width="210" height="90" rx="12"/><rect x="780" y="235" width="210" height="90" rx="12"/></g>
+  <g text-anchor="middle" font-size="23" fill="#fff" font-family="Consolas, Menlo, monospace"><text x="645" y="272">.venv</text><text x="885" y="272">.venv</text></g>
+  <g text-anchor="middle" font-size="20" fill="#cfdcf0"><text x="645" y="304">pacote, versão 1</text><text x="885" y="304">pacote, versão 2</text></g>
+  <g stroke-width="4" fill="none"><path d="M115 160L165 228" stroke="#c0392b" stroke-dasharray="8 6" marker-end="url(#r)"/><g stroke="#1f9e92"><path d="M355 160L305 228" marker-end="url(#s)"/><path d="M645 160V228" marker-end="url(#s)"/><path d="M885 160V228" marker-end="url(#s)"/></g></g>
+  <g font-size="20" font-weight="600"><text x="118" y="203" text-anchor="end" fill="#c0392b">falha</text><text x="350" y="203" fill="#177a70">funciona</text><text x="664" y="203" fill="#177a70">funciona</text><text x="904" y="203" fill="#177a70">funciona</text></g>
+</svg>

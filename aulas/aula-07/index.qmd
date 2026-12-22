@@ -1,0 +1,71 @@
+---
+title: "Aula 7 · Jupyter local e notebooks na nuvem"
+subtitle: "Semana 4 · 1h40"
+---
+
+Nesta aula você cria um notebook no seu computador e leva o mesmo arquivo para o Colab e para o Kaggle. Assim, dá para ver o que vai junto com o arquivo e o que fica para trás.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- explicar o que é o kernel e onde ele está em cada opção;
+- instalar e abrir o JupyterLab em um ambiente virtual;
+- executar o mesmo notebook no computador e na nuvem;
+- instalar pacotes e guardar arquivos em um notebook na nuvem;
+- escolher entre JupyterLab, Colab e Kaggle conforme a tarefa.
+
+## Antes da aula
+
+- Tenha a sua conta Google e a senha em mãos.
+- Crie uma conta no [Kaggle](https://www.kaggle.com/). Para usar a internet nos notebooks de lá, é preciso confirmar um número de telefone.
+- Revise como criar e ativar uma `.venv` ([aula 5](../aula-05/index.qmd)).
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-07-slides.pdf"}
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Por trás do notebook | Kernel, arquivo `.ipynb` e a família Jupyter | 10 min |
+| JupyterLab | Instalar, abrir, criar `ola.ipynb`, pacotes e ordem das células | 35 min |
+| Colab | O mesmo arquivo na nuvem, versões, arquivos e limites | 15 min |
+| Kaggle | Importar o notebook, internet e pastas | 15 min |
+| Quando usar cada um | Comparação, cuidado com os dados e casos em duplas | 10 min |
+| Desafio e fechamento | Comparar os lugares, diário e respostas da aula | 15 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| `jupyter` não é reconhecido | O ambiente não está ativo. Ative a `.venv` e repita |
+| O navegador não abre | Copie do terminal o endereço completo, que começa com `http://localhost:8888`, inclusive a parte `token` |
+| O endereço usa outro número, como `8889` | É normal: a porta 8888 já estava ocupada, talvez por outro JupyterLab aberto |
+| O `import` falha depois do `%pip install` | Reinicie o kernel e execute tudo de novo |
+| O `%pip install` falha no Kaggle | Ligue a internet nas configurações do notebook. Se a opção não aparecer, confirme o telefone na sua conta |
+| Os arquivos sumiram do Colab | A sessão terminou. Guarde no Drive o que precisa ficar |
+
+## Palavras da aula
+
+Kernel
+: O Python que executa as células de um notebook e guarda as variáveis.
+
+`localhost`
+: O nome que um computador usa para se referir a si mesmo.
+
+Sessão
+: O período em que um computador da nuvem fica reservado para você.
+
+GPU
+: Processador criado para gráficos e muito usado em inteligência artificial.
+
+## Fontes
+
+- Jupyter: [instalação](https://jupyter.org/install) e [como abrir](https://docs.jupyter.org/en/latest/running.html)
+- Colab: [perguntas frequentes](https://research.google.com/colaboratory/intl/pt-BR/faq.html) e [versões do ambiente](https://research.google.com/colaboratory/runtime-version-faq.html)
+- Kaggle: [documentação dos notebooks](https://www.kaggle.com/docs/notebooks)
