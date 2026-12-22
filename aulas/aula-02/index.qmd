@@ -1,0 +1,71 @@
+---
+title: "Aula 2 · Arquivos, pastas e terminal"
+subtitle: "Semana 1 · 1h40"
+---
+
+Nesta aula você aprende a se localizar no computador pelo terminal e cria a pasta do curso, com o `hello.py` dentro. Ainda não é preciso ter o Python instalado.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- dizer o que é um arquivo, uma extensão e uma pasta;
+- ler um caminho e distinguir o absoluto do relativo;
+- abrir o terminal no seu sistema e reconhecer o *prompt*;
+- navegar pelas pastas com `pwd`, `ls` e `cd`;
+- criar a pasta `python-labs` e o arquivo `hello.py` pelo terminal.
+
+## Antes da aula
+
+- Traga o **seu** computador, se puder. A pasta criada hoje será usada até o fim do curso.
+- Se usar um computador do laboratório, leve um pen drive ou guarde uma cópia da pasta ao final.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-02-slides.pdf"}
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Abertura | De onde paramos e o que falta para programar no próprio computador | 5 min |
+| Arquivos e extensões | O que é um arquivo; mostrar as extensões | 10 min |
+| Pastas e caminhos | Árvore de pastas; caminho absoluto e relativo, com atividade em duplas | 20 min |
+| O terminal | Abrir o terminal, reconhecer o *prompt* e dar o primeiro comando | 15 min |
+| Navegar | `ls`, `cd` e a tecla Tab, com um passeio pelo computador | 20 min |
+| A pasta do curso | Criar `python-labs` e o `hello.py` | 15 min |
+| Quando dá errado | Ler as mensagens do terminal; cuidados ao apagar e ao colar | 5 min |
+| Desafio e fechamento | Uma tarefa só com o terminal e as respostas da aula | 10 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| O terminal diz que o comando não existe | Confira a escrita e o espaço depois do comando |
+| O terminal diz que a pasta não existe | Use `pwd` e `ls` para ver onde você está. `cd ~` volta à pasta pessoal |
+| No Windows, `ls` não funciona | Você abriu o Prompt de Comando (cmd). Feche e abra o **PowerShell** |
+| O arquivo se chama `hello.py.txt` | Mostre as extensões, como nos slides, e renomeie o arquivo |
+| O *prompt* não volta, ou aparece só `>` | Faltou fechar as aspas. Aperte **Ctrl+C** e digite de novo |
+
+## Palavras da aula
+
+Arquivo
+: Conteúdo guardado no computador com um nome.
+
+Extensão
+: O fim do nome do arquivo, depois do último ponto. Indica o tipo do conteúdo.
+
+Pasta ou diretório
+: Lugar que guarda arquivos e outras pastas.
+
+Caminho
+: O endereço de um arquivo ou de uma pasta. O absoluto começa do início; o relativo, da pasta atual.
+
+Terminal
+: Programa em que damos ordens ao computador por escrito.
+
+*Prompt*
+: Texto que o terminal mostra quando está pronto para receber um comando.
