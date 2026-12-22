@@ -1,0 +1,421 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 6 · pyenv, uv e conda: quando usar cada um"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# pyenv, uv e conda: quando usar cada um {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 6
+:::
+
+## O que ficou faltando
+
+Na aula passada, criamos um ambiente com venv e pip. Três tarefas ficaram por nossa conta:
+
+- **instalar o Python** antes de tudo, e na versão certa;
+- **lembrar de ativar** o ambiente em cada janela do terminal;
+- **lembrar de atualizar** o `requirements.txt` a cada pacote novo.
+
+As ferramentas de hoje assumem parte desse trabalho. O programa continua o mesmo.
+
+## Quem cuida de quê
+
+| Ferramenta | Versões do Python | Ambientes | Pacotes | Arquivo que registra |
+|---|:-:|:-:|:-:|---|
+| venv e pip | | ✓ | ✓ | `requirements.txt` |
+| pyenv | ✓ | | | `.python-version` |
+| uv | ✓ | ✓ | ✓ | `pyproject.toml` e `uv.lock` |
+| conda | ✓ | ✓ | ✓ | `environment.yml` |
+
+O pyenv **completa** o venv e o pip. O uv e o conda podem **substituir** o conjunto.
+
+## Roteiro da aula
+
+- pyenv: várias versões do Python lado a lado
+- uv: um projeto inteiro com uma só ferramenta
+- conda: Python e outros programas, com o Miniforge
+- Qual usar em cada situação
+
+Enquanto conversamos, **deixe baixando** o instalador do Miniforge: [conda-forge.org/download](https://conda-forge.org/download/).
+
+# pyenv
+
+## Duas versões no mesmo computador
+
+- Um projeto antigo pode pedir o Python 3.12, e o novo, o 3.13.
+- Trocar o Python do computador inteiro por causa de um deles seria um erro.
+- O **pyenv** instala várias versões e escolhe uma **para cada pasta**.
+- Ele funciona no **macOS e no Linux**. No Windows, o caminho é outro, como veremos.
+
+::: {.legenda-figura}
+Fonte: [pyenv no GitHub](https://github.com/pyenv/pyenv).
+:::
+
+## Instalar o pyenv
+
+| Sistema | Comando |
+|---|---|
+| macOS | `brew install pyenv` |
+| Linux | `curl -fsSL https://pyenv.run | bash` |
+
+Prepare esta janela do terminal. No Linux, em geral, troque `zsh` por `bash`:
+
+```bash
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"
+```
+
+O pyenv costuma **compilar** o Python. Instale antes as [dependências de compilação](https://github.com/pyenv/pyenv/wiki#suggested-build-environment).
+
+## Outra versão, só nesta pasta
+
+```bash
+mkdir ~/python-labs/06-pyenv
+cd ~/python-labs/06-pyenv
+cp ../05-venv/onde_estou.py .
+pyenv install 3.12
+pyenv local 3.12
+python onde_estou.py
+```
+
+- `pyenv install` compila e pode levar vários minutos.
+- `pyenv local` escolhe a versão desta pasta.
+- Se o seu Python já é o 3.12, comum no Ubuntu, instale o 3.13.
+
+**Antes de executar:** o que `sys.version` vai mostrar?
+
+## Como o pyenv escolhe
+
+`pyenv local` cria um arquivo chamado `.python-version`, que só contém `3.12`. Ao executar `python`, o pyenv procura, nesta ordem:
+
+1. a versão pedida só para esta janela (`pyenv shell`);
+2. o arquivo `.python-version` da pasta atual ou de uma pasta acima;
+3. a versão padrão do usuário (`pyenv global`);
+4. o Python do sistema.
+
+O pyenv não isola pacotes. Para isso, crie também uma `.venv`.
+
+## E no Windows?
+
+O pyenv **não funciona no Windows**, exceto dentro do WSL. O gerenciador oficial do Python, da aula 3, já instala várias versões:
+
+```powershell
+py install 3.12
+py list
+py -V:3.12 onde_estou.py
+py -V:3.13 onde_estou.py
+```
+
+- `py list` mostra as versões instaladas, e `-V:` escolhe uma delas.
+- Existe o **pyenv-win**, um projeto separado, com comandos parecidos. Para este curso, o `py` basta.
+
+::: {.legenda-figura}
+Fontes: [pyenv](https://github.com/pyenv/pyenv), [Python no Windows](https://docs.python.org/pt-br/3/using/windows.html) e [pyenv-win](https://github.com/pyenv-win/pyenv-win).
+:::
+
+# uv
+
+## Uma ferramenta para o projeto inteiro
+
+O **uv** reúne em um só programa o que fizemos em várias etapas:
+
+- baixa o Python, se faltar;
+- cria a `.venv` e a mantém atualizada;
+- instala os pacotes e **anota sozinho** o que foi instalado.
+
+Funciona do mesmo jeito no Windows, no macOS e no Linux, e é muito rápido.
+
+::: {.legenda-figura}
+Fonte: [uv: trabalhando em projetos](https://docs.astral.sh/uv/guides/projects/).
+:::
+
+## Instalar o uv
+
+| Sistema | Comando |
+|---|---|
+| Windows | `winget install --id=astral-sh.uv -e` |
+| macOS | `brew install uv` |
+| Linux | `curl -LsSf https://astral.sh/uv/install.sh | sh` |
+
+Feche o terminal, abra de novo e confira:
+
+```bash
+uv --version
+```
+
+::: {.legenda-figura}
+Fonte: [instalação do uv](https://docs.astral.sh/uv/getting-started/installation/), que traz outras opções para cada sistema.
+:::
+
+## Criar o projeto
+
+```bash
+mkdir ~/python-labs/06-uv
+cd ~/python-labs/06-uv
+cp ../hello.py .
+cp ../05-venv/onde_estou.py .
+
+uv init --bare --python 3.13
+uv python pin 3.13
+```
+
+- `uv init` transforma a pasta em um projeto. Com `--bare`, ele cria só o `pyproject.toml`.
+- `uv python pin` registra a versão do Python no arquivo `.python-version`.
+
+## Executar, sem ativar nada
+
+```bash
+uv run hello.py
+uv run onde_estou.py
+```
+
+```
+Creating virtual environment at: .venv
+Olá, Mundo!
+```
+
+- `uv run` confere o ambiente e só então executa o programa.
+- Na primeira vez, ele cria a `.venv` e baixa o Python, se for preciso.
+
+**Compare:** o caminho mostrado pelo `onde_estou.py` se parece com o da aula 5?
+
+## Acrescentar um pacote
+
+```bash
+cp ../05-venv/hello_cor.py .
+uv add colorama
+uv run hello_cor.py
+```
+
+O `pyproject.toml` ganhou uma linha, sem que ninguém precisasse lembrar dela:
+
+```toml
+dependencies = [
+    "colorama>=0.4.6",
+]
+```
+
+Para remover um pacote, o comando é `uv remove colorama`.
+
+## Três arquivos, três papéis
+
+| Arquivo | O que diz | Quem escreve |
+|---|---|---|
+| `pyproject.toml` | O que o projeto **pede**: colorama 0.4.6 ou mais novo | Você, ou o `uv add` |
+| `uv.lock` | O que foi **instalado de fato**: as versões exatas de tudo | Só o uv |
+| `.python-version` | A versão do Python | O `uv python pin` |
+
+: {tbl-colwidths="[25,48,27]"}
+
+Os três vão para o colega. A `.venv`, como antes, não vai.
+
+## Apague e recrie
+
+Confira com `pwd` se você está na pasta `06-uv` e apague **apenas** a `.venv`:
+
+```bash
+rm -r .venv
+uv run hello_cor.py
+```
+
+- O ambiente volta em segundos, igual ao que era.
+- É isso que o colega faz ao receber o projeto: `uv run`, e pronto.
+
+O `rm -r` apaga a pasta sem passar pela lixeira. Leia o comando duas vezes antes de apertar Enter.
+
+## O mesmo trabalho, lado a lado
+
+| Para | Com venv e pip | Com uv |
+|---|---|---|
+| Criar o ambiente | `python3 -m venv .venv` | `uv init --bare`, uma vez |
+| Ativar | `source .venv/bin/activate` | Não precisa |
+| Instalar | `python -m pip install colorama` | `uv add colorama` |
+| Registrar | `python -m pip freeze > requirements.txt` | Automático |
+| Executar | `python hello_cor.py` | `uv run hello_cor.py` |
+
+: {tbl-colwidths="[13,54,33]"}
+
+O que você aprendeu na aula 5 continua valendo: o uv usa **os mesmos conceitos**.
+
+# conda
+
+## Nem tudo é Python
+
+- Alguns pacotes dependem de programas escritos em outras linguagens, como C, Fortran ou R.
+- O **conda** instala pacotes de Python e também esses outros programas.
+- O próprio Python é um pacote do conda. Cada ambiente tem o seu.
+- Por isso, ele é comum em ciência de dados e na pesquisa.
+
+Os pacotes vêm de **canais**. O maior canal comunitário é o **conda-forge**.
+
+## Três instaladores, o mesmo conda
+
+| Instalador | O que traz | De onde baixa pacotes |
+|---|---|---|
+| **Miniforge** | Só o essencial | conda-forge, da comunidade |
+| Miniconda | Só o essencial | Repositório da empresa Anaconda |
+| Anaconda | Centenas de pacotes prontos | Repositório da empresa Anaconda |
+
+- Usaremos o **Miniforge**, que é leve e aberto.
+- O repositório da Anaconda tem [termos de uso](https://www.anaconda.com/legal/terms/terms-of-service) próprios. A [página da aula](index.qmd#leitura-opcional-miniconda-e-anaconda) resume quando ele é gratuito.
+
+## Instalar o Miniforge
+
+**Windows:** execute o instalador `.exe` e aceite as opções sugeridas. Depois, abra o **Miniforge Prompt** no menu Iniciar.
+
+**macOS e Linux:** execute no terminal o arquivo `.sh` que você baixou:
+
+```bash
+bash ~/Downloads/Miniforge3-*.sh
+```
+
+Quando ele perguntar se deve inicializar o conda, responda **no**. Assim, ele não interfere nas outras ferramentas. Para usá-lo, carregue-o em cada janela:
+
+```bash
+source ~/miniforge3/etc/profile.d/conda.sh
+```
+
+::: {.legenda-figura}
+Fonte: [Miniforge no GitHub](https://github.com/conda-forge/miniforge).
+:::
+
+## Prepare a pasta
+
+No terminal de sempre (no Windows, o PowerShell):
+
+```bash
+mkdir ~/python-labs/06-conda
+cd ~/python-labs/06-conda
+cp ../05-venv/onde_estou.py .
+cp ../05-venv/hello_cor.py .
+```
+
+**No Windows**, vá agora ao **Miniforge Prompt** e entre na mesma pasta:
+
+```
+cd %USERPROFILE%\python-labs\06-conda
+```
+
+O Miniforge Prompt não é o PowerShell: `cp` e `~` não funcionam nele.
+
+## Criar e usar o ambiente
+
+```bash
+conda create -n hello-conda python=3.13
+conda activate hello-conda
+python onde_estou.py
+```
+
+- `-n` dá um **nome** ao ambiente. Confirme com `y` quando ele perguntar.
+- O ambiente **não fica na pasta do projeto**, e sim na do Miniforge, em `envs`.
+
+```
+Versão do Python: 3.13.18 | packaged by conda-forge | ...
+Onde o Python está: .../miniforge3/envs/hello-conda/bin/python
+```
+
+O `sys.version` conta até quem preparou este Python.
+
+## Pacotes e registro
+
+```bash
+conda install colorama
+python hello_cor.py
+conda env export --from-history --file environment.yml
+conda deactivate
+```
+
+- `--from-history` registra só o que você pediu, e não cada dependência.
+- O arquivo serve para recriar o ambiente. Aqui, com outro nome:
+
+```bash
+conda env create -n copia -f environment.yml
+```
+
+Para listar os ambientes, use `conda env list`. Para apagar este, `conda remove -n copia --all`.
+
+## Dois cuidados com o conda
+
+**Não instale nada no ambiente `base`.** Ele é o do próprio conda. Crie um ambiente para cada projeto.
+
+**Evite misturar conda e pip.** Se um pacote só existir no PyPI:
+
+1. use um ambiente separado;
+2. instale primeiro tudo o que vier do conda;
+3. use o pip por último.
+
+::: {.legenda-figura}
+Fonte: [conda: gerenciamento de ambientes](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html).
+:::
+
+# Qual usar?
+
+## Um caminho para decidir
+
+![](qual-ferramenta.svg){fig-alt="Três perguntas em sequência. Primeira: a equipe ou a disciplina já usa uma ferramenta? Se sim, use a mesma. Se não, segunda pergunta: precisa de programas que não são Python? Se sim, use conda com Miniforge. Se não, terceira pergunta: pode instalar uma ferramenta nova? Se sim, use uv. Se não, use venv e pip." width="100%"}
+
+O pyenv entra quando você quer manter o venv e o pip, mas precisa de **outra versão do Python**.
+
+## Vantagens e limites
+
+| Ferramenta | A favor | Contra |
+|---|---|---|
+| venv e pip | Já vêm com o Python e estão em todo lugar | Mais passos manuais |
+| pyenv | Troca de versão por pasta | Compila o Python; não funciona no Windows |
+| uv | Rápido, registra tudo sozinho | Mais uma ferramenta para instalar |
+| conda | Instala também o que não é Python | Ocupa mais espaço; mistura mal com o pip |
+
+: {tbl-colwidths="[16,42,42]"}
+
+Não existe a melhor de todas. Existe a que **resolve o problema do projeto**.
+
+## Em trios: qual você indicaria?
+
+1. Uma pesquisa que usa Python, R e uma biblioteca em C.
+2. Um projeto pessoal que começa hoje e irá para colegas.
+3. Um computador com Python que não aceita outros programas.
+4. Um sistema antigo, preso ao Python 3.12, em uma equipe que já usa venv e pip.
+
+Para cada caso, escrevam **uma frase** que justifique a escolha.
+
+[8 minutos]{style="color:#1f9e92;font-weight:600"}
+
+# Agora é com você
+
+## No diário de ambientes
+
+Acrescente uma linha para cada ferramenta que você executou:
+
+| Estratégia | Versão | Onde o Python está | Como recriar |
+|---|---|---|---|
+| pyenv ou `py` | | | `.python-version` ou `-V:` |
+| uv | | | `pyproject.toml` e `uv.lock` |
+| conda | | | `environment.yml` |
+
+Ao lado da tabela, escreva qual você escolheria para o seu próximo projeto e **por quê**.
+
+## Antes de sair, responda
+
+- O que o **pyenv** faz que o venv não faz?
+- Qual é a diferença entre o `pyproject.toml` e o `uv.lock`?
+- Quando o **conda** vale mais a pena que o uv?
+- Quantos Pythons há agora no seu computador? Isso é um problema?
+
+Na próxima aula: Jupyter no seu computador e notebooks na nuvem.

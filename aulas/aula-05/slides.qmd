@@ -1,0 +1,389 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 5 · Pacotes e ambientes virtuais com venv e pip"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Pacotes e ambientes virtuais com venv e pip {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 5
+:::
+
+## Hoje o programa ganha cor
+
+```python
+from colorama import Fore, just_fix_windows_console
+
+just_fix_windows_console()
+print(Fore.GREEN + "Olá, Mundo!" + Fore.RESET)
+```
+
+- É o mesmo Olá, Mundo!, agora em verde.
+- A cor vem do `colorama`, um código que **não vem com o Python**.
+- Para usá-lo sem bagunçar o computador, vamos criar um **ambiente só para este projeto**.
+
+## Roteiro da aula
+
+- Pacotes: código que outras pessoas já escreveram
+- Por que isolar os projetos
+- Criar, ativar e sair de um ambiente virtual
+- Instalar pacotes com o pip
+- Recriar o ambiente em outra pasta
+
+# Pacotes
+
+## Ninguém escreve tudo sozinho
+
+- Uma **biblioteca** é um código pronto que usamos em nossos programas com `import`.
+- A **biblioteca padrão** já vem com o Python. É o caso do `sys`, do nosso `onde_estou.py`.
+- As outras são distribuídas como **pacotes**, que precisamos instalar.
+
+| Preciso de | De onde vem |
+|---|---|
+| `import sys` | Vem com o Python |
+| `import colorama` | É um pacote, instalado à parte |
+
+## PyPI e pip
+
+- O **PyPI** ([pypi.org](https://pypi.org/)) é o catálogo público de pacotes de Python. Qualquer pessoa pode publicar nele.
+- O **pip** é o programa que baixa um pacote do PyPI e o instala.
+
+É parecido com uma loja de aplicativos: o PyPI é a loja, e o pip é o botão de instalar.
+
+**Cuidado:** confira o nome do pacote antes de instalar. Há pacotes maliciosos com nomes quase iguais aos famosos.
+
+## Sem o pacote, o programa para
+
+Se executarmos o programa colorido agora, o resultado é um erro:
+
+```
+ModuleNotFoundError: No module named 'colorama'
+```
+
+- Leia a última linha: o Python não encontrou um módulo chamado `colorama`.
+- O programa está certo. O que falta está **no ambiente**.
+
+## Por que não instalar direto?
+
+No Linux e no Python do Homebrew, a instalação direta costuma ser recusada:
+
+```
+error: externally-managed-environment
+
+× This environment is externally managed
+```
+
+- Esse Python pertence ao sistema, e outros programas dependem dele.
+- A própria mensagem sugere a saída: **crie um ambiente virtual**.
+- A opção `--break-system-packages` força a instalação. Como o nome avisa, ela pode quebrar o sistema. **Não use.**
+
+# Por que isolar os projetos
+
+## Dois projetos, uma versão de cada vez
+
+![](ambientes-isolados.svg){fig-alt="À esquerda, sem isolamento: os projetos A e B usam o mesmo Python, em que só cabe uma versão do pacote; o projeto A precisa da versão 1 e deixa de funcionar porque está instalada a versão 2. À direita, com ambientes: cada projeto tem a sua pasta .venv, com a versão de que precisa, e os dois funcionam." width="100%"}
+
+Um Python guarda **uma versão** de cada pacote. Com um ambiente por projeto, ninguém atrapalha ninguém.
+
+## O que é um ambiente virtual
+
+- É uma **pasta**, em geral chamada `.venv`, dentro da pasta do projeto.
+- Ela usa um Python que já está instalado e guarda os pacotes só daquele projeto.
+- É **descartável**: podemos apagar e criar de novo a qualquer momento.
+- Por isso, o seu código fica **fora** da `.venv`, ao lado dela.
+
+Quem cria o ambiente é o `venv`, um módulo que já vem com o Python.
+
+::: {.legenda-figura}
+Fonte: [documentação do venv](https://docs.python.org/pt-br/3/library/venv.html).
+:::
+
+# Criar e ativar
+
+## 1. Prepare a pasta do projeto
+
+No terminal (no Windows, o PowerShell):
+
+```bash
+cd ~/python-labs
+mkdir 05-venv
+cd 05-venv
+cp ../hello.py .
+cp ../onde_estou.py .
+```
+
+- Estes comandos são iguais no Windows, no macOS e no Linux.
+- `..` é a pasta de cima, e o ponto final é a pasta atual.
+- O `onde_estou.py` é o programa que você escreveu na aula 4.
+
+## O programa das duas perguntas
+
+Relembrando o `onde_estou.py`. Se você não o tem, crie-o no VS Code:
+
+```python
+import sys
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+```
+
+Execute com o Python de sempre e **anote o caminho que aparecer**. Vamos compará-lo daqui a pouco.
+
+## 2. Crie o ambiente
+
+| Sistema | Comando |
+|---|---|
+| Windows | `py -V:3.13 -m venv .venv` |
+| macOS e Linux | `python3 -m venv .venv` |
+
+- `-m venv` pede ao Python que execute o módulo `venv`.
+- `.venv` é o nome da pasta que será criada. O ponto inicial a deixa oculta no macOS e no Linux.
+- O comando não mostra nada quando dá certo.
+
+No Ubuntu e no Debian, se faltar o módulo, instale-o com `sudo apt install python3-venv`.
+
+## 3. Ative o ambiente
+
+| Sistema | Comando |
+|---|---|
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| macOS e Linux | `source .venv/bin/activate` |
+
+O nome do ambiente aparece no começo da linha do terminal:
+
+```
+(.venv) ana@notebook:~/python-labs/05-venv$
+```
+
+A ativação vale só para **esta janela** do terminal. Em uma janela nova, ative outra vez.
+
+## Se o PowerShell recusar
+
+O Windows pode impedir a execução de *scripts*. Libere para o seu usuário, uma única vez:
+
+```powershell
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+- `RemoteSigned` aceita os *scripts* criados no seu computador e exige assinatura dos que vêm da internet.
+- `CurrentUser` muda a regra só para você, sem precisar de administrador.
+
+Depois, repita o comando de ativação.
+
+::: {.legenda-figura}
+Fonte: [documentação do venv](https://docs.python.org/pt-br/3/library/venv.html), nota sobre o Windows.
+:::
+
+## 4. Quem executa o programa agora?
+
+```bash
+python hello.py
+python onde_estou.py
+```
+
+**Antes de executar:** o que muda na versão? E no caminho?
+
+. . .
+
+- A **versão** é a mesma: o ambiente usa o Python que o criou.
+- O **caminho** agora termina em `.venv/bin/python` ou `.venv\Scripts\python.exe`.
+
+Com o ambiente ativo, o comando é `python` nos três sistemas.
+
+## O que a ativação faz
+
+- Ela põe a pasta da `.venv` no começo do **PATH**, a lista de lugares em que o terminal procura os programas.
+- Assim, `python` passa a ser o do ambiente. Nada mais muda no computador.
+- Também dá para chamar esse Python pelo caminho, sem ativar:
+
+| Sistema | Comando |
+|---|---|
+| Windows | `.venv\Scripts\python hello.py` |
+| macOS e Linux | `.venv/bin/python hello.py` |
+
+## 5. Saia do ambiente
+
+```bash
+deactivate
+```
+
+- O `(.venv)` some, e o terminal volta ao Python de antes.
+- A pasta `.venv` continua lá, pronta para ser ativada de novo.
+
+**Experimente:** saia, execute o `onde_estou.py` com o Python de sempre e compare com o que você anotou. Depois, ative o ambiente outra vez.
+
+# Instalar pacotes com o pip
+
+## Instale o colorama
+
+Com o ambiente **ativo**:
+
+```bash
+python -m pip install colorama
+```
+
+```
+Successfully installed colorama-0.4.6
+```
+
+Salve o programa colorido do início da aula como `hello_cor.py`, na pasta `05-venv`, e execute:
+
+```bash
+python hello_cor.py
+```
+
+## Por que `python -m pip`?
+
+- Um computador pode ter vários Pythons, e **cada um tem o seu pip**.
+- `python -m pip` usa o pip **deste** Python, que é o do ambiente ativo.
+- Só `pip install` também funciona, mas pode instalar em outro lugar se o ambiente não estiver ativo.
+
+Na dúvida, pergunte onde ele está:
+
+```bash
+python -m pip --version
+```
+
+## Os comandos do dia a dia
+
+| Para | Comando |
+|---|---|
+| Ver o que está instalado | `python -m pip list` |
+| Ver detalhes de um pacote | `python -m pip show colorama` |
+| Instalar uma versão exata | `python -m pip install colorama==0.4.6` |
+| Remover | `python -m pip uninstall colorama` |
+
+Se o pip avisar que há uma versão nova dele mesmo (*new release of pip*), não é um erro. Você pode ignorar.
+
+::: {.legenda-figura}
+Fonte: [guia do usuário do pip](https://pip.pypa.io/en/stable/user_guide/).
+:::
+
+## O VS Code também precisa saber
+
+- O editor pode estar usando outro Python. Nesse caso, o `import` falha nele e funciona no terminal.
+- Abra a **Command Palette** (Ctrl+Shift+P, ou Cmd+Shift+P no macOS).
+- Escolha **Python: Select Interpreter** e, na lista, o Python da pasta `.venv`.
+
+É a mesma escolha de interpretador da aula 4, agora com o ambiente do projeto.
+
+# Recriar o ambiente em outra pasta
+
+## A lista de compras do projeto
+
+```bash
+python -m pip freeze > requirements.txt
+```
+
+- `pip freeze` lista os pacotes instalados, com a versão exata.
+- O sinal `>` guarda o resultado em um arquivo, em vez de mostrá-lo na tela.
+
+O `requirements.txt` fica assim:
+
+```
+colorama==0.4.6
+```
+
+Com ele, qualquer pessoa instala **os mesmos pacotes, nas mesmas versões**.
+
+## Outra pasta, o mesmo ambiente
+
+Saia do ambiente (`deactivate`) e prepare a cópia, **sem levar a `.venv`**:
+
+```bash
+mkdir ../05-venv-copia
+cp hello_cor.py ../05-venv-copia
+cp requirements.txt ../05-venv-copia
+cd ../05-venv-copia
+```
+
+Crie e ative um ambiente novo, como nos passos 2 e 3. Depois:
+
+```bash
+python -m pip install -r requirements.txt
+python hello_cor.py
+```
+
+A letra `r` vem de *requirements*: “instale o que está neste arquivo”.
+
+## Por que não copiar a `.venv`?
+
+- Ela guarda **caminhos completos** do seu computador. Em outra pasta, eles apontam para o lugar errado.
+- O mesmo acontece se você **renomear** a pasta do projeto.
+- A solução é sempre a mesma: apague a `.venv` e crie outra.
+
+| Compartilhe | Não compartilhe |
+|---|---|
+| O código (`.py`) | A pasta `.venv` |
+| O `requirements.txt` | |
+
+## O que o requirements.txt não diz
+
+- Ele registra os pacotes, mas **não a versão do Python**.
+- Se o colega usar outra versão, o resultado pode ser diferente.
+- Por enquanto, escreva a versão nas instruções do projeto: “use o Python 3.13”.
+
+Na próxima aula, veremos ferramentas que cuidam também disso.
+
+## Deu errado? Comece por aqui
+
+| Mensagem ou sintoma | Causa provável |
+|---|---|
+| `ModuleNotFoundError` depois de instalar | O ambiente não está ativo, ou o editor usa outro Python |
+| `externally-managed-environment` | Você está fora do ambiente |
+| A ativação é bloqueada no Windows | Falta o `Set-ExecutionPolicy` |
+| O ambiente parou depois de renomear a pasta | Recrie a `.venv` |
+
+Primeira pergunta, sempre: **o `(.venv)` está aparecendo no terminal?**
+
+# Agora é com você
+
+## Desafio
+
+1. Crie a pasta `05-desafio`, com um ambiente próprio.
+2. Instale o pacote `cowsay` e execute este programa:
+
+```python
+import cowsay
+
+cowsay.cow("Olá, Mundo!")
+```
+
+3. Gere o `requirements.txt` e troque os arquivos com um colega.
+4. Recrie o ambiente do colega e execute o programa dele.
+
+**Para conversar:** o `colorama` está instalado neste ambiente? Por quê?
+
+## No diário de ambientes
+
+Acrescente uma linha para a estratégia de hoje:
+
+| Estratégia | Versão | Onde o Python está | Como recriar |
+|---|---|---|---|
+| venv e pip | | | `requirements.txt` |
+
+Compare o caminho com o da aula 3: o programa é o mesmo, mas o Python está dentro da pasta do projeto.
+
+## Antes de sair, responda
+
+- Qual é a diferença entre o **PyPI** e o **pip**?
+- Por que usar **um ambiente por projeto**?
+- Como você sabe se um ambiente está **ativo**?
+- O que vai para o colega: a `.venv` ou o `requirements.txt`?
+
+Na próxima aula: pyenv, uv e conda.

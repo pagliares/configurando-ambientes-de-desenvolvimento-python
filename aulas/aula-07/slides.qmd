@@ -1,0 +1,354 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 7 · Jupyter local e notebooks na nuvem"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# Jupyter local e notebooks na nuvem {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 7
+:::
+
+## De volta aos notebooks
+
+- Na aula 1, você usou um notebook no Colab, sem instalar nada.
+- Desde então, instalou o Python, aprendeu a usar o terminal e criou ambientes.
+- Hoje juntamos as duas pontas: **o mesmo notebook** vai rodar em três lugares.
+
+| Lugar | Quem executa o código |
+|---|---|
+| JupyterLab | O seu computador |
+| Google Colab | Um computador do Google |
+| Kaggle | Um computador do Kaggle |
+
+## Roteiro da aula
+
+- O que há por trás de um notebook
+- JupyterLab no seu computador
+- O mesmo notebook no Colab
+- O mesmo notebook no Kaggle
+- Quando usar cada um
+
+# O que há por trás de um notebook
+
+## A página e o kernel
+
+![](jupyter-local.svg){fig-alt="Dentro de uma caixa que representa o seu computador, duas partes trocam informações. À esquerda, o navegador, em que você escreve as células e vê os resultados. À direita, o kernel, que é o Python do ambiente .venv e executa as células. As células vão e os resultados voltam, sem passar pela internet." width="100%"}
+
+- O **kernel** é o Python que executa as células e guarda as variáveis.
+- No Colab, o kernel está em um computador do Google. No JupyterLab, está **no seu**.
+
+## O arquivo `.ipynb`
+
+- Um notebook é um arquivo com o nome terminado em `.ipynb`.
+- Ele guarda os textos, o código e **os resultados da última execução**.
+- Ele **não guarda** as variáveis, os pacotes nem o Python.
+
+Por isso o mesmo arquivo abre em lugares diferentes. E, pelo mesmo motivo, pode falhar em um deles: **o ambiente não vai junto**.
+
+## Jupyter, JupyterLab, Colab
+
+- O **Jupyter** é o projeto aberto que criou os notebooks e o formato `.ipynb`.
+- O **JupyterLab** é o programa do Jupyter para editar notebooks no seu computador.
+- O **Colab** e o **Kaggle** são serviços de internet que usam o mesmo formato.
+
+::: {.legenda-figura}
+Fontes: [Projeto Jupyter](https://jupyter.org/) e [perguntas frequentes do Colab](https://research.google.com/colaboratory/intl/pt-BR/faq.html).
+:::
+
+# JupyterLab no seu computador
+
+## 1. Crie o ambiente
+
+```bash
+mkdir ~/python-labs/07-jupyter
+cd ~/python-labs/07-jupyter
+```
+
+Crie e ative a `.venv`, como na aula 5:
+
+| Sistema | Criar | Ativar |
+|---|---|---|
+| Windows | `py -V:3.13 -m venv .venv` | `.venv\Scripts\Activate.ps1` |
+| macOS e Linux | `python3 -m venv .venv` | `source .venv/bin/activate` |
+
+O JupyterLab também é um pacote. Ele traz muitas dependências, então a `.venv` vai ficar grande, com cerca de 200 MB.
+
+## 2. Instale e abra
+
+Com o ambiente **ativo**:
+
+```bash
+python -m pip install jupyterlab
+jupyter lab
+```
+
+- O navegador abre sozinho, em um endereço que começa com `http://localhost:8888`.
+- **`localhost` é o seu próprio computador.** A página está no navegador, mas não na internet.
+- Se ele não abrir, copie o endereço que aparece no terminal.
+
+::: {.legenda-figura}
+Fonte: [instalação do Jupyter](https://jupyter.org/install).
+:::
+
+## O terminal fica ocupado
+
+- Enquanto o JupyterLab estiver aberto, **não feche o terminal**: é ali que ele funciona.
+- Para usar outros comandos, abra uma segunda janela do terminal.
+- Para encerrar, salve o notebook e aperte **Ctrl+C** no terminal. Confirme com `y`, se ele perguntar.
+
+Fechar só a aba do navegador não encerra o programa.
+
+## 3. Crie o notebook da aula
+
+1. Na tela inicial, em **Notebook**, clique em **Python 3 (ipykernel)**.
+2. No painel de arquivos, à esquerda, clique com o botão direito no arquivo e escolha **Rename**. Dê o nome `ola.ipynb`.
+3. Escreva e execute a primeira célula, com **Shift+Enter**:
+
+```python
+print("Olá, Mundo!")
+```
+
+O arquivo está na pasta `07-jupyter`. Confira com `ls` em outro terminal.
+
+## 4. Onde o meu programa rodou?
+
+Na segunda célula, as perguntas de sempre:
+
+```python
+import sys
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+```
+
+**Antes de executar:** o caminho será o do Python da aula 3 ou o da `.venv`?
+
+. . .
+
+É o da `.venv`, porque o JupyterLab foi instalado e aberto **dentro dela**.
+
+## 5. Instale um pacote pelo notebook
+
+Terceira e quarta células:
+
+```python
+%pip install colorama
+```
+
+```python
+from colorama import Fore
+
+print(Fore.GREEN + "Olá, Mundo!" + Fore.RESET)
+```
+
+- `%pip` instala no ambiente **do kernel deste notebook**.
+- Se o pacote já tinha sido importado antes, reinicie o kernel para usar a versão nova.
+- Deixar o `%pip` no começo ajuda quem for abrir o notebook em outro lugar.
+
+## A armadilha da ordem
+
+:::: {.columns}
+::: {.column width="50%"}
+Célula A
+
+```python
+nome = "Ana"
+```
+:::
+::: {.column width="50%"}
+Célula B
+
+```python
+print("Olá,", nome)
+```
+:::
+::::
+
+1. Execute A e depois B. Funciona.
+2. **Apague a célula A** e execute B de novo. O que acontece?
+
+. . .
+
+Ainda funciona, porque a variável continua na memória do kernel. Quem receber o arquivo, porém, verá um `NameError`.
+
+## O teste que vale
+
+Antes de entregar ou compartilhar um notebook, reinicie o kernel e execute tudo de cima para baixo:
+
+| Onde | Menu |
+|---|---|
+| JupyterLab | **Kernel → Restart Kernel and Run All Cells** |
+| Colab | **Ambiente de execução → Reiniciar sessão e executar tudo** |
+
+Se tudo passar sem erro, o notebook não depende de nada que ficou só na memória.
+
+Apague as células A e B, faça esse teste no `ola.ipynb` e salve com **Ctrl+S** (Cmd+S no macOS).
+
+# O mesmo notebook no Colab
+
+## Leve o arquivo para a nuvem
+
+1. Abra o [Colab](https://colab.research.google.com/) e entre com a sua conta Google.
+2. Use **Arquivo → Fazer upload de notebook** e escolha o `ola.ipynb`.
+3. Antes de executar, olhe os resultados. Eles são **do seu computador**: vieram salvos no arquivo.
+4. Execute tudo de novo e compare.
+
+**Observe:** o que mudou na versão do Python? E no caminho?
+
+## O computador do Colab
+
+- Ele já vem com muitos pacotes de ciência de dados instalados.
+- A versão do Python é escolhida pelo Colab e **muda algumas vezes por ano**.
+- Para repetir um resultado antigo, dá para escolher uma versão anterior em **Ambiente de execução → Alterar o tipo de ambiente de execução**. Cada uma fica disponível por um ano.
+
+| Versão do ambiente | Python |
+|---|:-:|
+| 2026.07 | 3.12.13 |
+| 2026.10 | 3.13.18 |
+
+::: {.legenda-figura}
+Fonte: [versões do ambiente do Colab](https://research.google.com/colaboratory/runtime-version-faq.html), consultada em dezembro de 2026.
+:::
+
+## Os arquivos somem
+
+- O notebook fica no seu Google Drive. Os arquivos que ele cria ficam **no computador emprestado** e somem com ele.
+- Os pacotes instalados com `%pip` também somem. Execute a célula outra vez.
+- Para guardar arquivos, conecte o seu Drive:
+
+```python
+from google.colab import drive
+
+drive.mount("/content/drive")
+```
+
+O Colab pede a sua autorização. Conceda-a apenas em notebooks **em que você confia**.
+
+## Os limites do plano gratuito
+
+- Uma sessão dura **no máximo 12 horas** e termina antes se ficar parada.
+- Os recursos **não são garantidos**, e os limites mudam sem aviso.
+- As GPUs, usadas em inteligência artificial, têm acesso bastante restrito.
+
+Para as atividades deste curso, o plano gratuito é suficiente.
+
+::: {.legenda-figura}
+Fonte: [perguntas frequentes do Colab](https://research.google.com/colaboratory/intl/pt-BR/faq.html), consultadas em dezembro de 2026.
+:::
+
+# O mesmo notebook no Kaggle
+
+## O que é o Kaggle
+
+- É uma comunidade de ciência de dados, com competições, cursos e **conjuntos de dados** públicos.
+- Ele oferece notebooks gratuitos no navegador, como o Colab.
+- A diferença principal é a proximidade com os dados: você acrescenta um conjunto do site ao notebook com poucos cliques.
+
+Para usá-lo, crie uma conta em [kaggle.com](https://www.kaggle.com/).
+
+## Importe o notebook
+
+1. Em **Create → New Notebook**, abra um notebook novo.
+2. Use **File → Import Notebook** e escolha o `ola.ipynb`.
+3. Execute as células e anote a versão e o caminho.
+
+Se o `%pip install` falhar, o notebook está **sem internet**. Procure a opção de internet nas configurações, à direita. Para liberá-la, o Kaggle pede que você **confirme um número de telefone**.
+
+::: {.legenda-figura}
+Documentação: [notebooks do Kaggle](https://www.kaggle.com/docs/notebooks). Os menus podem mudar.
+:::
+
+## Arquivos no Kaggle
+
+| Pasta | Para que serve |
+|---|---|
+| `/kaggle/input` | Os dados que você acrescentou. Só leitura |
+| `/kaggle/working` | Os arquivos que o seu notebook cria |
+
+- O botão **Save Version** guarda uma versão do notebook. Com **Save & Run All**, ele executa tudo do início e guarda também os arquivos criados.
+- É o mesmo teste de reiniciar e executar tudo, feito pelo próprio site.
+- Há limites de tempo e de uso de GPU. Consulte a documentação antes de um trabalho longo.
+
+# Quando usar cada um
+
+## Vantagens e limites
+
+| | JupyterLab | Colab | Kaggle |
+|---|---|---|---|
+| Instalar algo | Sim | Não | Não |
+| Funciona sem internet | Sim | Não | Não |
+| Quem escolhe a versão do Python | Você | O Colab | O Kaggle |
+| Onde fica o notebook | No seu disco | No Google Drive | No Kaggle |
+| Arquivos criados | Ficam | Somem, se não forem para o Drive | Ficam, se você salvar a versão |
+| Bom para | Projetos longos, dados privados | Aulas, trabalho em grupo | Explorar dados públicos |
+
+## Antes de enviar dados para a nuvem
+
+- Um arquivo enviado passa a estar **no computador de outra empresa**.
+- Dados pessoais, de alunos, de pacientes ou de pesquisa sigilosa exigem cuidado: há regras, como a **LGPD**, e às vezes contratos.
+- Senhas e chaves de acesso nunca devem ficar escritas em uma célula. Quem recebe o notebook as vê.
+
+Na dúvida, trabalhe **no seu computador** e pergunte ao responsável pelos dados.
+
+## Em duplas: onde você faria?
+
+1. Um trabalho em grupo, com pessoas que usam computadores diferentes.
+2. Uma análise das notas dos alunos de uma escola.
+3. Um primeiro contato com um conjunto de dados público do Kaggle.
+4. Um estudo durante uma viagem, sem internet.
+
+Digam **qual vantagem** pesou na escolha.
+
+[5 minutos]{style="color:#1f9e92;font-weight:600"}
+
+# Agora é com você
+
+## Desafio
+
+1. No JupyterLab, acrescente ao `ola.ipynb` uma célula de texto com o seu nome e o objetivo do notebook.
+2. Acrescente uma célula que diga em que lugar ele está rodando:
+
+```python
+import platform
+
+print("Sistema:", platform.system())
+print("Nome do computador:", platform.node())
+```
+
+3. Reinicie, execute tudo e repita no Colab ou no Kaggle.
+4. **Explique a um colega** cada diferença entre os resultados.
+
+## No diário de ambientes
+
+| Estratégia | Versão | Onde o Python está | Como recriar |
+|---|---|---|---|
+| JupyterLab | | | `requirements.txt` |
+| Colab | | | Versão do ambiente e `%pip` |
+| Kaggle | | | `%pip` |
+
+Compare com a linha que você escreveu na aula 1: o Colab ainda usa a mesma versão?
+
+## Antes de sair, responda
+
+- O que é o **kernel**, e onde ele está em cada um dos três lugares?
+- `localhost:8888` é um endereço da internet?
+- Por que um notebook pode funcionar aqui e falhar no colega?
+- O que some quando a sessão do Colab termina?
+
+Na próxima aula: Git e GitHub.
