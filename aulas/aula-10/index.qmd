@@ -55,3 +55,7 @@ O formato da entrega, os critérios de avaliação e o prazo serão divulgados a
 | O `onde_estou.py` ainda mostra outra versão depois do `devcontainer.json` | Faltou reconstruir: na paleta de comandos, **Codespaces: Rebuild Container** |
 | Depois de reconstruir, o codespace avisa que está em modo de recuperação | Há um erro no `devcontainer.json`. Confira as aspas, as chaves e o nome da imagem, e reconstrua |
 | Aviso de cota esgotada | Pare e apague os codespaces que não usa. A cota volta no início do próximo ciclo mensal |
+
+## Para praticar em casa
+
+Faça o [exercício 10](../../exercicios/exercicio-10.qmd): recriar o codespace do zero, completar o diário e recomendar uma estratégia para o caso de outra pessoa. Ele não é a entrega final. Leva cerca de uma hora.

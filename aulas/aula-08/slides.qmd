@@ -373,7 +373,7 @@ Apagar o arquivo e fazer outro *commit* **não basta**: a versão antiga continu
 
 ## Desafio
 
-1. Copie o seu **diário de ambientes** para um arquivo `diario.md` no projeto.
+1. Traga o seu **diário de ambientes** para o projeto: `cp ../diario.md .`
 2. Salve em um *commit*, com uma boa mensagem, e envie.
 3. Abra o arquivo no GitHub. A tabela aparece formatada?
 4. Edite o `diario.md` **pelo site**, com uma correção pequena, e traga a mudança para o computador com `git pull`.

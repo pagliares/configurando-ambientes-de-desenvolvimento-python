@@ -65,3 +65,7 @@ docker pull python:3.13-slim
 | `toomanyrequests` ou `429 Too Many Requests` | O Docker Hub limita os downloads sem conta por endereço de internet, e a turma pode dividir o mesmo. Crie uma conta gratuita no [Docker Hub](https://hub.docker.com/) e execute `docker login` |
 | `can't open file '/app/hello.py'` | Você está em outra pasta. Entre em `meu-ambiente-python` e repita |
 | `failed to read dockerfile` | O arquivo está em outra pasta ou se chama `Dockerfile.txt`. Renomeie para `Dockerfile` |
+
+## Para praticar em casa
+
+Faça o [exercício 9](../../exercicios/exercicio-09.qmd): uma imagem para um programa com biblioteca, quatro erros de propósito e a linha do Docker no diário. Leva cerca de uma hora.
