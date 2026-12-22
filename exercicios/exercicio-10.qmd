@@ -1,0 +1,111 @@
+---
+title: "Exercício 10 · Comparar e recomendar"
+subtitle: "Individual · depois da aula 10 · cerca de 1h"
+---
+
+::: {.callout-important}
+Este exercício **não é a entrega final** do curso. As orientações da entrega serão divulgadas pelo professor na [página da aula 10](../aulas/aula-10/index.qmd).
+:::
+
+## Objetivo
+
+Conferir se o seu ambiente na nuvem pode ser recriado do zero, completar o diário e recomendar uma estratégia para o problema de outra pessoa.
+
+## Preparação
+
+Você precisa apenas do navegador, da sua conta do GitHub e do repositório `meu-ambiente-python`, com o `.devcontainer/devcontainer.json` criado na aula. O exercício é igual no Windows, no macOS e no Linux.
+
+Se o arquivo não estiver no GitHub, crie-o pelo codespace da aula, com este conteúdo, e envie com `git push`:
+
+```json
+{
+  "name": "Curso de ambientes Python",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13"
+}
+```
+
+## Parte 1: o ambiente se recria sozinho?
+
+1. Em [github.com/codespaces](https://github.com/codespaces), abra o codespace da aula e execute `git status`. Se houver algo pendente, salve e envie.
+2. **Apague** esse codespace.
+3. Crie um novo pela página do repositório: **Code**, aba **Codespaces**, botão **+**.
+4. No terminal, sem instalar nada, execute:
+
+```bash
+python onde_estou.py
+python cartao.py
+```
+
+A versão deve começar com 3.13. Se você não tiver o `cartao.py`, do [exercício 8](exercicio-08.qmd), use o `hello.py`.
+
+**Pense:** o que voltou sozinho, de onde veio e o que teria sido perdido se você não tivesse feito `push`?
+
+## Parte 2: complete o diário
+
+Abra o `diario.md` no codespace. Ele deve ter uma linha para cada estratégia que você **executou** no curso. Acrescente a do Codespaces e as que faltarem:
+
+```markdown
+| Estratégia | Versão do Python | Onde o Python está | Precisei instalar algo? | Observações |
+|---|---|---|---|---|
+| Google Colab | | | | |
+| Instalação local | | | | |
+| venv e pip | | | | |
+| pyenv, uv ou conda | | | | |
+| Kaggle | | | | |
+| Docker | | | | |
+| GitHub Codespaces | | | | |
+```
+
+Não invente resultados. Se não executou alguma, escreva “não executei” e o motivo.
+
+Abaixo da tabela, responda em uma ou duas frases cada:
+
+1. Quais linhas têm a mesma versão do Python, mas caminhos diferentes? Por quê?
+2. Em quais delas quem escolheu a versão foi você? Em quais foi o serviço?
+3. Que estratégia mais surpreendeu você, para o bem ou para o mal?
+
+## Parte 3: recomende
+
+Escolha **um** dos casos:
+
+- **A escola.** Uma professora do ensino médio quer dar quatro aulas de Python. Os computadores do laboratório têm só o navegador, e ela não pode instalar programas.
+- **A pesquisa.** Um grupo de três pessoas, cada uma com um sistema, vai analisar os mesmos dados por dois anos. No fim, outra equipe precisa conseguir repetir a análise.
+- **A loja.** Um programa pronto precisa rodar toda noite em um servidor Linux alugado, que ninguém do grupo configurou.
+
+Crie o arquivo `exercicio-10.md` com uma recomendação de 8 a 12 linhas, escrita para a pessoa do caso, que talvez não programe. Ela precisa dizer:
+
+1. a estratégia que você recomenda;
+2. o motivo, ligado ao problema **dela**;
+3. o arquivo, ou os arquivos, que permitem recriar o ambiente;
+4. uma limitação da sua escolha e o que fazer se ela aparecer;
+5. uma alternativa que você descartou e por quê.
+
+Pode haver mais de uma boa resposta. O que importa é a justificativa.
+
+## Parte 4: envie e desligue
+
+```bash
+git add diario.md exercicio-10.md
+git commit -m "Completa o diário e recomenda uma estratégia"
+git push
+```
+
+Depois, em [github.com/codespaces](https://github.com/codespaces), pare o codespace, ou apague-o se não for mais usar.
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Recriar o ambiente | 15 min |
+| Completar o diário | 20 min |
+| Recomendação | 20 min |
+| Envio e limpeza | 5 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] O codespace novo mostrou o Python 3.13 sem que você instalasse nada.
+- [ ] O diário tem uma linha por estratégia, com resultados seus.
+- [ ] A recomendação tem os cinco itens pedidos.
+- [ ] O `diario.md` e o `exercicio-10.md` aparecem no GitHub.
+- [ ] Nenhum codespace ficou ligado.

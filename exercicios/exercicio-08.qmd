@@ -1,0 +1,110 @@
+---
+title: "Exercício 8 · O histórico do meu projeto"
+subtitle: "Individual · depois da aula 8 · cerca de 1h"
+---
+
+## Objetivo
+
+Praticar o ciclo do Git até ele ficar natural: um *commit* por assunto, uma apresentação do projeto que outra pessoa consiga seguir e um envio recusado, resolvido por você.
+
+## Preparação
+
+Você precisa do repositório `meu-ambiente-python`, criado na [aula 8](../aulas/aula-08/index.qmd), com o `hello.py` e o `onde_estou.py`. No terminal, entre na pasta dele e traga o que houver de novo:
+
+```bash
+cd ~/python-labs/meu-ambiente-python
+git pull
+git status
+```
+
+O `git status` deve terminar com `nothing to commit, working tree clean`. Se não terminar, salve antes em um *commit* o que ficou pendente.
+
+Os comandos `git` são iguais no Windows, no macOS e no Linux.
+
+::: {.callout-note collapse="true"}
+## Não consigo usar o Git no meu computador
+Abra o repositório no GitHub, clique em **Code**, na aba **Codespaces** e no botão **+**. O terminal que aparece no navegador já tem o Git e a sua conta. Nesse caso, pule o comando `cd`. Ao terminar, pare o codespace em [github.com/codespaces](https://github.com/codespaces).
+:::
+
+## Parte 1: um cartão, um *commit*
+
+1. No VS Code, crie o arquivo `cartao.py` com o cartão de visita do [exercício 1](exercicio-01.qmd).
+2. Execute o programa: `py cartao.py` no Windows, ou `python3 cartao.py` no macOS e no Linux.
+3. Salve no histórico só esse arquivo, com uma mensagem que diga o que ele faz.
+4. Mude uma linha do cartão, veja a diferença com `git diff` e salve em **outro** *commit*.
+
+Confira com `git log --oneline`. Os dois *commits* devem aparecer no topo. Se a lista não terminar sozinha, aperte **Q**.
+
+## Parte 2: um README que alguém consiga seguir
+
+Reescreva o `README.md` para quem nunca viu o projeto. Use este modelo e troque o que está em maiúsculas:
+
+```markdown
+# meu-ambiente-python
+
+Projeto do curso Configurando Ambientes de Desenvolvimento - Python.
+
+## O que há aqui
+
+- `hello.py`: mostra Olá, Mundo!
+- `onde_estou.py`: O QUE ELE MOSTRA
+- `cartao.py`: O QUE ELE MOSTRA
+
+## Como executar
+
+No Windows: `py hello.py`
+
+No macOS e no Linux: `python3 hello.py`
+```
+
+Salve em um *commit*, envie com `git push` e abra a página do repositório no GitHub. O README aparece logo abaixo da lista de arquivos.
+
+**Teste de verdade:** siga as suas próprias instruções em uma pasta nova.
+
+```bash
+cd ~/python-labs
+git clone https://github.com/SEU-USUARIO/meu-ambiente-python.git teste-do-readme
+cd teste-do-readme
+```
+
+Faltou algum passo? Corrija no projeto original, e não na pasta de teste. Depois, pode apagar `teste-do-readme`.
+
+## Parte 3: provoque um envio recusado
+
+Volte à pasta do projeto e siga esta ordem à risca:
+
+1. **No site do GitHub**, abra o `onde_estou.py`, clique no lápis, acrescente no final a linha abaixo e salve com **Commit changes**.
+
+   ```python
+   print("Editado pelo site")
+   ```
+
+2. **No computador**, sem fazer `git pull`, acrescente uma linha ao `README.md` e salve em um *commit*.
+3. Execute `git push`. Ele deve ser recusado. Copie a linha que tem a palavra `rejected`.
+4. Resolva como fizemos em aula e envie.
+5. Execute `git log --oneline` e procure um *commit* que você não escreveu. O que diz a mensagem dele?
+
+## Parte 4: responda
+
+Crie o arquivo `exercicio-08.md` no projeto, responda com as suas palavras e envie:
+
+1. Qual foi a linha com `rejected` e por que o GitHub recusou o envio?
+2. Que *commit* o Git criou sozinho na parte 3? Para que ele serve?
+3. Se o seu computador quebrasse agora, o que você perderia do projeto? E se quebrasse antes do último `git push`?
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Cartão em dois *commits* | 15 min |
+| README e teste | 20 min |
+| Envio recusado | 15 min |
+| Respostas | 10 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] `git status` termina com `nothing to commit, working tree clean` e não diz que a sua *branch* está à frente (*ahead*).
+- [ ] No GitHub aparecem o `cartao.py`, o `exercicio-08.md` e o README novo.
+- [ ] Cada mensagem de *commit* diz o que mudou.
+- [ ] Não há senhas nem a pasta `.venv` no repositório.

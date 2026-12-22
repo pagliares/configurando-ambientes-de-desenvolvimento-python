@@ -1,0 +1,142 @@
+---
+title: "Exercício 9 · Uma imagem com biblioteca"
+subtitle: "Individual · depois da aula 9 · cerca de 1h"
+---
+
+## Objetivo
+
+Construir uma imagem para um programa que depende de uma biblioteca, provocar os erros mais comuns do Docker e registrar o contêiner no diário de ambientes.
+
+## Preparação
+
+Ligue o Docker e confira se ele responde:
+
+```bash
+docker run --rm hello-world
+```
+
+Entre na pasta do projeto e crie a do exercício:
+
+```bash
+cd ~/python-labs/meu-ambiente-python
+mkdir exercicio-09
+```
+
+Todos os comandos valem no PowerShell, no macOS e no Linux.
+
+::: {.callout-tip}
+## Sem Docker no computador?
+Faça o exercício pelo GitHub Codespaces. Abra o repositório no GitHub, clique em **Code**, na aba **Codespaces** e no botão **+**. O terminal já começa na pasta do projeto, então pule o comando `cd`. Ao terminar, faça `git push` e pare o codespace em [github.com/codespaces](https://github.com/codespaces).
+:::
+
+## Parte 1: um arquivo, dois Pythons
+
+Na pasta do projeto, execute o `onde_estou.py` em duas versões do Python. Cada comando é uma linha só:
+
+```bash
+docker run --rm -v "${PWD}:/app:ro" -w /app python:3.13-slim python onde_estou.py
+docker run --rm -v "${PWD}:/app:ro" -w /app python:3.12-slim python onde_estou.py
+```
+
+1. O que mudou entre as duas respostas? E o que ficou igual?
+2. Acrescente ao seu `diario.md` uma linha para o Docker, com a versão e o caminho do 3.13.
+
+## Parte 2: a imagem
+
+Agora o programa precisa de uma biblioteca, a `cowsay`. Na pasta `exercicio-09`, crie três arquivos.
+
+**`vaca.py`**
+
+```python
+import cowsay
+
+cowsay.cow("Olá, Mundo!")
+```
+
+**`requirements.txt`**
+
+```
+cowsay==6.1
+```
+
+**`Dockerfile`**, sem extensão. Complete os quatro espaços marcados com `____`:
+
+```dockerfile
+FROM ____
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install -r ____
+COPY ____ ./
+CMD ["python", "____"]
+```
+
+Depois, construa e execute:
+
+```bash
+cd exercicio-09
+docker build -t vaca:1.0 .
+docker run --rm vaca:1.0
+```
+
+Deve aparecer uma vaca dizendo “Olá, Mundo!”. O `pip` pode mostrar um aviso sobre o usuário *root* durante a construção. Aqui, pode ignorar.
+
+**Observe:** a `cowsay` foi instalada no Python do seu computador? Confira com `py -m pip list` no Windows, ou `python3 -m pip list` no macOS e no Linux, fora de qualquer ambiente virtual.
+
+::: {.callout-note collapse="true"}
+## Travou no Dockerfile? Uma dica para cada espaço
+1. A imagem oficial do Python 3.13, em versão enxuta.
+2. O arquivo que lista as bibliotecas.
+3. O arquivo do programa, que ainda não foi copiado.
+4. O mesmo arquivo do item 3, agora para ser executado.
+:::
+
+## Parte 3: erros de propósito
+
+Provoque cada erro, anote a parte da mensagem que ajuda a entender o problema e conserte antes de passar ao próximo.
+
+| | O que fazer | O que observar |
+|---|---|---|
+| A | Execute `docker build -t vaca:1.0` **sem** o ponto final | O que o Docker diz que falta? |
+| B | No Dockerfile, troque `vaca.py` por `boi.py` na linha do `COPY` e construa | Em que etapa a construção para? |
+| C | Desfaça o B. Apague a linha do `RUN`, construa a `vaca:erro` e execute | A construção funciona? E a execução? |
+| D | Desfaça o C. Mude a frase da vaca e execute a `vaca:1.0` **sem** construir de novo | A frase mudou? |
+
+## Parte 4: responda e guarde
+
+1. Construa a versão final, com a frase nova, como `vaca:2.0`, e execute.
+2. Crie `exercicio-09.md` na pasta `exercicio-09` com os quatro erros da parte 3 e a resposta destas perguntas:
+   - No erro C, por que o problema só apareceu na execução?
+   - Um colega sem Python no computador consegue executar o seu programa? Do que ele precisa?
+3. Volte à pasta do projeto e envie:
+
+```bash
+cd ..
+git add exercicio-09 diario.md
+git commit -m "Adiciona a imagem do exercício 9"
+git push
+```
+
+4. Libere espaço, apagando só as imagens deste exercício:
+
+```bash
+docker image rm vaca:1.0 vaca:erro vaca:2.0
+```
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Dois Pythons e o diário | 10 min |
+| A imagem | 20 min |
+| Erros de propósito | 20 min |
+| Respostas e envio | 10 min |
+| **Total** | **1h** |
+
+O tempo não inclui o download das imagens, que depende da sua internet.
+
+## Confira antes de terminar
+
+- [ ] `docker run --rm vaca:2.0` mostrou a frase nova.
+- [ ] A pasta `exercicio-09` está no GitHub com `vaca.py`, `requirements.txt`, `Dockerfile` e `exercicio-09.md`.
+- [ ] O diário tem a linha do Docker.
+- [ ] As imagens do exercício foram apagadas, e o Docker, ou o codespace, está desligado.
