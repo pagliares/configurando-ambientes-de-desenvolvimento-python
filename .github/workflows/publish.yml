@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # histórico completo: o mapa de progresso mostra a data da última mudança no conteúdo
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.11.10
@@ -31,6 +33,8 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
           node scripts/slides-pdf.js _site
+      - name: Gerar o mapa de progresso em PDF
+        run: node scripts/mapa-progresso-pdf.js _site/mapa-de-progresso.pdf
       - name: Comprimir os PDFs
         # O fundo dos slides se repete em cada página; sem isto, cada PDF passa de 20 MB.
         # O arquivo de saída precisa terminar em .pdf: o Ubuntu 26.04 não deixa o gs gravar em outras extensões.

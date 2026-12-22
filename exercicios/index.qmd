@@ -16,3 +16,8 @@ listing:
 ---
 
 Os exercícios praticam em casa o que fizemos em aula. Ao longo deles, você preenche o seu **diário de ambientes**, a tabela que usaremos na aula 10 para comparar todas as estratégias.
+
+::: {.callout-tip}
+## Mapa de progresso
+Preparei um [mapa de progresso](../mapa-de-progresso.pdf){download="ambientes-python-mapa-de-progresso.pdf"} com as aulas e os exercícios do curso, numa folha só. Imprima, fixe perto de onde você estuda e marque um X no que já fez. Quando todas as caixas de uma aula estiverem marcadas, pinte a estrela dela na constelação.
+:::

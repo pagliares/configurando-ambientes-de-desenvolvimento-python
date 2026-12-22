@@ -37,6 +37,14 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 - O filtro `recursos/slide-duvidas.lua` acrescenta o slide a todos os decks, inclusive nos das próximas aulas. Não é preciso escrevê-lo em `slides.qmd`.
 - O fundo é gerado por `scripts/gerar_fundo_duvidas.py`, com as cores da capa.
 
+## 2026-12-22 · Mapa de progresso para imprimir
+
+**Em avaliação.** O curso passa a ter um mapa de progresso em PDF, como o de Introdução à Ciência de Dados. Substitui, nesse ponto, a decisão "Repositório e site", que o deixava de fora.
+
+- É uma folha A4 com uma estrela por aula e duas caixas em cada uma: a aula e o exercício. O aluno pinta a estrela quando marca todas as caixas da aula.
+- O PDF é gerado na publicação por `scripts/mapa-progresso-pdf.js`, a partir do cronograma e dos exercícios. Os links estão nas páginas Exercícios e Cronograma.
+- Datas, pesos e entrega final não aparecem, porque ainda não foram definidos.
+
 ## Pendente
 
 - Data de início, dias da semana, horário, local e semestre.
