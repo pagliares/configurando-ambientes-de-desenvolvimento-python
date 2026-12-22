@@ -20,11 +20,21 @@ git status
 
 O `git status` deve terminar com `nothing to commit, working tree clean`. Se não terminar, salve antes em um *commit* o que ficou pendente.
 
-Os comandos `git` são iguais no Windows, no macOS e no Linux.
+O diário de ambientes também precisa estar no projeto. Se você ainda não o trouxe no desafio da aula, copie o `diario.md` que criou em `python-labs` no exercício 4 e salve-o no histórico:
+
+```bash
+cp ../diario.md .
+git add diario.md
+git commit -m "Traz o diário de ambientes"
+```
+
+Daqui em diante, preencha **só a cópia que está no projeto**, para não ficar com dois diários diferentes.
+
+Os comandos são iguais no Windows (PowerShell), no macOS e no Linux.
 
 ::: {.callout-note collapse="true"}
 ## Não consigo usar o Git no meu computador
-Abra o repositório no GitHub, clique em **Code**, na aba **Codespaces** e no botão **+**. O terminal que aparece no navegador já tem o Git e a sua conta. Nesse caso, pule o comando `cd`. Ao terminar, pare o codespace em [github.com/codespaces](https://github.com/codespaces).
+Abra o repositório no GitHub, clique em **Code**, na aba **Codespaces** e no botão **+**. O terminal que aparece no navegador já tem o Git e a sua conta. Nesse caso, pule o comando `cd` e, no lugar do `cp`, arraste o `diario.md` do seu computador para a lista de arquivos do VS Code. Ao terminar, pare o codespace em [github.com/codespaces](https://github.com/codespaces).
 :::
 
 ## Parte 1: um cartão, um *commit*
@@ -50,6 +60,7 @@ Projeto do curso Configurando Ambientes de Desenvolvimento - Python.
 - `hello.py`: mostra Olá, Mundo!
 - `onde_estou.py`: O QUE ELE MOSTRA
 - `cartao.py`: O QUE ELE MOSTRA
+- `diario.md`: O QUE VOCÊ REGISTRA NELE
 
 ## Como executar
 
@@ -106,6 +117,6 @@ Crie o arquivo `exercicio-08.md` no projeto, responda com as suas palavras e env
 ## Confira antes de terminar
 
 - [ ] `git status` termina com `nothing to commit, working tree clean` e não diz que a sua *branch* está à frente (*ahead*).
-- [ ] No GitHub aparecem o `cartao.py`, o `exercicio-08.md` e o README novo.
+- [ ] No GitHub aparecem o `cartao.py`, o `diario.md`, o `exercicio-08.md` e o README novo.
 - [ ] Cada mensagem de *commit* diz o que mudou.
 - [ ] Não há senhas nem a pasta `.venv` no repositório.

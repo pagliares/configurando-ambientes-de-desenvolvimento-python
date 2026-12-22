@@ -43,7 +43,7 @@ A versão deve começar com 3.13. Se você não tiver o `cartao.py`, do [exercí
 
 ## Parte 2: complete o diário
 
-Abra o `diario.md` no codespace. Ele deve ter uma linha para cada estratégia que você **executou** no curso. Acrescente a do Codespaces e as que faltarem:
+Abra no codespace o `diario.md`, que está no projeto desde a aula 8. Ele deve ter uma linha para cada estratégia que você **executou** no curso. Mantenha as linhas que já preencheu, com os nomes que usou, e acrescente a do Codespaces e as que faltarem. Para conferir, estas são as estratégias do curso:
 
 ```markdown
 | Estratégia | Versão do Python | Onde o Python está | Precisei instalar algo? | Observações |
