@@ -72,7 +72,7 @@ Com o `colorama`, `Fore.RED`, `Fore.BLUE` e `Fore.YELLOW` são outras cores que 
 
 ## Parte 4: diário de ambientes
 
-Acrescente esta linha à tabela que você começou no exercício 1 e preencha-a com o que `versao.py` mostrou:
+Abra no VS Code o `diario.md`, que está em `python-labs` desde o exercício 4. Acrescente esta linha ao fim da tabela e preencha-a com o que `versao.py` mostrou no projeto A:
 
 ```markdown
 | venv e pip | | | | |
@@ -96,4 +96,4 @@ Em **Observações**, escreva quais arquivos você enviaria a um colega para que
 - [ ] O cartão funciona na pasta original e na cópia.
 - [ ] A pasta `.venv` **não** foi copiada: a da cópia foi criada lá.
 - [ ] O `respostas.txt` tem as duas respostas da parte 1 e o erro da parte 3.
-- [ ] A linha do diário está preenchida.
+- [ ] O `diario.md` ganhou a linha do venv e pip.

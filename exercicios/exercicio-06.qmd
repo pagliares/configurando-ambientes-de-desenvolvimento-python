@@ -96,7 +96,7 @@ No `respostas.txt`, indique uma ferramenta para cada caso e justifique em duas o
 
 ## Parte 4: diário de ambientes
 
-Acrescente à sua tabela a linha do uv e a da ferramenta da parte 2:
+Abra o `diario.md`, em `python-labs`, e acrescente ao fim da tabela a linha do uv e a da ferramenta da parte 2:
 
 ```markdown
 | uv | | | | |
@@ -123,4 +123,4 @@ O tempo não inclui as instalações, que dependem da sua internet.
 - [ ] A pasta `06-cartao` tem os arquivos `pyproject.toml`, `uv.lock` e `.python-version`.
 - [ ] Você executou o `onde_estou.py` com a ferramenta da parte 2.
 - [ ] O `respostas.txt` tem as respostas da parte 1 e as três justificativas da parte 3.
-- [ ] O diário ganhou duas linhas.
+- [ ] O `diario.md` ganhou duas linhas.

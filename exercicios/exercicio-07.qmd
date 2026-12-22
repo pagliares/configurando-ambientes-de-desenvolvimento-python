@@ -92,7 +92,7 @@ No `exercicio-07.ipynb`, acrescente uma célula de texto que responda:
 
 ## Parte 4: diário de ambientes
 
-Acrescente estas linhas à sua tabela:
+Abra o `diario.md`, em `python-labs`, e acrescente estas linhas ao fim da tabela:
 
 ```markdown
 | JupyterLab | | | | |
@@ -116,4 +116,4 @@ Se você usou o Colab, compare com a linha da aula 1: a versão do Python ainda 
 - [ ] O notebook funciona de cima para baixo depois de reiniciar, nos dois lugares.
 - [ ] O notebook não contém senhas nem dados pessoais de outras pessoas.
 - [ ] A tabela de comparação e as explicações estão preenchidas.
-- [ ] O diário ganhou duas linhas.
+- [ ] O `diario.md` ganhou duas linhas.
