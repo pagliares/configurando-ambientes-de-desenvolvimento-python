@@ -1,0 +1,30 @@
+name: Testar exemplos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"   # toda segunda, 6h em Brasília: avisa se algo envelheceu
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    name: ${{ matrix.sistema }}
+    runs-on: ${{ matrix.sistema }}
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [windows-latest, macos-latest, ubuntu-latest]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-testes.txt
+      - run: python scripts/testar_exemplos.py

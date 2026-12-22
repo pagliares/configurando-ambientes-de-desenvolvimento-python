@@ -1,0 +1,30 @@
+---
+title: "Referências"
+---
+
+As instruções de instalação mudam com frequência. Por isso, a referência principal do curso é a documentação oficial de cada ferramenta.
+
+## Python
+
+- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/), em português
+- [Downloads do Python](https://www.python.org/downloads/)
+- [Python no Windows](https://docs.python.org/pt-br/3/using/windows.html), [no macOS](https://docs.python.org/pt-br/3/using/mac.html) e [no Linux](https://docs.python.org/pt-br/3/using/unix.html)
+- [Homebrew](https://brew.sh/) (macOS) e a [fórmula do Python 3.13](https://formulae.brew.sh/formula/python@3.13)
+
+## Pacotes, versões e ambientes
+
+- [venv](https://docs.python.org/pt-br/3/library/venv.html) e [guia do usuário do pip](https://pip.pypa.io/en/stable/user_guide/)
+- [pyenv](https://github.com/pyenv/pyenv)
+- [uv: trabalhando em projetos](https://docs.astral.sh/uv/guides/projects/)
+- [Miniforge](https://github.com/conda-forge/miniforge) e [instalação do conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/)
+
+## Notebooks
+
+- [Google Colab](https://colab.research.google.com/) e [perguntas frequentes](https://research.google.com/colaboratory/intl/pt-BR/faq.html)
+- [Projeto Jupyter](https://jupyter.org/)
+
+## Contêineres
+
+- [Imagem oficial do Python no Docker Hub](https://hub.docker.com/_/python)
+- [Como escrever um Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
+- [Instalação do Docker Desktop](https://docs.docker.com/desktop/) e [Colima](https://github.com/abiosoft/colima), alternativa aberta para macOS e Linux

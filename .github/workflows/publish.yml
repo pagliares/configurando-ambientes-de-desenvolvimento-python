@@ -1,0 +1,61 @@
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.10
+      - name: Renderizar site
+        run: quarto render
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Gerar slides em PDF
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          node scripts/slides-pdf.js _site
+      - name: Comprimir os PDFs
+        # O fundo dos slides se repete em cada página; sem isto, cada PDF passa de 20 MB.
+        # O arquivo de saída precisa terminar em .pdf: o Ubuntu 26.04 não deixa o gs gravar em outras extensões.
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ghostscript
+          for pdf in _site/aulas/*/*.pdf; do
+            gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -sOutputFile="${pdf%.pdf}.menor.pdf" "$pdf"
+            mv "${pdf%.pdf}.menor.pdf" "$pdf"
+          done
+          ls -lh _site/aulas/*/*.pdf
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
