@@ -1,6 +1,7 @@
 ---
 title: "Exercício 8 · O histórico do meu projeto"
 subtitle: "Individual · depois da aula 8 · cerca de 1h"
+code-overflow: wrap
 ---
 
 ## Objetivo

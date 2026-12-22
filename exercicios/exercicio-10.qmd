@@ -1,6 +1,7 @@
 ---
 title: "Exercício 10 · Comparar e recomendar"
 subtitle: "Individual · depois da aula 10 · cerca de 1h"
+code-overflow: wrap
 ---
 
 ::: {.callout-important}

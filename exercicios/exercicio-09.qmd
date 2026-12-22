@@ -1,6 +1,7 @@
 ---
 title: "Exercício 9 · Uma imagem com biblioteca"
 subtitle: "Individual · depois da aula 9 · cerca de 1h"
+code-overflow: wrap
 ---
 
 ## Objetivo
@@ -26,7 +27,7 @@ Todos os comandos valem no PowerShell, no macOS e no Linux.
 
 ::: {.callout-tip}
 ## Sem Docker no computador?
-Faça o exercício pelo GitHub Codespaces. Abra o repositório no GitHub, clique em **Code**, na aba **Codespaces** e no botão **+**. O terminal já começa na pasta do projeto, então pule o comando `cd`. Ao terminar, faça `git push` e pare o codespace em [github.com/codespaces](https://github.com/codespaces).
+Faça o exercício pelo GitHub Codespaces. Abra o repositório no GitHub, clique em **Code**, na aba **Codespaces** e no botão **+**. O terminal já começa na pasta do projeto, então pule o comando `cd`. Se o repositório já tiver o `devcontainer.json` da aula 10, use o codespace da aula 9, porque a imagem escolhida ali não traz o Docker. Ao terminar, faça `git push` e pare o codespace em [github.com/codespaces](https://github.com/codespaces).
 :::
 
 ## Parte 1: um arquivo, dois Pythons
@@ -95,7 +96,7 @@ Deve aparecer uma vaca dizendo “Olá, Mundo!”. O `pip` pode mostrar um aviso
 Provoque cada erro, anote a parte da mensagem que ajuda a entender o problema e conserte antes de passar ao próximo.
 
 | | O que fazer | O que observar |
-|---|---|---|
+|---|--------------------------------------------------|----------------------------------|
 | A | Execute `docker build -t vaca:1.0` **sem** o ponto final | O que o Docker diz que falta? |
 | B | No Dockerfile, troque `vaca.py` por `boi.py` na linha do `COPY` e construa | Em que etapa a construção para? |
 | C | Desfaça o B. Apague a linha do `RUN`, construa a `vaca:erro` e execute | A construção funciona? E a execução? |
