@@ -1,0 +1,37 @@
+# Registro de decisões do curso
+
+Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acrescente uma nova entrada que a substitua em vez de apagar a antiga.
+
+---
+
+## 2026-12-22 · Público e carga horária
+
+**Decidido.** O curso é para quem começa do zero: sem programação, terminal nem Git. São 10 aulas de 1h40, duas por semana, em 5 semanas (16h40).
+
+## 2026-12-22 · Repositório e site
+
+**Decidido.** O formato é o do site de [Introdução à Ciência de Dados](https://github.com/pagliares/introducao-a-ciencia-de-dados): Quarto, uma pasta por aula, slides em reveal.js com PDF, notebooks com botão do Colab e publicação pelo GitHub Pages quando o pull request é aceito.
+
+- Os arquivos de `recursos/` e `scripts/slides-pdf.js` são cópias de lá, com dois ajustes: tabelas e código maiores nos slides e a capa mais opaca atrás do texto. Uma melhoria visual feita num site pode ser copiada para o outro.
+- Ficam de fora o mapa de progresso e o projeto final em grupo.
+- Os textos para os alunos usam a primeira pessoa, e os slides não têm slide de leituras, como naquele site.
+
+## 2026-12-22 · Sequência das aulas
+
+**Decidido.** A sequência está em [cronograma.qmd](cronograma.qmd). O Docker fica no fim porque depende do terminal e dos pacotes, e o GitHub Codespaces é a alternativa para quem não conseguir instalá-lo.
+
+**Em avaliação.** O roteiro de Python local do professor, escrito para macOS, é o material-base das aulas de instalação: Homebrew na aula 3, pyenv na aula 6, Dockerfile na aula 9 e tabela comparativa na aula 10. As aulas terão roteiros equivalentes para Windows e Linux.
+
+## 2026-12-22 · Um programa comum
+
+**Em avaliação.** Todas as estratégias executam o mesmo `exemplos/hello.py` e registram `sys.version` e `sys.executable`, como no roteiro do professor. O aluno anota os resultados num diário de ambientes, usado na comparação da aula 10. O texto exibido é "Olá, Mundo!". A versão de referência é o Python 3.13.
+
+## 2026-12-22 · Testes automáticos
+
+**Decidido.** Os exemplos e os notebooks são executados no Windows, no macOS e no Linux a cada pull request e uma vez por semana, porque instruções de instalação envelhecem rápido.
+
+## Pendente
+
+- Data de início, dias da semana, horário, local e semestre.
+- Critérios de avaliação, peso dos exercícios e forma de entrega.
+- Formato da entrega final (aula 10).

@@ -1,0 +1,77 @@
+---
+title: "Aula 1 · O que é um programa e Olá, Mundo! no Colab"
+subtitle: "Semana 1 · 1h40"
+---
+
+Nesta aula você escreve e executa o seu primeiro programa. Não é preciso instalar nada nem ter programado antes.
+
+## Objetivos
+
+Ao final da aula, você consegue:
+
+- explicar com suas palavras o que são um programa, uma linguagem de programação e um interpretador;
+- dizer o que é um ambiente de desenvolvimento;
+- abrir um notebook no Google Colab, executar células e salvar a sua cópia;
+- escrever um programa com `print` e variáveis;
+- ler uma mensagem de erro e encontrar a linha a corrigir;
+- descobrir qual Python executou o seu programa e onde ele está.
+
+## Antes da aula
+
+- Tenha uma [conta Google](https://accounts.google.com/signup) e **a senha em mãos**. Sem a conta, o Colab abre, mas não executa.
+- Traga um computador ou use o do laboratório. O celular serve para acompanhar, mas digitar código nele é difícil.
+
+## Materiais
+
+- [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-01-slides.pdf"}
+- [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/configurando-ambientes-de-desenvolvimento-python/blob/main/aulas/aula-01/notebook.ipynb)
+
+## Roteiro da aula
+
+| Parte | O que fazemos | Tempo |
+|---|---|:-:|
+| Abertura | A ideia do curso: o mesmo programa em vários ambientes | 10 min |
+| O que é um programa | Instruções exatas, com atividade em duplas; linguagem e interpretador | 20 min |
+| O que é um ambiente | O que é preciso para um programa rodar; onde o Colab entra | 10 min |
+| Preparar o Colab | Abrir o notebook, salvar a cópia, conhecer as células | 15 min |
+| Olá, Mundo! | Primeiro programa, sequência de instruções e variáveis | 15 min |
+| Quando dá errado | Ler e corrigir mensagens de erro | 10 min |
+| Onde o programa rodou? | Versão e local do Python; o arquivo `hello.py` | 10 min |
+| Desafio e fechamento | Um programa seu e as respostas da aula | 10 min |
+| **Total** | | **1h40** |
+
+: {tbl-colwidths="[27,58,15]"}
+
+## Se algo não funcionar
+
+| O que acontece | O que fazer |
+|---|---|
+| O Colab avisa que o notebook não foi criado pelo Google | É esperado, porque o notebook vem do GitHub do curso. Confirme que quer executar |
+| A primeira célula demora | O Colab está preparando um computador para você. Espere alguns segundos |
+| Aparece `NameError` em um programa que estava certo | Execute as células de cima para baixo. A variável pode ter sido criada em uma célula que você ainda não executou |
+| Suas alterações sumiram | Você editou o notebook do curso, e não a sua cópia. Use **Arquivo → Salvar uma cópia no Drive** e trabalhe nela |
+| A conta da escola ou do trabalho não abre o Colab | O administrador pode ter bloqueado o serviço. Use uma conta pessoal |
+
+## Para praticar em casa
+
+Faça o [exercício 1](../../exercicios/exercicio-01.qmd): um cartão de visita em Python, alguns erros de propósito e a primeira linha do seu diário de ambientes. Leva cerca de uma hora.
+
+## Palavras da aula
+
+Programa
+: Sequência de instruções que um computador executa.
+
+Linguagem de programação
+: Conjunto de palavras e regras para escrever programas. Neste curso, Python.
+
+Interpretador
+: O programa que lê o código Python e o executa. Quando dizemos “instalar o Python”, é principalmente ele que instalamos.
+
+Ambiente de desenvolvimento
+: O conjunto de ferramentas usado para escrever e executar programas: o interpretador, o editor e as bibliotecas.
+
+Biblioteca
+: Código pronto, escrito por outras pessoas, que podemos usar em nossos programas.
+
+Notebook
+: Documento que mistura textos e código executável, dividido em células.

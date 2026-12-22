@@ -1,0 +1,12 @@
+---
+title: "Exercícios"
+toc: false
+---
+
+Os exercícios praticam em casa o que fizemos em aula. Cada um acrescenta uma parte ao seu **diário de ambientes**, a tabela que usaremos na aula 10 para comparar todas as estratégias.
+
+| Exercício | Tema | Depois da aula |
+|---|---|:-:|
+| [Exercício 1](exercicio-01.qmd) | Meu primeiro programa e o diário de ambientes | 1 |
+
+Os próximos enunciados serão publicados junto com as aulas.

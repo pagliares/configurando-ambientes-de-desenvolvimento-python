@@ -1,0 +1,290 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+subtitle: "Python, do navegador ao Docker"
+pagetitle: "Aula 1 · O que é um programa e Olá, Mundo! no Colab"
+author:
+  - name: "Prof. Rodrigo Martins Pagliares"
+    affiliation: "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG"
+title-slide-attributes:
+  data-background-image: ../../recursos/capa/capa-a-constelacao.svg
+  data-background-size: cover
+  data-background-color: "#0a1830"
+format:
+  revealjs:
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    footer: "[← Página da aula](index.html) · [Slides em PDF](slides.pdf) · [Site do curso](../../index.html)"
+    css: ../../recursos/slides.css
+---
+
+# O que é um programa e Olá, Mundo! no Colab {.titulo-aula background-color="#0a1830"}
+
+::: {.aula-numero}
+Aula 1
+:::
+
+## Hoje você vai escrever um programa
+
+```python
+print("Olá, Mundo!")
+```
+
+- É o primeiro programa de quase todo mundo que aprende a programar.
+- Ele cabe em uma linha e só mostra uma mensagem na tela.
+- Se a mensagem aparecer, sabemos que **tudo o que é preciso para programar está funcionando**.
+
+## O mesmo programa, em vários lugares
+
+Durante o curso, vamos executar esse programa:
+
+| Onde | Aulas |
+|---|:-:|
+| No navegador, sem instalar nada | 1 e 7 |
+| No seu computador, com o Python instalado por você | 3 e 4 |
+| Em ambientes separados para cada projeto | 5 e 6 |
+| Em um contêiner Docker e em um computador na nuvem | 9 e 10 |
+
+O programa não muda. Vamos observar o que muda **em volta dele**.
+
+## Roteiro da aula
+
+- O que é um programa
+- O que é um ambiente de desenvolvimento
+- Conhecendo o Google Colab
+- Olá, Mundo!
+- Quando dá errado
+- Onde o meu programa rodou?
+
+# O que é um programa
+
+## Instruções, uma depois da outra
+
+- Um **programa** é uma sequência de instruções que um computador executa.
+- Uma receita de bolo também é uma sequência de instruções. A diferença está em quem lê.
+- Uma pessoa entende “asse até dourar”. O computador, não: ele faz **exatamente** o que está escrito, na ordem em que está escrito.
+
+## Em duplas: seja o computador
+
+1. Sem mostrar ao colega, faça um desenho simples: uma casa, um barco, um rosto.
+2. Escreva instruções para que ele repita o desenho, **sem dizer o que é**.
+3. Troquem os papéis. Cada um segue as instruções ao pé da letra.
+4. Comparem os desenhos.
+
+**Para conversar:** em que ponto a instrução deixou espaço para dúvida?
+
+[5 minutos]{style="color:#1f9e92;font-weight:600"}
+
+## Linguagem de programação
+
+- Escrevemos programas em uma **linguagem de programação**, que tem palavras e regras próprias.
+- As regras são rígidas para que cada instrução tenha um único significado.
+- Neste curso, usaremos **Python**: é gratuito, fácil de ler e muito usado em ciência de dados, na web e na automação de tarefas.
+
+## Quem executa o programa?
+
+![](programa-interpretador.svg){fig-alt="Três caixas ligadas por setas. A primeira traz o código print Olá, Mundo!, que você escreve. A segunda é o interpretador Python, que lê e executa cada linha. A terceira mostra o resultado, Olá, Mundo!, que aparece na tela." width="100%"}
+
+O **interpretador** é, ele mesmo, um programa. “Instalar o Python” é, principalmente, instalar o interpretador.
+
+# O que é um ambiente de desenvolvimento
+
+## O que é preciso para programar
+
+Para cozinhar, você precisa de uma cozinha. Para programar, de um **ambiente de desenvolvimento**:
+
+| Na cozinha | No ambiente | Para que serve |
+|---|---|---|
+| Receita | Código | Diz o que fazer |
+| Cozinheiro | Interpretador | Executa as instruções |
+| Bancada | Editor | Onde escrevemos e lemos o código |
+| Ingredientes prontos | Bibliotecas | Código que outras pessoas já escreveram |
+
+## “Na minha máquina funciona”
+
+- A mesma receita pode dar errado em outra cozinha: outro forno, um ingrediente que falta.
+- O mesmo programa pode falhar em outro computador: outra versão do Python, uma biblioteca ausente.
+- Saber **configurar o ambiente** é fazer o programa funcionar aqui, no computador do colega e daqui a um ano.
+
+## Hoje a cozinha já vem montada
+
+![](onde-roda-colab.svg){fig-alt="À esquerda, o seu computador, com o navegador em que você escreve o código e vê o resultado. À direita, um computador do Google com o Python, onde o programa é executado. O código vai e o resultado volta pela internet." width="100%"}
+
+O **Google Colab** é um serviço gratuito que traz o ambiente pronto, no navegador.
+
+# Conhecendo o Google Colab
+
+## Abra o notebook da aula
+
+1. Clique no botão abaixo e entre com a sua conta Google.
+2. Use **Arquivo → Salvar uma cópia no Drive**. A cópia abre em outra aba.
+3. Trabalhe **sempre na cópia**. Ela é sua e fica guardada no seu Google Drive.
+
+[![](https://colab.research.google.com/assets/colab-badge.svg){fig-alt="Abrir no Colab" height="44"}](https://colab.research.google.com/github/pagliares/configurando-ambientes-de-desenvolvimento-python/blob/main/aulas/aula-01/notebook.ipynb)
+
+## Um notebook é feito de células
+
+- **Célula de texto:** explicações, como as de um documento.
+- **Célula de código:** um programa que podemos executar.
+- Para executar uma célula de código, clique nela e aperte **Shift+Enter**, ou use o botão ▶ à esquerda.
+- O resultado aparece logo abaixo da célula.
+
+A primeira execução demora um pouco, porque o Colab está reservando um computador para você.
+
+# Olá, Mundo!
+
+## O primeiro programa
+
+```python
+print("Olá, Mundo!")
+```
+
+```
+Olá, Mundo!
+```
+
+- `print` é o nome da instrução: mostre na tela.
+- Os **parênteses** envolvem o que será mostrado.
+- As **aspas** dizem que aquilo é um texto. Elas não aparecem no resultado.
+
+## A ordem importa
+
+:::: {.columns}
+::: {.column width="56%"}
+```python
+print("Olá, Mundo!")
+print("Meu nome é Ana.")
+print("Hoje eu programei.")
+```
+:::
+::: {.column width="44%"}
+```
+Olá, Mundo!
+Meu nome é Ana.
+Hoje eu programei.
+```
+:::
+::::
+
+O Python executa uma linha de cada vez, de cima para baixo.
+
+**Antes de executar:** o que acontece se trocarmos a primeira linha com a última?
+
+## Texto ou conta?
+
+:::: {.columns}
+::: {.column width="56%"}
+```python
+print("2 + 3")
+print(2 + 3)
+```
+:::
+::: {.column width="44%"}
+```
+2 + 3
+5
+```
+:::
+::::
+
+- Com aspas, é um **texto**: o Python mostra como está.
+- Sem aspas, é uma **conta**: o Python calcula e mostra o resultado.
+
+## Variáveis: guardar um valor com um nome
+
+```python
+nome = "Ana"
+print("Olá,", nome)
+print("Bem-vinda ao curso,", nome)
+```
+
+```
+Olá, Ana
+Bem-vinda ao curso, Ana
+```
+
+- `nome = "Ana"` guarda o texto em uma **variável** chamada `nome`.
+- Para cumprimentar outra pessoa, basta mudar uma linha.
+
+# Quando dá errado
+
+## Todo mundo erra, o tempo todo
+
+```python
+print("Olá, Mundo!)
+```
+
+```
+SyntaxError: unterminated string literal (detected at line 1)
+```
+
+- **Leia a última linha primeiro.** Ela traz o nome do erro e uma explicação, em inglês.
+- *Unterminated string literal* quer dizer “texto não terminado”: faltou fechar as aspas.
+- Um erro não estraga nada. Corrija e execute de novo.
+
+## Três erros para reconhecer
+
+| O que escrevi | Nome do erro | O que houve |
+|---|---|---|
+| `print("Olá, Mundo!)` | `SyntaxError` | Faltaram as aspas finais |
+| `Print("Olá, Mundo!")` | `NameError` | O Python diferencia maiúsculas de minúsculas |
+| `print(Olá)` | `NameError` | Sem aspas, o Python procura uma variável chamada `Olá` |
+
+No notebook, conserte os três.
+
+# Onde o meu programa rodou?
+
+## Duas perguntas que faremos sempre
+
+```python
+import sys
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+```
+
+- **Qual Python** executou o meu programa? A resposta está em `sys.version`.
+- **Onde ele está?** A resposta está em `sys.executable`.
+
+No Colab, a segunda resposta é um caminho em um computador do Google, e não no seu.
+
+## Um programa é um arquivo
+
+- Até aqui, o programa ficou dentro do notebook. Em geral, ele fica em um arquivo de texto com o nome terminado em `.py`.
+- No notebook, criamos o arquivo `hello.py` e pedimos ao Python que o execute:
+
+```
+python hello.py
+```
+
+- Esse comando vai aparecer no curso inteiro. Na próxima aula, criaremos o mesmo arquivo **no seu computador**.
+
+## O que fica e o que some
+
+| O quê | Onde está | Quando você volta amanhã |
+|---|---|---|
+| O notebook | No seu Google Drive | Continua lá |
+| As variáveis | No computador do Colab | Somem: execute as células de novo |
+| O arquivo `hello.py` | No computador do Colab | Some: crie de novo |
+
+O computador do Colab é emprestado. Ele é desligado depois de um tempo sem uso.
+
+# Agora é com você
+
+## Desafio
+
+Escreva um programa que:
+
+1. guarde em variáveis o seu nome e algo de que você gosta;
+2. mostre três linhas de apresentação usando as duas variáveis.
+
+Depois, troque os valores e apresente o colega ao lado, **sem mexer nos `print`**.
+
+## Antes de sair, responda
+
+- Qual é a diferença entre o **código** e o **interpretador**?
+- O que há em um **ambiente de desenvolvimento**?
+- Em que computador o seu programa rodou hoje?
+- Seu notebook está salvo no **seu** Drive?
+
+Na próxima aula: arquivos, pastas e terminal.

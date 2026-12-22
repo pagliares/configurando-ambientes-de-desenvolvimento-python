@@ -1,0 +1,20 @@
+---
+title: "Cronograma"
+toc: false
+page-layout: full
+tbl-colwidths: [8, 6, 22, 38, 26]
+---
+
+São 10 aulas de 1h40, duas por semana, ao longo de 5 semanas: 16h40 no total. Clique no tema para abrir a página da aula. As páginas das próximas aulas serão publicadas aos poucos.
+
+::: {style="overflow-x: auto;"}
+{{< include _cronograma_tabela.md >}}
+:::
+
+## Sobre o cronograma
+
+**O mesmo programa em todas as aulas.** Cada estratégia executa o mesmo `hello.py` e responde às mesmas duas perguntas: qual versão do Python foi usada (`sys.version`) e onde ela está (`sys.executable`). As respostas vão para o seu **diário de ambientes**, que começa no [exercício 1](exercicios/exercicio-01.qmd) e vira a tabela comparativa da aula 10.
+
+**Windows, macOS e Linux.** Nas aulas em que os comandos mudam de um sistema para outro, haverá um roteiro para cada um. Siga apenas o do seu computador.
+
+**Se o Docker não rodar no seu computador.** Ele exige mais da máquina do que as outras ferramentas. Quem não conseguir instalá-lo pode acompanhar a aula 9 pelo GitHub Codespaces, no navegador.

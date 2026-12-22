@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e92"/></marker></defs>
+  <g fill="#fff" stroke="#0a1830" stroke-width="2">
+    <rect x="10" y="50" width="280" height="150" rx="12"/>
+    <rect x="710" y="50" width="280" height="150" rx="12"/>
+  </g>
+  <rect x="380" y="50" width="240" height="150" rx="12" fill="#0a1830"/>
+  <g stroke="#1f9e92" stroke-width="4" fill="none"><path d="M296 125H372" marker-end="url(#s)"/><path d="M626 125H702" marker-end="url(#s)"/></g>
+  <g text-anchor="middle" fill="#0a1830" font-size="22" font-weight="600">
+    <text x="150" y="34">O código que você escreve</text><text x="500" y="34">O interpretador</text><text x="850" y="34">O resultado</text>
+  </g>
+  <g text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="21">
+    <text x="150" y="132" fill="#0a1830">print("Olá, Mundo!")</text><text x="850" y="132" fill="#0a1830">Olá, Mundo!</text>
+  </g>
+  <text x="500" y="135" text-anchor="middle" fill="#fff" font-size="32" font-weight="600">Python</text>
+  <g text-anchor="middle" fill="#4a5566" font-size="20"><text x="150" y="238">um texto comum</text><text x="500" y="238">lê e executa cada linha</text><text x="850" y="238">aparece na tela</text></g>
+</svg>

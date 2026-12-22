@@ -1,0 +1,47 @@
+---
+title: "Configurando Ambientes de Desenvolvimento"
+pagetitle: "Configurando Ambientes de Desenvolvimento - Python"
+subtitle: "[Python, do navegador ao Docker]{.capa-curso} [Instituto de Ciências Sociais Aplicadas (ICSA) · [UNIFAL-MG]{.sem-quebra}]{.capa-instituicao} [Prof. Rodrigo Martins Pagliares]{.capa-autoria}"
+toc: false
+title-block-banner: recursos/capa/capa-a-constelacao.svg
+title-block-banner-color: "#ffffff"
+---
+
+Bem-vindo ao site do curso. Aqui ficam o cronograma, os slides, os notebooks, os exemplos de código e os enunciados dos exercícios.
+
+## A ideia do curso
+
+Há muitas maneiras de preparar um computador para programar em Python. Neste curso, escrevemos **o mesmo programa pequeno em todas elas** e comparamos o que muda:
+
+```python
+print("Olá, Mundo!")
+```
+
+O programa é sempre igual. O que muda é o **ambiente**: onde o Python está instalado, qual versão é usada e como as bibliotecas são organizadas. Ao final, você saberá escolher uma estratégia para os seus projetos e explicar por quê.
+
+## Informações gerais
+
+| | |
+|---|---|
+| Professor | Rodrigo Martins Pagliares, Instituto de Ciências Sociais Aplicadas (ICSA) |
+| Carga horária | 16h40 (10 aulas de 1h40, duas vezes por semana, em um total de 5 semanas) |
+| Pré-requisitos | Nenhum. Você não precisa saber programar, usar o terminal nem o Git |
+| Sistemas | Windows, macOS e Linux, com um roteiro para cada um nas aulas de instalação |
+| Programa comum | `hello.py`, na pasta [exemplos](https://github.com/pagliares/configurando-ambientes-de-desenvolvimento-python/tree/main/exemplos) do repositório |
+
+## Por onde começar
+
+1. Veja o [cronograma](cronograma.qmd) das 10 aulas.
+2. Crie uma [conta Google](https://accounts.google.com/signup), se ainda não tiver. Ela é a única coisa necessária para a primeira aula.
+3. Abra a página da [aula 1](aulas/aula-01/index.qmd). Nela não instalamos nada: o Python roda no navegador.
+
+## O caminho das 10 aulas
+
+| Etapa | Aulas | O que fazemos |
+|---|:-:|---|
+| Primeiros passos | 1–2 | Um programa no navegador; arquivos, pastas e terminal |
+| Python no seu computador | 3–6 | Instalar o Python, usar um editor e isolar projetos com venv, uv e conda |
+| Notebooks e colaboração | 7–8 | Jupyter local, Colab e Kaggle; Git e GitHub |
+| Ambientes completos | 9–10 | Docker, GitHub Codespaces e a comparação final |
+
+: {tbl-colwidths="[28,12,60]"}

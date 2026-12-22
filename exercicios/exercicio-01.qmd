@@ -1,0 +1,72 @@
+---
+title: "Exercício 1 · Meu primeiro programa"
+subtitle: "Individual · depois da aula 1 · cerca de 1h"
+---
+
+## Objetivo
+
+Escrever um programa seu, provocar erros de propósito para aprender a lê-los e começar o diário de ambientes.
+
+## Preparação
+
+No [Colab](https://colab.research.google.com/), crie um notebook novo e dê a ele o nome `exercicio-01.ipynb`. Separe cada parte com uma célula de texto que diga o que vem a seguir.
+
+## Parte 1: cartão de visita
+
+Escreva um programa que mostre um cartão de visita seu, com pelo menos quatro linhas. Guarde o seu nome e a sua cidade em variáveis e use as duas em mais de um `print`. Por exemplo:
+
+```
+==============================
+Olá! Meu nome é Ana.
+Moro em Varginha.
+Se você passar por Varginha, procure por Ana!
+==============================
+```
+
+Depois, troque só o valor das variáveis e execute de novo. Todas as linhas devem mudar juntas.
+
+## Parte 2: erros de propósito
+
+Copie o seu programa para duas células novas e estrague cada uma de um jeito diferente. Para cada erro, anote em uma célula de texto:
+
+1. O que você mudou.
+2. O nome do erro, que aparece na última linha da mensagem (por exemplo, `SyntaxError`).
+3. Como consertar.
+
+## Parte 3: diário de ambientes
+
+Em uma célula de código, execute:
+
+```python
+import sys
+
+print(sys.version)
+print(sys.executable)
+```
+
+Em uma célula de texto, copie a tabela abaixo e preencha a primeira linha. Ela vai ganhar uma linha nova a cada estratégia do curso.
+
+```markdown
+| Estratégia | Versão do Python | Onde o Python está | Precisei instalar algo? | Observações |
+|---|---|---|---|---|
+| Google Colab | | | | |
+```
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Cartão de visita | 25 min |
+| Erros de propósito | 20 min |
+| Diário de ambientes | 15 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] No menu **Ambiente de execução**, reinicie a sessão e execute todas as células. As únicas mensagens de erro são as da parte 2.
+- [ ] O notebook está salvo no seu Google Drive.
+- [ ] A primeira linha do diário está preenchida.
+
+::: {.callout-note}
+O Colab pode parar na primeira célula com erro quando você pede para executar tudo. Nesse caso, siga executando as células seguintes uma a uma.
+:::

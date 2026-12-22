@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9e92"/></marker></defs>
+  <rect x="10" y="50" width="340" height="230" rx="14" fill="#fff" stroke="#0a1830" stroke-width="2"/>
+  <rect x="650" y="50" width="340" height="230" rx="14" fill="#0a1830"/>
+  <g text-anchor="middle" font-size="25" font-weight="600" fill="#0a1830"><text x="180" y="34">O seu computador</text><text x="820" y="34">Um computador do Google</text></g>
+  <rect x="50" y="90" width="260" height="60" rx="8" fill="#e6f5f3"/><text x="180" y="128" text-anchor="middle" font-size="24" fill="#0a1830">Navegador</text>
+  <g text-anchor="middle" font-size="21" fill="#4a5566"><text x="180" y="195">Você escreve o código</text><text x="180" y="228">e vê o resultado</text></g>
+  <rect x="690" y="90" width="260" height="60" rx="8" fill="#1d3358"/><text x="820" y="128" text-anchor="middle" font-size="24" fill="#fff">Python</text>
+  <g text-anchor="middle" font-size="21" fill="#cfdcf0"><text x="820" y="195">O programa é executado</text><text x="820" y="228">aqui, e não na sua máquina</text></g>
+  <g stroke="#1f9e92" stroke-width="4" fill="none"><path d="M360 135H638" marker-end="url(#s)"/><path d="M640 205H362" marker-end="url(#s)"/></g>
+  <g text-anchor="middle" font-size="21" fill="#0a1830"><text x="500" y="120">código</text><text x="500" y="190">resultado</text><text x="500" y="250" fill="#4a5566">pela internet</text></g>
+</svg>

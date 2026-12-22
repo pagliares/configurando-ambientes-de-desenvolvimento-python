@@ -1,0 +1,56 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "*.ipynb"
+    - "!README.md"
+    - "!DECISOES.md"
+
+lang: pt-BR
+
+# Texto justificado nos slides (ver recursos/slides-alinhamento.html)
+filters:
+  - recursos/slides-alinhamento.lua
+
+website:
+  title: "Ambientes de Desenvolvimento Python"
+  description: "Curso Configurando Ambientes de Desenvolvimento - Python: do Olá, Mundo! no navegador à instalação local, aos notebooks na nuvem e ao Docker."
+  site-url: "https://pagliares.github.io/configurando-ambientes-de-desenvolvimento-python/"
+  repo-url: "https://github.com/pagliares/configurando-ambientes-de-desenvolvimento-python"
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    background: "#0a1830"
+    foreground: "#e8eef7"
+    left:
+      - text: "Início"
+        href: index.qmd
+      - text: "Cronograma"
+        href: cronograma.qmd
+      - text: "Exercícios"
+        href: exercicios/index.qmd
+      - text: "Referências"
+        href: referencias.qmd
+      - text: "Professor"
+        href: "https://pagliares.github.io/introducao-a-ciencia-de-dados/professor.html"
+    right:
+      - icon: github
+        href: "https://github.com/pagliares/configurando-ambientes-de-desenvolvimento-python"
+        aria-label: "Repositório no GitHub"
+  page-footer:
+    # Tamanho, forma e arranjo vão no próprio atributo style, para não depender
+    # de um site.css antigo guardado no cache do navegador.
+    center: '[![](/recursos/capa/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(79,209,197,0.55)" fig-alt="Foto do professor Rodrigo Martins Pagliares"} [[Configurando Ambientes de Desenvolvimento - Python]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/introducao-a-ciencia-de-dados/professor.html) · ICSA/UNIFAL-MG]{style="display:block;line-height:1.45"}]{.rodape-professor style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
+
+format:
+  html:
+    # Modo claro e modo escuro, com ícone de alternância no menu. Na primeira
+    # visita, vale a preferência do sistema operacional.
+    theme:
+      light: cosmo
+      dark: [cosmo, recursos/tema-escuro.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-title: "Nesta página"
+    css: recursos/site.css
