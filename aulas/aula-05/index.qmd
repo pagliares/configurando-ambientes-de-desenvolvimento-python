@@ -59,6 +59,10 @@ Ao final da aula, você consegue:
 | O ambiente parou de funcionar depois que a pasta mudou de nome ou de lugar | Apague a `.venv`, crie outra e instale o `requirements.txt` |
 | O `requirements.txt` parece estranho em outro programa, no Windows | O Windows PowerShell 5.1 grava o arquivo em UTF-16. O pip o lê sem problema. Para outros programas, abra-o no VS Code e salve com a codificação UTF-8 |
 
+## Para praticar em casa
+
+Faça o [exercício 5](../../exercicios/exercicio-05.qmd): duas versões do mesmo pacote lado a lado e um cartão de visita que usa um pacote. Leva cerca de uma hora.
+
 ## Palavras da aula
 
 Pacote

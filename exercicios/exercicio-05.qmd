@@ -1,0 +1,99 @@
+---
+title: "Exercício 5 · Dois projetos, dois ambientes"
+subtitle: "Individual · depois da aula 5 · cerca de 1h"
+---
+
+## Objetivo
+
+Manter duas versões do mesmo pacote no computador sem que uma atrapalhe a outra, escrever um programa que usa um pacote e recriar o ambiente dele em outra pasta.
+
+## Preparação
+
+Você vai precisar da pasta `python-labs`, do terminal (no Windows, o PowerShell) e do VS Code. Os comandos que mudam de um sistema para outro são só estes dois:
+
+| Para | Windows (PowerShell) | macOS e Linux |
+|---|---|---|
+| Criar o ambiente | `py -V:3.13 -m venv .venv` | `python3 -m venv .venv` |
+| Ativar | `.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+
+Se algo falhar, veja a tabela **Se algo não funcionar** da [página da aula 5](../aulas/aula-05/index.qmd#se-algo-não-funcionar).
+
+## Parte 1: duas versões lado a lado
+
+Crie duas pastas, uma para cada projeto:
+
+```bash
+cd ~/python-labs
+mkdir 05-projeto-a
+mkdir 05-projeto-b
+```
+
+Em **cada** pasta:
+
+1. Entre na pasta, crie a `.venv` e ative o ambiente.
+2. Instale o `colorama`. No projeto A, a versão `0.4.5`; no projeto B, a `0.4.6`:
+
+```bash
+python -m pip install colorama==0.4.5
+```
+
+3. Crie o arquivo `versao.py` com este programa e execute-o:
+
+```python
+import sys
+import colorama
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+print("colorama:", colorama.__version__)
+```
+
+4. Saia com `deactivate` antes de passar para a outra pasta.
+
+Depois, volte ao projeto A, ative o ambiente dele e execute `versao.py` de novo. Crie um arquivo `respostas.txt` em `05-projeto-a` e responda:
+
+- A instalação no projeto B mudou alguma coisa no projeto A? Como você sabe?
+- O que aconteceria se os dois projetos usassem o mesmo ambiente?
+
+## Parte 2: o seu programa com um pacote
+
+1. Crie a pasta `05-cartao`, dentro de `python-labs`, com um ambiente próprio.
+2. Instale um pacote: o `colorama`, para usar cores, ou o `cowsay`, para que um personagem diga a mensagem.
+3. Escreva o `cartao.py`, uma versão nova do cartão de visita do [exercício 1](exercicio-01.qmd). Ele deve guardar o seu nome e a sua cidade em variáveis e usar o pacote que você escolheu.
+
+Com o `colorama`, `Fore.RED`, `Fore.BLUE` e `Fore.YELLOW` são outras cores que você pode usar. Com o `cowsay`, experimente trocar `cowsay.cow` por `cowsay.tux`.
+
+## Parte 3: recrie em outra pasta
+
+1. No ambiente do cartão, gere o `requirements.txt`.
+2. Crie a pasta `05-cartao-copia` e copie para ela **apenas** o `cartao.py` e o `requirements.txt`.
+3. Na cópia, crie e ative um ambiente novo e tente executar o programa **antes** de instalar os pacotes. Anote o nome do erro no `respostas.txt`.
+4. Instale os pacotes a partir do `requirements.txt` e execute de novo.
+
+## Parte 4: diário de ambientes
+
+Abra no VS Code o `diario.md`, que está em `python-labs` desde o exercício 4. Acrescente esta linha ao fim da tabela e preencha-a com o que `versao.py` mostrou no projeto A:
+
+```markdown
+| venv e pip | | | | |
+```
+
+Em **Observações**, escreva quais arquivos você enviaria a um colega para que ele recriasse o ambiente.
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| Duas versões lado a lado | 20 min |
+| O seu programa com um pacote | 20 min |
+| Recriar em outra pasta | 15 min |
+| Diário de ambientes | 5 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] `versao.py` mostra 0.4.5 no projeto A e 0.4.6 no projeto B.
+- [ ] O cartão funciona na pasta original e na cópia.
+- [ ] A pasta `.venv` **não** foi copiada: a da cópia foi criada lá.
+- [ ] O `respostas.txt` tem as duas respostas da parte 1 e o erro da parte 3.
+- [ ] O `diario.md` ganhou a linha do venv e pip.

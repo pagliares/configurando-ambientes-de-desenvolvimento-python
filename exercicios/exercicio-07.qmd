@@ -1,0 +1,119 @@
+---
+title: "Exercício 7 · O mesmo notebook em dois lugares"
+subtitle: "Individual · depois da aula 7 · cerca de 1h"
+---
+
+## Objetivo
+
+Criar um notebook no seu computador, executá-lo sem mudanças na nuvem e explicar o que ficou igual, o que mudou e o que sumiu.
+
+## Preparação
+
+Você vai precisar da pasta `07-jupyter`, com o ambiente e o JupyterLab instalados na aula 7. No terminal, entre na pasta, ative o ambiente e abra o JupyterLab:
+
+| Sistema | Ativar |
+|---|---|
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| macOS e Linux | `source .venv/bin/activate` |
+
+```bash
+jupyter lab
+```
+
+**Se o JupyterLab não funcionar no seu computador,** faça a parte 1 no Colab e a parte 2 no Kaggle.
+
+## Parte 1: no seu computador
+
+Crie um notebook chamado `exercicio-07.ipynb`, com estas células, nesta ordem:
+
+1. Uma célula de texto com o título, o seu nome e o objetivo do notebook.
+2. Uma célula de código com `%pip install cowsay`.
+3. Uma célula de código com duas variáveis e uma mensagem sua:
+
+```python
+import cowsay
+
+nome = "Ana"
+cidade = "Varginha"
+cowsay.cow("Olá, Mundo! Sou " + nome + ", de " + cidade)
+```
+
+4. Uma célula de código com as perguntas de sempre:
+
+```python
+import sys
+import platform
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+print("Sistema:", platform.system())
+```
+
+Ao terminar, use **Kernel → Restart Kernel and Run All Cells** e salve. Tudo deve funcionar de cima para baixo.
+
+## Parte 2: na nuvem
+
+Envie o arquivo para o Colab ou para o Kaggle e **não mude nenhuma célula de código**. Execute tudo de novo. No Kaggle, a instalação do pacote só funciona com a internet do notebook ligada.
+
+Acrescente ao fim do notebook uma célula de texto com esta tabela preenchida:
+
+```markdown
+| | No meu computador | Na nuvem |
+|---|---|---|
+| Versão do Python | | |
+| Onde o Python está | | |
+| Sistema | | |
+```
+
+Abaixo dela, explique em duas ou três frases **por que** o mesmo arquivo deu resultados diferentes.
+
+## Parte 3: o que some
+
+Faça esta parte no **Colab**, em um notebook novo chamado `teste-sessao.ipynb`.
+
+1. Crie um arquivo e mostre o conteúdo dele:
+
+```python
+%%writefile recado.txt
+Este arquivo está no computador do Colab.
+```
+
+```python
+print(open("recado.txt").read())
+```
+
+2. Use **Ambiente de execução → Desconectar e excluir o ambiente de execução**.
+3. Execute **só a segunda célula**. Que erro aparece?
+
+No `exercicio-07.ipynb`, acrescente uma célula de texto que responda:
+
+- O notebook continuou lá, mas o arquivo não. Por quê?
+- O que você faria para guardar o arquivo?
+
+## Parte 4: diário de ambientes
+
+Abra o `diario.md`, em `python-labs`, e acrescente estas linhas ao fim da tabela:
+
+```markdown
+| JupyterLab | | | | |
+| Colab (ou Kaggle), aula 7 | | | | |
+```
+
+Se você usou o Colab, compare com a linha da aula 1: a versão do Python ainda é a mesma? Escreva a resposta em **Observações**.
+
+## Tempo previsto
+
+| Atividade | Tempo |
+|---|:-:|
+| No seu computador | 20 min |
+| Na nuvem | 15 min |
+| O que some | 15 min |
+| Diário de ambientes | 10 min |
+| **Total** | **1h** |
+
+## Confira antes de terminar
+
+- [ ] O notebook funciona de cima para baixo depois de reiniciar, nos dois lugares.
+- [ ] O notebook não contém senhas nem dados pessoais de outras pessoas.
+- [ ] A tabela de comparação e as explicações estão preenchidas.
+- [ ] O `diario.md` ganhou duas linhas.
