@@ -47,6 +47,10 @@ Instale o [Quarto](https://quarto.org/docs/get-started/) e rode `quarto preview`
 2. Em `_cronograma_tabela.md`, transforme o tema da aula em link.
 3. Os tempos do **Roteiro da aula** devem somar 1h40.
 
+### Slide final "Dúvidas?"
+
+Entra sozinho no fim de todos os decks, pelo filtro `recursos/slide-duvidas.lua`. Não o escreva em `slides.qmd`.
+
 ### Slides em PDF
 
 Na publicação, o GitHub Actions gera um `slides.pdf` ao lado de cada `slides.html`. Para gerar localmente, depois de `quarto render`: `npm install --no-save playwright && npx playwright install chromium && node scripts/slides-pdf.js`.

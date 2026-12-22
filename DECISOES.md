@@ -30,6 +30,13 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 
 **Decidido.** Os exemplos e os notebooks são executados no Windows, no macOS e no Linux a cada pull request e uma vez por semana, porque instruções de instalação envelhecem rápido.
 
+## 2026-12-22 · Slide final "Dúvidas?"
+
+**Decidido.** Todo deck termina com o slide "Dúvidas?", em que a constelação da capa forma um ponto de interrogação.
+
+- O filtro `recursos/slide-duvidas.lua` acrescenta o slide a todos os decks, inclusive nos das próximas aulas. Não é preciso escrevê-lo em `slides.qmd`.
+- O fundo é gerado por `scripts/gerar_fundo_duvidas.py`, com as cores da capa.
+
 ## Pendente
 
 - Data de início, dias da semana, horário, local e semestre.
