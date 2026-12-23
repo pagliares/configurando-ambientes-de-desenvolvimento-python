@@ -212,6 +212,15 @@ body.quarto-dark .selo-breve { color: #b9c6da; background: #1a2c48; border-color
 body.quarto-dark .selo-construcao { color: #ffd98a; background: #3a2f12; border-color: #6d5a26; }
 body.quarto-dark .selo-publicado { color: #8ff0d0; background: #0f4538; border-color: #24705d; }
 
+/* Figuras do livro: têm texto escuro e fundo transparente, então ganham fundo
+   branco no modo escuro. */
+body.quarto-dark img.figura-livro { background: #fff; padding: 0.8rem; border-radius: 8px; }
+
+/* Saída de programas e outros blocos sem linguagem: no modo escuro, o Quarto
+   deixava o texto preto sobre o fundo azul-noite. */
+body.quarto-dark pre:not(.sourceCode),
+body.quarto-dark pre:not(.sourceCode) > code { color: #dbe4f0; }
+
 /* Chamada para o livro na página inicial */
 .chamada-livro {
   display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
@@ -223,3 +232,11 @@ body.quarto-dark .selo-publicado { color: #8ff0d0; background: #0f4538; border-c
 .chamada-livro .btn:hover, .botao-livro:hover { background: #184b86; border-color: #184b86; }
 body.quarto-dark .chamada-livro { background: #13233d; }
 @media (max-width: 767.98px) { .chamada-livro { flex-direction: column; align-items: flex-start; } }
+
+/* Celular: tabela larga rola dentro do próprio espaço e código no meio do texto
+   quebra a linha, para a página não ficar mais larga que a tela. */
+@media (max-width: 767px) {
+  #quarto-document-content table.table { display: block; overflow-x: auto; }
+  #quarto-document-content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #quarto-document-content td > code { white-space: nowrap; }
+}

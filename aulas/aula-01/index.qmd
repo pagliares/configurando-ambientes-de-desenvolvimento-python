@@ -23,6 +23,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 1.1, Programas e ambientes de desenvolvimento](../../livro/1-1-programas-e-ambientes.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-01-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/configurando-ambientes-de-desenvolvimento-python/blob/main/aulas/aula-01/notebook.ipynb)
 

@@ -3,18 +3,245 @@ title: "1.1 Programas e ambientes de desenvolvimento"
 subtitle: "Capítulo 1 · Primeiros passos"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 1](../aulas/aula-01/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 1](../aulas/aula-01/index.qmd).
 
-## O que vem nesta seção
+Ana escreve um programa de uma linha e ele funciona. Ela manda o arquivo para Bruno, que o abre no computador dele e recebe uma mensagem de erro. O programa é o mesmo, letra por letra. O que mudou?
 
-**As ideias**
+Mudou o que está **em volta** do programa: se há um Python instalado, qual é a versão, quais complementos existem. Esse conjunto é o **ambiente**, e este livro é sobre ele. Para que o ambiente seja a única novidade a cada seção, o programa será sempre este:
 
-- O que é um programa e o que faz o interpretador
-- As peças de um ambiente de desenvolvimento: interpretador, editor e bibliotecas
-- As duas perguntas do livro: qual Python executou o programa e onde ele está
-- Mensagens de erro: como ler e o que procurar
+```python
+print("Olá, Mundo!")
+```
 
-**Na prática**
+Mostrar uma mensagem na tela é uma tradição de quem começa a programar. Também é um bom teste: se a mensagem aparece, tudo o que é preciso para executar um programa simples está funcionando.
 
-- Olá, Mundo! no Google Colab, sem instalar nada
-- O programa `onde_estou.py` e a primeira linha do diário de ambientes
+## As ideias
+
+### O que é um programa
+
+Um **programa** é uma sequência de instruções que um computador executa. Uma receita de bolo também é uma sequência de instruções, mas quem a lê é uma pessoa. Se a receita diz "asse até dourar", a pessoa olha para o forno e decide. O computador não decide nada por conta própria: ele faz exatamente o que está escrito, na ordem em que está escrito.
+
+Por isso não escrevemos programas em português. Usamos uma **linguagem de programação**, um conjunto de palavras e regras em que cada instrução tem um único significado. Neste livro, a linguagem é **Python**.
+
+### Quem executa o programa
+
+O programa que você escreve, chamado de **código**, é só texto. Sozinho, ele não faz nada, como uma receita guardada na gaveta. Quem lê o código e o executa é outro programa, o **interpretador** Python.
+
+![O código é um texto. O interpretador o lê e produz o resultado.](../aulas/aula-01/programa-interpretador.svg){.figura-livro fig-alt="Três caixas ligadas por setas. A primeira traz o código print Olá, Mundo!, que você escreve. A segunda é o interpretador Python, que lê e executa cada linha. A terceira mostra o resultado, Olá, Mundo!, que aparece na tela." width="100%"}
+
+Essa separação explica muita coisa do que vem adiante:
+
+- "Instalar o Python" quer dizer, principalmente, instalar o interpretador.
+- O mesmo código pode ser entregue a interpretadores diferentes, em computadores diferentes.
+- Um computador pode ter vários interpretadores Python instalados. Nesse caso, é preciso saber qual deles respondeu.
+
+### As peças de um ambiente
+
+Um **ambiente de desenvolvimento** é o conjunto de ferramentas usado para escrever e executar programas. Ele se parece com uma cozinha:
+
+| Na cozinha | No ambiente | Para que serve |
+|---|---|---|
+| Receita | Código | Diz o que fazer |
+| Cozinheiro | Interpretador | Executa as instruções |
+| Bancada | Editor | Onde escrevemos e lemos o código |
+| Ingredientes prontos | Bibliotecas | Código que outras pessoas já escreveram |
+
+: {tbl-colwidths="[28,26,46]"}
+
+A receita é o que você cria. O resto precisa estar na cozinha antes de você começar. Todas as ferramentas deste livro, do instalador do Python ao Docker, são maneiras de montar essa cozinha.
+
+### "Na minha máquina funciona"
+
+A mesma receita pode dar errado em outra cozinha, porque o forno é diferente ou falta um ingrediente. Com programas acontece o mesmo:
+
+| O que há de diferente no outro computador | O que pode acontecer |
+|---|---|
+| Não há interpretador Python | O programa nem começa |
+| O interpretador é de uma versão mais antiga | Uma instrução recente não é reconhecida |
+| Falta uma biblioteca | O programa para quando tenta usá-la |
+
+: {tbl-colwidths="[50,50]"}
+
+**Configurar o ambiente** é cuidar dessas diferenças, para que o programa funcione no seu computador, no de um colega e daqui a um ano.
+
+### As duas perguntas do livro
+
+Em todo ambiente novo, vamos fazer as mesmas duas perguntas:
+
+1. **Qual Python** executou o meu programa?
+2. **Onde ele está?**
+
+O próprio Python sabe responder:
+
+```python
+import sys
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+```
+
+A linha `import sys` pede para usar a `sys`, uma biblioteca que já vem com o Python e traz informações sobre o interpretador. Não é preciso decorar esse código. Ele está no arquivo `onde_estou.py`, na [pasta de exemplos](https://github.com/pagliares/configurando-ambientes-de-desenvolvimento-python/tree/main/exemplos) do curso.
+
+### Como ler uma mensagem de erro
+
+Errar faz parte de programar, e um erro como os desta seção não estraga nada no computador. A mensagem que aparece é a tentativa do Python de explicar o que não entendeu. Neste programa, falta fechar as aspas:
+
+```python
+print("Olá, Mundo!)
+```
+
+```
+    print("Olá, Mundo!)
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
+
+Leia de baixo para cima:
+
+1. **A última linha** traz o nome do erro e uma explicação em inglês. *Unterminated string literal* quer dizer "texto não terminado".
+2. **O número da linha** diz onde o Python percebeu o problema. A causa costuma estar ali ou um pouco antes.
+3. **O sinal `^`**, quando aparece, aponta o trecho.
+
+Dois nomes de erro bastam por enquanto:
+
+| Nome | O que significa | Exemplo |
+|---|---|---|
+| `SyntaxError` | O código não segue as regras da linguagem | `print("Olá, Mundo!)` |
+| `NameError` | O código usa um nome que o Python não conhece | `Print("Olá, Mundo!")` |
+
+: {tbl-colwidths="[20,46,34]"}
+
+No segundo exemplo, o problema é a letra maiúscula: para o Python, `Print` e `print` são nomes diferentes.
+
+Há outra diferença entre os dois. O `SyntaxError` aparece antes de o programa começar, e nenhuma linha é executada. O `NameError` aparece durante a execução, e as linhas anteriores já fizeram o seu trabalho.
+
+## Na prática
+
+*Programas testados em 23/12/2026, com Python 3.13. Os menus do Colab ainda serão conferidos.*
+
+Para o primeiro programa, usaremos uma cozinha já montada: o **Google Colab**, um serviço gratuito que funciona no navegador. Só é preciso ter uma [conta Google](https://accounts.google.com/signup). Os passos são os mesmos no Windows, no macOS e no Linux.
+
+### Abra um notebook
+
+O Colab trabalha com **notebooks**, documentos divididos em **células**. Uma célula de texto traz explicações, e uma célula de código traz um programa que pode ser executado.
+
+1. Entre em [colab.research.google.com](https://colab.research.google.com/) com a sua conta Google.
+2. Escolha **Arquivo → Novo notebook no Drive**.
+3. Clique no nome do notebook, no alto da página, e troque-o por `ola-mundo.ipynb`.
+
+Se preferir seguir com os exemplos já digitados, abra o [notebook da aula 1](https://colab.research.google.com/github/pagliares/configurando-ambientes-de-desenvolvimento-python/blob/main/aulas/aula-01/notebook.ipynb) e use **Arquivo → Salvar uma cópia no Drive**. Trabalhe sempre na sua cópia.
+
+### Execute o primeiro programa
+
+Digite na célula de código e aperte **Shift+Enter**:
+
+```python
+print("Olá, Mundo!")
+```
+
+```
+Olá, Mundo!
+```
+
+A primeira execução demora um pouco, porque o Colab está reservando um computador para você. As próximas são rápidas.
+
+O programa tem três partes. `print` é o nome da instrução, que manda mostrar algo na tela. Os parênteses envolvem o que será mostrado. As aspas dizem que aquilo é um texto, e por isso não aparecem no resultado. Veja a diferença que elas fazem:
+
+```python
+print("2 + 3")
+print(2 + 3)
+```
+
+```
+2 + 3
+5
+```
+
+Com aspas, o Python mostra o texto como está. Sem aspas, ele faz a conta e mostra o resultado.
+
+### Guarde um valor em uma variável
+
+Uma **variável** guarda um valor com um nome, para usarmos depois:
+
+```python
+nome = "Ana"
+print("Olá,", nome)
+print("Bem-vinda ao curso,", nome)
+```
+
+```
+Olá, Ana
+Bem-vinda ao curso, Ana
+```
+
+O Python executa uma linha de cada vez, de cima para baixo. Para cumprimentar outra pessoa, basta trocar o valor na primeira linha.
+
+## Onde o programa rodou?
+
+Execute o código das duas perguntas em uma célula nova. A primeira resposta começa com o número da versão, como `3.13`. O Colab atualiza o Python de tempos em tempos, então o seu número pode ser outro. A segunda resposta é um caminho, isto é, o endereço de um arquivo. Os caminhos são assunto da [seção 1.2](1-2-arquivos-pastas-e-terminal.qmd).
+
+Esse endereço não é do seu computador. O navegador só envia o código e mostra o resultado. Quem executa é um computador do Google, emprestado a você:
+
+![No Colab, o código vai e o resultado volta pela internet.](../aulas/aula-01/onde-roda-colab.svg){.figura-livro fig-alt="À esquerda, o seu computador, com o navegador em que você escreve o código e vê o resultado. À direita, um computador do Google com o Python, onde o programa é executado. O código vai e o resultado volta pela internet." width="100%"}
+
+O empréstimo tem prazo. O Colab desliga o computador depois de um tempo sem uso, e o que estava só nele se perde:
+
+| O quê | Onde está | Quando você volta amanhã |
+|---|---|---|
+| O notebook | No seu Google Drive | Continua lá |
+| As variáveis | No computador emprestado | Somem: execute as células de novo |
+
+: {tbl-colwidths="[22,36,42]"}
+
+Anote as duas respostas no seu **diário de ambientes**, uma tabela que ganha uma linha a cada estratégia e que servirá para comparar todas na [seção 4.3](4-3-como-escolher.qmd):
+
+| Estratégia | Versão do Python | Onde o Python está | Precisei instalar algo? | Observações |
+|---|---|---|---|---|
+| Google Colab | | | Não | |
+
+: {tbl-colwidths="[18,18,22,22,20]"}
+
+## Pratique
+
+1. O que este programa mostra? Responda antes de executar.
+
+   ```python
+   cidade = "Varginha"
+   print("cidade")
+   print(cidade)
+   ```
+
+2. Este programa tem um erro. A primeira mensagem aparece na tela? Por quê?
+
+   ```python
+   print("Começou")
+   print("Terminou)
+   ```
+
+3. E neste, a primeira mensagem aparece?
+
+   ```python
+   print("Começou")
+   print(Terminou)
+   ```
+
+4. Bruno recebeu o arquivo de Ana, e o computador dele respondeu que não encontrou o Python. Qual peça do ambiente está faltando? Trocar o código resolve?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Mostra `cidade` e, na linha de baixo, `Varginha`. Com aspas, é o texto. Sem aspas, é o valor da variável.
+2. Não. Faltam as aspas finais, o que é um `SyntaxError`. O Python encontra esse erro antes de começar, e nenhuma linha é executada.
+3. Sim. O código segue as regras, então o programa começa e mostra `Começou`. Na segunda linha, o Python procura uma variável chamada `Terminou`, não encontra e para com um `NameError`.
+4. Falta o interpretador. Trocar o código não resolve, porque não há quem o execute. Bruno pode instalar o Python, como na [seção 2.1](2-1-instalacao-do-python.qmd), ou usar um ambiente pronto, como o Colab.
+:::
+
+Para praticar mais, faça o [exercício 1](../exercicios/exercicio-01.qmd), que também começa o diário de ambientes.
+
+## Resumo
+
+- Um programa é uma sequência de instruções. O código é só texto, e quem o executa é o interpretador.
+- O ambiente de desenvolvimento reúne o interpretador, o editor e as bibliotecas.
+- O mesmo código pode funcionar em um ambiente e falhar em outro.
+- Em todo ambiente, pergunte qual Python executou o programa e onde ele está.
+- Leia as mensagens de erro a partir da última linha.
+- No Colab, o programa roda em um computador emprestado, e não no seu.

@@ -73,7 +73,7 @@ Em **Na prática**, escreva a data em que os passos foram testados. Para criar u
 
 Na publicação, o GitHub Actions reúne as seções em `livro/livro.pdf`, com capa e sumário, na ordem do menu lateral. Para gerar localmente, depois de `quarto render`: `python3 scripts/livro_pdf.py`.
 
-Abas e outros recursos interativos não funcionam no PDF. Nesses trechos, escreva uma versão para cada formato, como no modelo. O estilo do PDF fica em `recursos/livro-pdf/`.
+Abas e outros recursos interativos não funcionam no PDF. Nesses trechos, escreva uma versão para cada formato, como no modelo. As figuras das aulas podem ser usadas no livro, com o caminho `../aulas/aula-NN/figura.svg` e a classe `.figura-livro`. O estilo do PDF fica em `recursos/livro-pdf/`.
 
 ### Slide final "Dúvidas?"
 
