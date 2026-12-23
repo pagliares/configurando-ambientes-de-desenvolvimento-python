@@ -1,0 +1,21 @@
+---
+title: "4.1 Contêineres com Docker"
+subtitle: "Capítulo 4 · Ambientes completos"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 9](../aulas/aula-09/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- O que um contêiner isola que um ambiente virtual não isola
+- Imagem e contêiner
+- Pasta emprestada ou imagem própria
+
+**Na prática**
+
+- Instalar o Docker no Windows, no macOS e no Linux
+- Executar o `hello.py` na imagem oficial do Python
+- Escrever um Dockerfile e construir a imagem
+- Listar e apagar o que ficou guardado

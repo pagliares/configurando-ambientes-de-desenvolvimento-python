@@ -1,0 +1,21 @@
+---
+title: "3.1 Notebooks no computador e na nuvem"
+subtitle: "Capítulo 3 · Notebooks e colaboração"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 7](../aulas/aula-07/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- A página, o arquivo `.ipynb` e o kernel
+- A ordem de execução das células
+- O que vai junto com o notebook e o que fica para trás
+- Cuidados antes de enviar dados para a nuvem
+
+**Na prática**
+
+- JupyterLab em um ambiente virtual
+- O mesmo notebook no Colab e no Kaggle
+- Arquivos e pacotes em um notebook na nuvem

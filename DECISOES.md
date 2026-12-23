@@ -45,6 +45,17 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 - O PDF é gerado na publicação por `scripts/mapa-progresso-pdf.js`, a partir do cronograma e dos exercícios. Os links estão nas páginas Exercícios e Cronograma.
 - Datas, pesos e entrega final não aparecem, porque ainda não foram definidos.
 
+## 2026-12-23 · Livro do curso
+
+**Decidido.** O curso passa a ter um livro do professor, publicado no site e escrito aos poucos, à medida que as aulas avançam. O formato é o do livro de [Algoritmos e Estruturas de Dados I](https://github.com/pagliares/algoritmos-e-estrutura-de-dados-1): item no menu depois de Início, menu lateral, situação de cada seção, registro de mudanças e PDF gerado na publicação.
+
+**Em avaliação.** Título, sumário e organização das seções.
+
+- O título é *Ambientes de Desenvolvimento em Python*.
+- São quatro capítulos, um por etapa do curso, e 11 seções: uma por aula, e duas na aula 10, para que a comparação final tenha seção própria.
+- Cada seção separa **As ideias**, que mudam pouco, de **Na prática**, com os comandos por sistema e a data em que foram testados.
+- As seções começam como "Em breve", só com os temas previstos. A página da aula ganha o link para a seção quando houver texto para ler.
+
 ## Pendente
 
 - Data de início, dias da semana, horário, local e semestre.

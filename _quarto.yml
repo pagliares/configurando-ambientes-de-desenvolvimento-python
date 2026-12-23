@@ -28,6 +28,8 @@ website:
     left:
       - text: "Início"
         href: index.qmd
+      - text: "Livro"
+        href: livro/index.qmd
       - text: "Cronograma"
         href: cronograma.qmd
       - text: "Exercícios"
@@ -40,6 +42,35 @@ website:
       - icon: github
         href: "https://github.com/pagliares/configurando-ambientes-de-desenvolvimento-python"
         aria-label: "Repositório no GitHub"
+  sidebar:
+    # Menu lateral do livro: aparece só nas páginas da pasta livro/.
+    # O PDF do livro segue a ordem deste menu (scripts/livro_pdf.py).
+    - id: livro
+      title: "Livro"
+      style: docked
+      collapse-level: 2
+      contents:
+        - text: "Sobre o livro"
+          href: livro/index.qmd
+        - section: "Capítulo 1 · Primeiros passos"
+          contents:
+            - livro/1-1-programas-e-ambientes.qmd
+            - livro/1-2-arquivos-pastas-e-terminal.qmd
+        - section: "Capítulo 2 · Python no seu computador"
+          contents:
+            - livro/2-1-instalacao-do-python.qmd
+            - livro/2-2-editor-e-depurador.qmd
+            - livro/2-3-pacotes-e-ambientes-virtuais.qmd
+            - livro/2-4-versoes-e-projetos.qmd
+        - section: "Capítulo 3 · Notebooks e colaboração"
+          contents:
+            - livro/3-1-notebooks.qmd
+            - livro/3-2-git-e-github.qmd
+        - section: "Capítulo 4 · Ambientes completos"
+          contents:
+            - livro/4-1-conteineres-com-docker.qmd
+            - livro/4-2-ambientes-na-nuvem.qmd
+            - livro/4-3-como-escolher.qmd
   page-footer:
     # Tamanho, forma e arranjo vão no próprio atributo style, para não depender
     # de um site.css antigo guardado no cache do navegador.

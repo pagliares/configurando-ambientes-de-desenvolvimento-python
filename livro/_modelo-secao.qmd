@@ -1,0 +1,62 @@
+---
+title: "N.M Título da seção"
+subtitle: "Capítulo N · Nome do capítulo"
+---
+
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula X](../aulas/aula-0X/index.qmd).
+
+Um parágrafo com o problema que a ferramenta resolve, de preferência com uma situação que o aluno já viveu.
+
+## As ideias
+
+O que dura: o que a ferramenta faz, por que ela existe e o que ela não faz. Sem comandos de instalação.
+
+## Na prática
+
+*Passos testados em DD/MM/AAAA, com Python 3.13.*
+
+::: {.content-visible when-format="html"}
+::: {.panel-tabset group="sistema"}
+## Windows
+
+```powershell
+py hello.py
+```
+
+## macOS
+
+```bash
+python3 hello.py
+```
+
+## Linux
+
+```bash
+python3 hello.py
+```
+:::
+:::
+
+::: {.content-visible when-format="typst"}
+| Sistema | Comando |
+|---|---|
+| Windows | `py hello.py` |
+| macOS e Linux | `python3 hello.py` |
+:::
+
+## Onde o programa rodou?
+
+O que `sys.version` e `sys.executable` respondem neste ambiente.
+
+## Pratique
+
+1. Exercício curto.
+
+::: {.callout-tip collapse="true"}
+## Resposta
+Texto da resposta.
+:::
+
+## Resumo
+
+- Uma frase por ideia da seção.

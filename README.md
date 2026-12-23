@@ -13,6 +13,10 @@ Todo o material fica neste repositório e é publicado como site pelo GitHub Pag
 ```
 _quarto.yml               configuração do site (Quarto)
 index.qmd                 página inicial
+livro/
+  index.qmd               apresentação, sumário com a situação das seções, registro de mudanças
+  C-S-nome.qmd            um arquivo por seção (C é o capítulo, S é a seção)
+  _modelo-secao.qmd       modelo para escrever uma seção (não é publicado)
 cronograma.qmd            cronograma das 10 aulas
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
 referencias.qmd           documentação oficial das ferramentas
@@ -26,7 +30,7 @@ exemplos/                 hello.py e onde_estou.py, executados em todas as estra
 exercicios/               enunciados dos exercícios
 imagens/                  imagens das páginas
 recursos/                 estilos do site e dos slides, capa e fundos
-scripts/                  slides e mapa de progresso em PDF, testes dos exemplos
+scripts/                  slides, livro e mapa de progresso em PDF, testes dos exemplos
 DECISOES.md               registro das decisões de planejamento do curso
 .github/workflows/        publicação do site e testes em Windows, macOS e Linux
 ```
@@ -47,6 +51,29 @@ Instale o [Quarto](https://quarto.org/docs/get-started/) e rode `quarto preview`
 2. Em `_cronograma_tabela.md`, transforme o tema da aula em link.
 3. Os tempos do **Roteiro da aula** devem somar 1h40.
 4. Crie o enunciado em `exercicios/exercicio-NN.qmd`. A página **Exercícios** o lista sozinha.
+
+### Escrever uma seção do livro
+
+O livro tem quatro capítulos, um por etapa do curso, divididos em seções.
+
+1. Abra o arquivo da seção em `livro/` e use `_modelo-secao.qmd` como ponto de partida. Mantenha o número no título (`"2.1 Instalação do Python"`).
+2. Troque o selo no alto da seção e no sumário (`livro/index.qmd`):
+
+   ```markdown
+   [Em breve]{.selo .selo-breve}
+   [Em construção]{.selo .selo-construcao}
+   [Publicada]{.selo .selo-publicado}
+   ```
+
+3. Anote a mudança no **Registro de mudanças** de `livro/index.qmd` e, nos **Materiais** da página da aula, acrescente o link para a seção.
+
+Em **Na prática**, escreva a data em que os passos foram testados. Para criar uma seção nova, inclua o arquivo também no `sidebar` do `_quarto.yml`.
+
+### Livro em PDF
+
+Na publicação, o GitHub Actions reúne as seções em `livro/livro.pdf`, com capa e sumário, na ordem do menu lateral. Para gerar localmente, depois de `quarto render`: `python3 scripts/livro_pdf.py`.
+
+Abas e outros recursos interativos não funcionam no PDF. Nesses trechos, escreva uma versão para cada formato, como no modelo. O estilo do PDF fica em `recursos/livro-pdf/`.
 
 ### Slide final "Dúvidas?"
 

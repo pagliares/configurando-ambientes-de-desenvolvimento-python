@@ -1,0 +1,20 @@
+---
+title: "1.1 Programas e ambientes de desenvolvimento"
+subtitle: "Capítulo 1 · Primeiros passos"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 1](../aulas/aula-01/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- O que é um programa e o que faz o interpretador
+- As peças de um ambiente de desenvolvimento: interpretador, editor e bibliotecas
+- As duas perguntas do livro: qual Python executou o programa e onde ele está
+- Mensagens de erro: como ler e o que procurar
+
+**Na prática**
+
+- Olá, Mundo! no Google Colab, sem instalar nada
+- O programa `onde_estou.py` e a primeira linha do diário de ambientes

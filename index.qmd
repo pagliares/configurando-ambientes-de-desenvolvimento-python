@@ -7,7 +7,13 @@ title-block-banner: recursos/capa/capa-a-constelacao.svg
 title-block-banner-color: "#ffffff"
 ---
 
-Bem-vindo ao site do curso. Aqui ficam o cronograma, os slides, os notebooks, os exemplos de código e os enunciados dos exercícios.
+Bem-vindo ao site do curso. Aqui ficam o livro, o cronograma, os slides, os notebooks, os exemplos de código e os enunciados dos exercícios.
+
+::: {.chamada-livro}
+**Ambientes de Desenvolvimento em Python** é o livro do curso. Escrevo e publico as seções aqui no site, à medida que as aulas avançam. Também dá para baixar tudo em PDF.
+
+[Abrir o livro](livro/index.qmd){.btn .btn-success}
+:::
 
 ## A ideia do curso
 

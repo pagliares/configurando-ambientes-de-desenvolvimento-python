@@ -1,0 +1,21 @@
+---
+title: "2.3 Pacotes e ambientes virtuais"
+subtitle: "Capítulo 2 · Python no seu computador"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 5](../aulas/aula-05/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- Bibliotecas, pacotes e o PyPI
+- Por que cada projeto deve ter o seu ambiente
+- O que a ativação de um ambiente faz
+- Recriar um ambiente em vez de copiá-lo
+
+**Na prática**
+
+- Criar, ativar e sair de um ambiente com o `venv`
+- Instalar, listar e remover pacotes com o `pip`
+- Registrar os pacotes no `requirements.txt` e recriar o ambiente em outra pasta
