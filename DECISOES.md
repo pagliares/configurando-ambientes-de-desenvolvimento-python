@@ -56,6 +56,14 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 - Cada seção separa **As ideias**, que mudam pouco, de **Na prática**, com os comandos por sistema e a data em que foram testados.
 - As seções começam como "Em breve", só com os temas previstos. A página da aula ganha o link para a seção quando houver texto para ler.
 
+## 2026-12-23 · Rascunho da seção 1.1
+
+**Em avaliação.** O texto parte do material da aula 1 e fica como "Em construção" até a revisão do professor.
+
+- Ana e Bruno, colegas que trocam programas, aparecem no problema de abertura e podem voltar nas próximas seções.
+- O livro não repete a aula: aprofunda a separação entre código e interpretador e a leitura de erros, e deixa o arquivo `hello.py` para a seção 1.2.
+- As figuras das aulas são reaproveitadas, sem cópia, inclusive no PDF.
+
 ## Pendente
 
 - Data de início, dias da semana, horário, local e semestre.

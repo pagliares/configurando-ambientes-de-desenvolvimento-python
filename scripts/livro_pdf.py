@@ -120,6 +120,11 @@ def main():
         shutil.copytree(RAIZ / "livro", livro, ignore=shutil.ignore_patterns("*.qmd"))
         shutil.copytree(RAIZ / "imagens", pasta / "imagens")
         shutil.copytree(ESTILO, livro, dirs_exist_ok=True)
+        # As seções reaproveitam figuras das aulas.
+        for figura in RAIZ.glob("aulas/*/*.svg"):
+            copia = pasta / figura.relative_to(RAIZ)
+            copia.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(figura, copia)
         (pasta / "_quarto.yml").write_text("project:\n  type: default\n", encoding="utf-8")
         (livro / "livro.qmd").write_text(montar(), encoding="utf-8")
         subprocess.run(["quarto", "render", "livro/livro.qmd", "--to", "typst"],

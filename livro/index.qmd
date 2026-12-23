@@ -32,7 +32,7 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 
 | Seção | Aula | Situação |
 |---|:-:|:-:|
-| [1.1 Programas e ambientes de desenvolvimento](1-1-programas-e-ambientes.qmd) | 1 | [Em breve]{.selo .selo-breve} |
+| [1.1 Programas e ambientes de desenvolvimento](1-1-programas-e-ambientes.qmd) | 1 | [Em construção]{.selo .selo-construcao} |
 | [1.2 Arquivos, pastas e terminal](1-2-arquivos-pastas-e-terminal.qmd) | 2 | [Em breve]{.selo .selo-breve} |
 
 : {tbl-colwidths="[62,16,22]"}
@@ -72,5 +72,6 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 | Data | O que mudou |
 |:-:|---|
 | 23/12/2026 | Primeira versão do sumário |
+| 23/12/2026 | Rascunho da seção 1.1: programas e ambientes de desenvolvimento |
 
 : {tbl-colwidths="[22,78]"}
