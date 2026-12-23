@@ -29,7 +29,7 @@ aulas/
 exemplos/                 hello.py e onde_estou.py, executados em todas as estratégias
 exercicios/               enunciados dos exercícios
 imagens/                  imagens das páginas
-recursos/                 estilos do site e dos slides, capa e fundos
+recursos/                 estilos do site e dos slides, capa e fundos, ícones das referências
 scripts/                  slides, livro e mapa de progresso em PDF, testes dos exemplos
 DECISOES.md               registro das decisões de planejamento do curso
 .github/workflows/        publicação do site e testes em Windows, macOS e Linux

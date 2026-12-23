@@ -4,42 +4,50 @@ title: "Referências"
 
 As instruções de instalação mudam com frequência. Por isso, a referência principal do curso é a documentação oficial de cada ferramenta.
 
+::: {.lista-referencias}
+
 ## Python
 
-- [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/), em português
-- [Downloads do Python](https://www.python.org/downloads/)
-- [Python no Windows](https://docs.python.org/pt-br/3/using/windows.html), [no macOS](https://docs.python.org/pt-br/3/using/mac.html) e [no Linux](https://docs.python.org/pt-br/3/using/unix.html)
-- [Homebrew](https://brew.sh/) (macOS) e a [fórmula do Python 3.13](https://formulae.brew.sh/formula/python@3.13)
+- ![](recursos/icones/python.svg){.ref-icone .ref-python alt=""} [Tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/), em português
+- ![](recursos/icones/python.svg){.ref-icone .ref-python alt=""} [Downloads do Python](https://www.python.org/downloads/)
+- ![](recursos/icones/python.svg){.ref-icone .ref-python alt=""} [Python no Windows](https://docs.python.org/pt-br/3/using/windows.html), [no macOS](https://docs.python.org/pt-br/3/using/mac.html) e [no Linux](https://docs.python.org/pt-br/3/using/unix.html)
+- ![](recursos/icones/homebrew.svg){.ref-icone .ref-homebrew alt=""} [Homebrew](https://brew.sh/) (macOS) e a [fórmula do Python 3.13](https://formulae.brew.sh/formula/python@3.13)
 
 ## Terminal e editores
 
-- [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), do Ubuntu; quase tudo vale para o macOS
-- [Arquivos e pastas no PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/samples/working-with-files-and-folders)
-- [Python no VS Code](https://code.visualstudio.com/docs/python/python-tutorial) e [depuração no VS Code](https://code.visualstudio.com/docs/debugtest/debugging)
-- [Primeiro projeto no PyCharm](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html)
+- []{.ref-icone .bi .bi-terminal aria-hidden="true"} [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), do Ubuntu; quase tudo vale para o macOS
+- []{.ref-icone .bi .bi-folder2-open aria-hidden="true"} [Arquivos e pastas no PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/samples/working-with-files-and-folders)
+- []{.ref-icone .bi .bi-code-slash aria-hidden="true"} [Python no VS Code](https://code.visualstudio.com/docs/python/python-tutorial) e [depuração no VS Code](https://code.visualstudio.com/docs/debugtest/debugging)
+- []{.ref-icone .bi .bi-code-square aria-hidden="true"} [Primeiro projeto no PyCharm](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html)
 
 ## Pacotes, versões e ambientes
 
-- [venv](https://docs.python.org/pt-br/3/library/venv.html) e [guia do usuário do pip](https://pip.pypa.io/en/stable/user_guide/)
-- [pyenv](https://github.com/pyenv/pyenv)
-- [uv: trabalhando em projetos](https://docs.astral.sh/uv/guides/projects/)
-- [Miniforge](https://github.com/conda-forge/miniforge) e [instalação do conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/)
+- ![](recursos/icones/python.svg){.ref-icone .ref-python alt=""} [venv](https://docs.python.org/pt-br/3/library/venv.html) e [guia do usuário do pip](https://pip.pypa.io/en/stable/user_guide/)
+- []{.ref-icone .bi .bi-layers aria-hidden="true"} [pyenv](https://github.com/pyenv/pyenv)
+- ![](recursos/icones/uv.svg){.ref-icone .ref-uv alt=""} [uv: trabalhando em projetos](https://docs.astral.sh/uv/guides/projects/)
+- ![](recursos/icones/conda-forge.svg){.ref-icone .ref-conda-forge alt=""} [Miniforge](https://github.com/conda-forge/miniforge) e [instalação do conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/)
 
 ## Notebooks
 
-- [Google Colab](https://colab.research.google.com/) e [perguntas frequentes](https://research.google.com/colaboratory/intl/pt-BR/faq.html)
-- [Projeto Jupyter](https://jupyter.org/)
-- [Notebooks do Kaggle](https://www.kaggle.com/docs/notebooks)
+- []{.ref-icone .bi .bi-journal-code aria-hidden="true"} [Google Colab](https://colab.research.google.com/) e [perguntas frequentes](https://research.google.com/colaboratory/intl/pt-BR/faq.html)
+- ![](recursos/icones/jupyter.svg){.ref-icone .ref-jupyter alt=""} [Projeto Jupyter](https://jupyter.org/)
+- []{.ref-icone .bi .bi-bar-chart-line aria-hidden="true"} [Notebooks do Kaggle](https://www.kaggle.com/docs/notebooks)
 
 ## Contêineres
 
-- [Imagem oficial do Python no Docker Hub](https://hub.docker.com/_/python)
-- [Como escrever um Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
-- [Instalação do Docker Desktop](https://docs.docker.com/desktop/) e [Colima](https://github.com/abiosoft/colima), alternativa aberta para macOS e Linux
+- []{.ref-icone .bi .bi-box-seam aria-hidden="true"} [Imagem oficial do Python no Docker Hub](https://hub.docker.com/_/python)
+- []{.ref-icone .bi .bi-file-earmark-code aria-hidden="true"} [Como escrever um Dockerfile](https://docs.docker.com/get-started/docker-concepts/building-images/writing-a-dockerfile/)
+- []{.ref-icone .bi .bi-download aria-hidden="true"} [Instalação do Docker Desktop](https://docs.docker.com/desktop/) e [Colima](https://github.com/abiosoft/colima), alternativa aberta para macOS e Linux
 
 ## Git, GitHub e Codespaces
 
-- [*Pro Git*](https://git-scm.com/book/pt-br/v2), livro oficial do Git, em português, e [instalação do Git](https://git-scm.com/install/)
-- [Primeiros passos com o Git no GitHub](https://docs.github.com/pt/get-started/git-basics/set-up-git)
-- [Git no VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
-- [GitHub Codespaces](https://docs.github.com/pt/codespaces) e a [cota gratuita](https://docs.github.com/pt/billing/concepts/product-billing/github-codespaces)
+- ![](recursos/icones/git.svg){.ref-icone .ref-git alt=""} [*Pro Git*](https://git-scm.com/book/pt-br/v2), livro oficial do Git, em português, e [instalação do Git](https://git-scm.com/install/)
+- ![](recursos/icones/github.svg){.ref-icone .ref-github alt=""} [Primeiros passos com o Git no GitHub](https://docs.github.com/pt/get-started/git-basics/set-up-git)
+- []{.ref-icone .bi .bi-code-slash aria-hidden="true"} [Git no VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
+- ![](recursos/icones/github.svg){.ref-icone .ref-github alt=""} [GitHub Codespaces](https://docs.github.com/pt/codespaces) e a [cota gratuita](https://docs.github.com/pt/billing/concepts/product-billing/github-codespaces)
+
+:::
+
+::: {.creditos-icones}
+Os logotipos são marcas dos seus donos e só identificam cada ferramenta; o curso não tem vínculo com eles. Python™ e o logotipo do Python são marcas da Python Software Foundation. Jupyter® e o logotipo do Jupyter são marcas da LF Charities. Logotipo do Git: [Jason Long](https://git-scm.com/community/logos), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [Origem e licença de cada ícone](https://github.com/pagliares/configurando-ambientes-de-desenvolvimento-python/blob/main/recursos/icones/CREDITOS.md).
+:::

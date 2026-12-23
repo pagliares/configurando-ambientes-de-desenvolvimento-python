@@ -153,6 +153,22 @@ img.capa-livro {
   .livro > .quarto-figure { flex-basis: 68px; }
   .livro img.capa-livro { width: 68px; }
 }
+/* Cada referência tem um ícone no lugar do marcador da lista: o logotipo da
+   ferramenta (recursos/icones/, com a origem em CREDITOS.md) ou um ícone
+   genérico, quando a marca não permite usar o logotipo. */
+.lista-referencias ul { list-style: none; padding-left: 0; }
+.lista-referencias li { position: relative; padding-left: 2.5rem; margin-bottom: 0.7rem; }
+.lista-referencias .ref-icone {
+  position: absolute; left: 0; top: 0.05rem; width: 1.5rem; height: 1.5rem;
+}
+.lista-referencias img.ref-icone { object-fit: contain; }
+.lista-referencias .bi { font-size: 1.35rem; line-height: 1.5rem; text-align: center; color: #1f5fa8; }
+.lista-referencias .bi::before { display: block; line-height: inherit; }
+body.quarto-dark .lista-referencias .bi { color: #7cc4ff; }
+/* No modo escuro, o GitHub usa a versão branca do logotipo. */
+body.quarto-dark .lista-referencias .ref-github { filter: invert(1); }
+.creditos-icones { margin-top: 2.5rem; font-size: 0.8rem; opacity: 0.8; }
+
 /* Endereços longos quebram linha em vez de alargar a página no celular. */
 a.uri { overflow-wrap: anywhere; }
 
