@@ -22,6 +22,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 2.2, Editor e depurador](../../livro/2-2-editor-e-depurador.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-04-slides.pdf"}
 - Documentação oficial: [Python no VS Code](https://code.visualstudio.com/docs/python/python-tutorial) e [primeiro projeto no PyCharm](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html)
 

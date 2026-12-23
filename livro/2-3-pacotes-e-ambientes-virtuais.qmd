@@ -3,19 +3,218 @@ title: "2.3 Pacotes e ambientes virtuais"
 subtitle: "Capítulo 2 · Python no seu computador"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 5](../aulas/aula-05/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 5](../aulas/aula-05/index.qmd).
 
-## O que vem nesta seção
+Bruno tem dois projetos. O primeiro usa a versão 1 de uma biblioteca e funciona há meses. Para o segundo, ele instala a versão 2 da mesma biblioteca. O projeto novo funciona, e o antigo para. Bruno não mexeu em nenhuma linha dele.
 
-**As ideias**
+Esse é o problema mais comum de quem programa em Python, e a solução cabe em uma frase: **um ambiente para cada projeto**. Esta seção explica o que é esse ambiente e como criá-lo com o que já vem no Python.
 
-- Bibliotecas, pacotes e o PyPI
-- Por que cada projeto deve ter o seu ambiente
-- O que a ativação de um ambiente faz
-- Recriar um ambiente em vez de copiá-lo
+## As ideias
 
-**Na prática**
+### Bibliotecas, pacotes e o PyPI
 
-- Criar, ativar e sair de um ambiente com o `venv`
-- Instalar, listar e remover pacotes com o `pip`
-- Registrar os pacotes no `requirements.txt` e recriar o ambiente em outra pasta
+Uma **biblioteca** é código pronto, que usamos com `import`. Algumas já vêm com o Python e formam a **biblioteca padrão**. É o caso da `sys`, do nosso `onde_estou.py`.
+
+As outras são distribuídas como **pacotes**. Eles ficam no **PyPI** ([pypi.org](https://pypi.org/)), o catálogo público de pacotes de Python, e quem os baixa e instala é um programa chamado **pip**. O PyPI é a loja, e o pip é o botão de instalar.
+
+Qualquer pessoa pode publicar no PyPI, e há pacotes maliciosos com nomes quase iguais aos famosos. Confira o nome antes de instalar.
+
+Um pacote de que o projeto precisa para funcionar é uma **dependência** dele.
+
+### Por que isolar
+
+Um Python guarda **uma versão** de cada pacote. Se todos os projetos usam o mesmo Python, instalar uma versão nova para um deles muda o ambiente de todos:
+
+![Sem isolamento, os projetos disputam o mesmo pacote. Com um ambiente para cada um, os dois funcionam.](../aulas/aula-05/ambientes-isolados.svg){.figura-livro fig-alt="À esquerda, sem isolamento: os projetos A e B usam o mesmo Python, em que só cabe uma versão do pacote; o projeto A precisa da versão 1 e deixa de funcionar porque está instalada a versão 2. À direita, com ambientes: cada projeto tem a sua pasta .venv, com a versão de que precisa, e os dois funcionam." width="100%"}
+
+Há um segundo motivo. Em muitas distribuições Linux e no Homebrew, o Python pertence a quem o instalou, e outros programas dependem dele. Nesses casos, o pip se recusa a instalar pacotes e mostra o erro `externally-managed-environment`. A própria mensagem sugere a saída: criar um ambiente virtual. A opção `--break-system-packages` força a instalação e, como o nome avisa, pode quebrar o sistema. Não a use.
+
+### O que é um ambiente virtual
+
+Um **ambiente virtual** é uma pasta, em geral chamada `.venv`, dentro da pasta do projeto. Ela aponta para um Python que já está instalado e guarda os pacotes daquele projeto.
+
+Duas consequências importam:
+
+- **Ele não traz um Python novo.** A versão é a do Python que o criou. O que muda é o lugar dos pacotes.
+- **Ele é descartável.** Tudo o que há na `.venv` pode ser instalado de novo. Por isso o seu código fica fora dela, ao lado.
+
+### O que a ativação faz
+
+**Ativar** um ambiente é pôr a pasta dele no começo do `PATH`. A partir daí, pela regra da [seção 2.1](2-1-instalacao-do-python.qmd), a palavra `python` encontra primeiro o Python do ambiente. Nada mais muda no computador.
+
+Isso explica por que a ativação vale só para aquela janela do terminal: cada janela tem o seu `PATH`. E mostra que ela é uma comodidade. Quem chama o Python do ambiente pelo caminho, como em `.venv/bin/python hello.py`, não precisa ativar nada.
+
+### Recriar em vez de copiar
+
+A `.venv` guarda caminhos absolutos do seu computador. Se você a copiar para outro lugar, ou só mudar o nome da pasta do projeto, esses caminhos passam a apontar para onde não há nada.
+
+A saída é não tratar o ambiente como algo valioso. O que vale a pena guardar é a **lista** do que foi instalado, com as versões. Com ela, qualquer pessoa monta um ambiente equivalente. A lista cabe em um arquivo de texto chamado `requirements.txt`.
+
+| Vai para o colega | Não vai |
+|---|---|
+| O código | A pasta `.venv` |
+| O `requirements.txt` | |
+
+: {tbl-colwidths="[50,50]"}
+
+Essa troca, de guardar o ambiente para guardar a **descrição** dele, volta em todas as ferramentas do resto do livro.
+
+## Na prática
+
+*Passos testados em 23/12/2026, no Linux, com Python 3.13. No Windows e no macOS, ainda serão conferidos.*
+
+O programa ganha cor, com ajuda do pacote `colorama`:
+
+```python
+from colorama import Fore, just_fix_windows_console
+
+just_fix_windows_console()
+print(Fore.GREEN + "Olá, Mundo!" + Fore.RESET)
+```
+
+### Prepare a pasta
+
+```bash
+cd ~/python-labs
+mkdir 05-venv
+cd 05-venv
+cp ../hello.py .
+cp ../onde_estou.py .
+```
+
+Salve o programa colorido nessa pasta, com o nome `hello_cor.py`. Se você o executar agora, a última linha da mensagem será:
+
+```
+ModuleNotFoundError: No module named 'colorama'
+```
+
+O programa está certo. O que falta está no ambiente.
+
+### Crie e ative o ambiente
+
+| | Windows (PowerShell) | macOS e Linux |
+|---|---|---|
+| Criar | `py -V:3.13 -m venv .venv` | `python3 -m venv .venv` |
+| Ativar | `.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
+| Sair | `deactivate` | `deactivate` |
+
+: {tbl-colwidths="[14,43,43]"}
+
+O primeiro comando pede ao Python que execute o módulo `venv` e crie uma pasta chamada `.venv`. Ele não mostra nada quando dá certo. Depois da ativação, o nome do ambiente aparece no começo da linha:
+
+```
+(.venv) ana@notebook:~/python-labs/05-venv$
+```
+
+Com o ambiente ativo, o comando é `python` nos três sistemas.
+
+Se o PowerShell recusar a ativação, libere os *scripts* para o seu usuário, uma única vez, e tente de novo:
+
+```powershell
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+### Instale o pacote
+
+```bash
+python -m pip install colorama
+python hello_cor.py
+```
+
+Agora a mensagem aparece em verde.
+
+Por que `python -m pip`, e não só `pip`? Porque um computador pode ter vários Pythons, e cada um tem o seu pip. Assim, você usa o pip **deste** Python, o do ambiente ativo.
+
+| Para | Comando |
+|---|---|
+| Ver o que está instalado | `python -m pip list` |
+| Instalar uma versão exata | `python -m pip install colorama==0.4.6` |
+| Remover | `python -m pip uninstall colorama` |
+
+: {tbl-colwidths="[36,64]"}
+
+O VS Code também precisa saber do ambiente. Clique na versão do Python, na barra de status, e escolha o da pasta `.venv`.
+
+### Registre e recrie
+
+```bash
+python -m pip freeze > requirements.txt
+```
+
+O sinal `>` guarda o resultado em um arquivo, em vez de mostrá-lo na tela. O `requirements.txt` fica assim:
+
+```
+colorama==0.4.6
+```
+
+Agora faça o papel do colega. Saia do ambiente e leve para outra pasta só o código e a lista:
+
+```bash
+deactivate
+mkdir ../05-venv-copia
+cp hello_cor.py ../05-venv-copia
+cp requirements.txt ../05-venv-copia
+cd ../05-venv-copia
+```
+
+Crie e ative um ambiente novo, como antes, e instale o que está na lista:
+
+```bash
+python -m pip install -r requirements.txt
+python hello_cor.py
+```
+
+A lista tem um limite: ela não registra a **versão do Python**. Por enquanto, escreva essa informação nas instruções do projeto. As ferramentas da [seção 2.4](2-4-versoes-e-projetos.qmd) cuidam também disso.
+
+## Onde o programa rodou?
+
+Execute o `onde_estou.py` com o ambiente ativo e compare com o que você anotou na seção 2.1:
+
+- a **versão** é a mesma, porque o ambiente usa o Python que o criou;
+- o **caminho** agora passa pela pasta do projeto e termina em `.venv/bin/python`, ou em `.venv\Scripts\python.exe` no Windows.
+
+Acrescente a linha ao diário:
+
+| Estratégia | Versão do Python | Onde o Python está | Precisei instalar algo? | Observações |
+|---|---|---|---|---|
+| venv e pip | | | Não, já vem com o Python | Recriar com o `requirements.txt` |
+
+: {tbl-colwidths="[16,17,20,22,25]"}
+
+### Quando dá errado
+
+| O que acontece | O que fazer |
+|---|---|
+| `ModuleNotFoundError` depois de instalar | O ambiente não está ativo, ou o editor usa outro Python |
+| `externally-managed-environment` | Você está fora do ambiente. Ative-o |
+| No Ubuntu ou no Debian, falta o `ensurepip` | Execute `sudo apt install python3-venv` e crie o ambiente outra vez |
+| O ambiente parou depois de renomear a pasta | Apague a `.venv`, crie outra e use o `requirements.txt` |
+
+: {tbl-colwidths="[42,58]"}
+
+A primeira pergunta é sempre a mesma: **o `(.venv)` está aparecendo no terminal?**
+
+## Pratique
+
+1. Ana ativa a `.venv` em uma janela do terminal e abre outra. Na segunda, o `import colorama` falha. Por quê?
+2. O Python que criou a `.venv` é o 3.12. Dentro do ambiente, o `sys.version` mostra o quê?
+3. Bruno envia o projeto a Ana com a pasta `.venv` junto, em um arquivo de 200 MB. O que ele deveria ter enviado?
+4. O `requirements.txt` de um projeto diz `colorama==0.4.6`. O de outro diz só `colorama`. Qual dos dois dá mais garantia de que o programa funcionará daqui a um ano?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. A ativação muda o `PATH` só daquela janela. Na segunda, responde outro Python, que não tem o pacote.
+2. A versão 3.12. O ambiente virtual não traz um Python novo.
+3. O código e o `requirements.txt`. A `.venv` tem caminhos do computador dele e não funcionaria no de Ana.
+4. O primeiro, porque instala sempre a mesma versão. O segundo instala a mais nova do dia, que pode ter mudado.
+:::
+
+Para praticar mais, faça o [exercício 5](../exercicios/exercicio-05.qmd), com duas versões do mesmo pacote lado a lado.
+
+## Resumo
+
+- Um pacote é código pronto, distribuído pelo PyPI e instalado pelo pip.
+- Um Python guarda uma versão de cada pacote. Por isso, use um ambiente por projeto.
+- O ambiente virtual é uma pasta descartável, com os pacotes de um projeto.
+- Ativar é pôr essa pasta no começo do `PATH`, só naquela janela.
+- Compartilhe o código e o `requirements.txt`, nunca a `.venv`.

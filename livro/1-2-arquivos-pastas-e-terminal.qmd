@@ -3,18 +3,223 @@ title: "1.2 Arquivos, pastas e terminal"
 subtitle: "Capítulo 1 · Primeiros passos"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 2](../aulas/aula-02/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 2](../aulas/aula-02/index.qmd).
 
-## O que vem nesta seção
+Na [seção 1.1](1-1-programas-e-ambientes.qmd), o programa rodou em um computador emprestado. Agora Ana quer guardá-lo no computador dela. Ela salva o programa, fecha a janela e, no dia seguinte, não sabe dizer onde ele está.
 
-**As ideias**
+Quem usa o computador pela janela resolve isso procurando com os olhos. Para programar, precisamos de mais precisão: as ferramentas deste livro trabalham com arquivos, e é preciso dizer a elas **qual** arquivo e **onde**. Esta seção trata desse endereço e do lugar em que o escrevemos, o terminal.
 
-- Arquivos, extensões e pastas
-- Caminho absoluto e caminho relativo
-- O que é o terminal e como se lê um comando
+## As ideias
 
-**Na prática**
+### Um programa é um arquivo de texto
 
-- Abrir o terminal no Windows, no macOS e no Linux
-- Navegar com `pwd`, `ls` e `cd`
-- Criar a pasta `python-labs` e o arquivo `hello.py`
+Um **arquivo** é um conteúdo guardado no computador com um nome. Um programa em Python é um arquivo de **texto simples**: só letras, números e sinais, sem negrito, cor ou tamanho. Por isso não usamos o Word para programar. Ele guarda a formatação junto com o texto, e o Python não a entende.
+
+O fim do nome, depois do último ponto, é a **extensão**. Ela indica o tipo do conteúdo:
+
+| Nome | O que é |
+|---|---|
+| `hello.py` | Programa em Python |
+| `notebook.ipynb` | Notebook, como os do Colab |
+| `requirements.txt` | Texto simples |
+
+: {tbl-colwidths="[34,66]"}
+
+A extensão é só parte do nome. Trocá-la não converte o arquivo, assim como trocar o rótulo de um pote não muda o que há dentro.
+
+### Pastas e caminhos
+
+Uma **pasta**, também chamada de **diretório**, guarda arquivos e outras pastas. O conjunto forma uma árvore:
+
+![As pastas da Ana.](../aulas/aula-02/arvore-pastas.svg){.figura-livro fig-alt="Árvore de pastas. No topo, a pasta pessoal ana. Dentro dela estão as pastas python-labs e Downloads. Dentro de python-labs estão o arquivo hello.py e a pasta teste." width="100%"}
+
+O **caminho** é o endereço de um arquivo nessa árvore: a lista das pastas que levam até ele. Há duas maneiras de escrevê-lo.
+
+O **caminho absoluto** começa do início da árvore e vale em qualquer situação, como um endereço completo com CEP:
+
+| Sistema | Caminho absoluto do `hello.py` da Ana |
+|---|---|
+| Windows | `C:\Users\Ana\python-labs\hello.py` |
+| macOS | `/Users/ana/python-labs/hello.py` |
+| Linux | `/home/ana/python-labs/hello.py` |
+
+: {tbl-colwidths="[22,78]"}
+
+O **caminho relativo** começa na pasta em que você está, como "a segunda porta à direita". Se Ana está na pasta pessoal, o caminho relativo é `python-labs/hello.py`. Se ela já está em `python-labs`, é só `hello.py`.
+
+O caminho relativo é mais curto, mas depende de onde você está. Boa parte dos erros de "arquivo não encontrado" vem daí: o arquivo existe, e o caminho está certo para **outra** pasta.
+
+Três apelidos aparecem em todo lugar:
+
+| Apelido | O que é |
+|:-:|---|
+| `.` | A pasta atual |
+| `..` | A pasta de fora, que contém a atual |
+| `~` | A sua pasta pessoal |
+
+: {tbl-colwidths="[20,80]"}
+
+### O terminal
+
+O **terminal** é um programa em que damos ordens ao computador por escrito. Você digita um comando, aperta **Enter** e lê a resposta.
+
+É como trocar o cardápio com fotos por uma conversa com o garçom. Exige saber o que pedir, mas permite pedir com precisão. Há também uma vantagem prática: um comando pode ser copiado, repetido, enviado a um colega e guardado em um arquivo. Uma sequência de cliques, não. É por isso que a documentação das ferramentas de programação quase sempre vem em forma de comandos.
+
+O terminal mostra um texto quando está pronto para ouvir, o ***prompt***:
+
+| Sistema | O que aparece |
+|---|---|
+| Windows | `PS C:\Users\Ana>` |
+| macOS | `ana@macbook ~ %` |
+| Linux | `ana@notebook:~$` |
+
+: {tbl-colwidths="[22,78]"}
+
+Digite sempre depois dele. Neste livro, os comandos aparecem sem o *prompt*.
+
+### Como se lê um comando
+
+```bash
+mkdir python-labs
+```
+
+A primeira palavra é o **comando**, o que fazer: `mkdir` vem de *make directory*, criar pasta. O que vem depois são os **argumentos**, com o quê. Entre as partes há sempre um **espaço**, e é por causa dele que um nome de pasta com espaço precisa de aspas: `cd "meu projeto"`.
+
+Vale aqui o que vale para um programa: o computador faz exatamente o que está escrito. Sem o espaço, `mkdirpython-labs` é um comando que não existe.
+
+::: {.callout-warning}
+## Leia antes de colar
+O terminal obedece sem perguntar. Não cole um comando que você não entende, e confira de onde ele veio. Cuidado também com `rm`, que apaga de vez, sem passar pela lixeira.
+:::
+
+## Na prática
+
+*Comandos testados em 23/12/2026, no Linux. No Windows e no macOS, ainda serão conferidos.*
+
+### Abra o terminal
+
+| Sistema | Como abrir |
+|---|---|
+| Windows | Menu Iniciar, digite **PowerShell** e abra o Windows PowerShell |
+| macOS | Lupa do Spotlight, digite **Terminal** |
+| Linux (Ubuntu) | **Ctrl+Alt+T**, ou procure por **Terminal** nos aplicativos |
+
+: {tbl-colwidths="[22,78]"}
+
+No Windows, não use o Prompt de Comando (cmd): alguns comandos são diferentes.
+
+### Ande pelas pastas
+
+Seis comandos bastam para quase tudo, e têm o mesmo nome nos três sistemas:
+
+| Comando | O que faz |
+|---|---|
+| `pwd` | Mostra a pasta atual: **onde estou?** |
+| `ls` | Lista o que há nela: **o que há aqui?** |
+| `cd pasta` | Entra em uma pasta. `cd ..` sai dela, e `cd ~` volta à pasta pessoal |
+| `mkdir pasta` | Cria uma pasta |
+| `cat arquivo` | Mostra o conteúdo de um arquivo de texto |
+| `cp arquivo destino` | Copia um arquivo |
+
+: {tbl-colwidths="[28,72]"}
+
+Três teclas poupam trabalho. **Tab** completa o nome que você começou a digitar. A **seta para cima** traz de volta os comandos anteriores. **Ctrl+C** interrompe um comando que não termina.
+
+O **Tab** serve também de teste. Se o nome não se completa, talvez você não esteja na pasta que imagina.
+
+### Crie a pasta do curso
+
+Todos os experimentos do livro ficam em uma pasta chamada `python-labs`, direto na sua pasta pessoal:
+
+```bash
+cd ~
+mkdir python-labs
+cd python-labs
+pwd
+```
+
+O último comando deve mostrar um caminho terminado em `python-labs`.
+
+Evite criar essa pasta dentro do OneDrive, do iCloud ou do Google Drive. A sincronização pode atrapalhar os ambientes dos próximos capítulos, que têm milhares de arquivos pequenos. No Windows, a **Área de Trabalho** e **Documentos** muitas vezes já estão no OneDrive.
+
+### Crie o `hello.py`
+
+No Windows:
+
+```powershell
+Set-Content hello.py 'print("Olá, Mundo!")' -Encoding utf8
+```
+
+No macOS e no Linux:
+
+```bash
+echo 'print("Olá, Mundo!")' > hello.py
+```
+
+O comando grava em `hello.py` o texto que está entre aspas simples. Se o arquivo já existir, o conteúdo antigo é substituído sem aviso.
+
+O comando do Windows é maior por causa do "á" de "Olá". O computador guarda letras como números, e a tabela que liga umas aos outros se chama **codificação**. O Python espera a codificação UTF-8. O Windows PowerShell usa outra por padrão, e `-Encoding utf8` corrige isso.
+
+Confira o resultado:
+
+```bash
+ls
+cat hello.py
+```
+
+```
+hello.py
+print("Olá, Mundo!")
+```
+
+O `cat` mostra o **código**, e não a mensagem. O arquivo existe, mas ninguém o executou. Falta o interpretador, que é o assunto da [seção 2.1](2-1-instalacao-do-python.qmd).
+
+### Quando dá errado
+
+| O que o terminal diz | O que houve | O que fazer |
+|---|---|---|
+| `command not found` ou "não é reconhecido" | O comando não existe ou foi digitado errado | Confira a escrita e os espaços |
+| `No such file or directory` ou "não é possível localizar o caminho" | O arquivo ou a pasta não está ali | Use `pwd` e `ls` |
+| `File exists` ou "já existe" | A pasta já foi criada | Entre nela com `cd` |
+
+: {tbl-colwidths="[38,32,30]"}
+
+Quase sempre, a resposta está nas duas perguntas do terminal: **onde estou?** e **o que há aqui?**
+
+No Windows e no macOS, há mais uma causa comum. O sistema pode esconder a extensão, e um arquivo que aparece como `hello.py` se chama, na verdade, `hello.py.txt`. O `ls` mostra sempre o nome inteiro.
+
+## Pratique
+
+Use a árvore de pastas da figura. Ana está em `python-labs`.
+
+1. Qual é o caminho relativo até `hello.py`? E até a pasta `Downloads`?
+2. Ana executa `cd teste` e depois `cat hello.py`. O que acontece? Como ela pode ver o arquivo sem sair de `teste`?
+3. Sem executar, diga que pasta o `pwd` mostra no fim:
+
+   ```bash
+   cd ~
+   cd python-labs
+   cd teste
+   cd ../..
+   pwd
+   ```
+
+4. Bruno recebeu de Ana a instrução "abra `/Users/ana/python-labs/hello.py`". Por que ela não funciona no computador dele?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. `hello.py` e `../Downloads`.
+2. O terminal diz que o arquivo não existe, porque não há `hello.py` em `teste`. O comando `cat ../hello.py` funciona.
+3. A pasta pessoal. O caminho `../..` sai de `teste` para `python-labs` e de `python-labs` para a pasta pessoal.
+4. O caminho absoluto só vale no computador de Ana. No de Bruno, a pasta pessoal tem outro nome. Um caminho relativo à pasta do projeto serviria aos dois.
+:::
+
+Para praticar mais, faça o [exercício 2](../exercicios/exercicio-02.qmd).
+
+## Resumo
+
+- Um programa em Python é um arquivo de texto simples, com a extensão `.py`.
+- O caminho absoluto vale em qualquer situação. O relativo depende da pasta em que você está.
+- O terminal recebe ordens por escrito, que podem ser copiadas e repetidas.
+- Um comando tem partes separadas por espaços: o que fazer e com o quê.
+- Quando algo falha, pergunte onde você está (`pwd`) e o que há ali (`ls`).

@@ -23,6 +23,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 3.1, Notebooks no computador e na nuvem](../../livro/3-1-notebooks.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-07-slides.pdf"}
 - [Notebook da aula](notebook.ipynb) [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pagliares/configurando-ambientes-de-desenvolvimento-python/blob/main/aulas/aula-07/notebook.ipynb) · para usar no JupyterLab ou no Kaggle, clique com o botão direito [neste arquivo](https://raw.githubusercontent.com/pagliares/configurando-ambientes-de-desenvolvimento-python/main/aulas/aula-07/notebook.ipynb) e salve o link na pasta `07-jupyter`, com o nome `notebook.ipynb`
 

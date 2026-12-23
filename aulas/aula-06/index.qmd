@@ -24,6 +24,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 2.4, Versões e projetos: pyenv, uv e conda](../../livro/2-4-versoes-e-projetos.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-06-slides.pdf"}
 
 ## Roteiro da aula

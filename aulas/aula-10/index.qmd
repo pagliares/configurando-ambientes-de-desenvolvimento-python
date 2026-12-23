@@ -22,6 +22,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 4.2, Ambientes na nuvem com o Codespaces](../../livro/4-2-ambientes-na-nuvem.qmd) e [seção 4.3, Como escolher o seu ambiente](../../livro/4-3-como-escolher.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-10-slides.pdf"}
 
 ## Roteiro da aula

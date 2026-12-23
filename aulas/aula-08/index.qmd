@@ -24,6 +24,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 3.2, Controle de versão com Git e GitHub](../../livro/3-2-git-e-github.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-08-slides.pdf"}
 
 ## Roteiro da aula

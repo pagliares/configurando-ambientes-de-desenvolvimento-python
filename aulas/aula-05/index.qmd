@@ -22,6 +22,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 2.3, Pacotes e ambientes virtuais](../../livro/2-3-pacotes-e-ambientes-virtuais.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-05-slides.pdf"}
 
 ## Roteiro da aula

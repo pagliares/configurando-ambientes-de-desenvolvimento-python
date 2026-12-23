@@ -36,6 +36,7 @@ docker pull python:3.13-slim
 
 ## Materiais
 
+- Livro: [seção 4.1, Contêineres com Docker](../../livro/4-1-conteineres-com-docker.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-09-slides.pdf"}
 
 ## Roteiro da aula

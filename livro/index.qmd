@@ -33,7 +33,7 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 | Seção | Aula | Situação |
 |---|:-:|:-:|
 | [1.1 Programas e ambientes de desenvolvimento](1-1-programas-e-ambientes.qmd) | 1 | [Em construção]{.selo .selo-construcao} |
-| [1.2 Arquivos, pastas e terminal](1-2-arquivos-pastas-e-terminal.qmd) | 2 | [Em breve]{.selo .selo-breve} |
+| [1.2 Arquivos, pastas e terminal](1-2-arquivos-pastas-e-terminal.qmd) | 2 | [Em construção]{.selo .selo-construcao} |
 
 : {tbl-colwidths="[62,16,22]"}
 
@@ -41,10 +41,10 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 
 | Seção | Aula | Situação |
 |---|:-:|:-:|
-| [2.1 Instalação do Python](2-1-instalacao-do-python.qmd) | 3 | [Em breve]{.selo .selo-breve} |
-| [2.2 Editor e depurador](2-2-editor-e-depurador.qmd) | 4 | [Em breve]{.selo .selo-breve} |
-| [2.3 Pacotes e ambientes virtuais](2-3-pacotes-e-ambientes-virtuais.qmd) | 5 | [Em breve]{.selo .selo-breve} |
-| [2.4 Versões e projetos: pyenv, uv e conda](2-4-versoes-e-projetos.qmd) | 6 | [Em breve]{.selo .selo-breve} |
+| [2.1 Instalação do Python](2-1-instalacao-do-python.qmd) | 3 | [Em construção]{.selo .selo-construcao} |
+| [2.2 Editor e depurador](2-2-editor-e-depurador.qmd) | 4 | [Em construção]{.selo .selo-construcao} |
+| [2.3 Pacotes e ambientes virtuais](2-3-pacotes-e-ambientes-virtuais.qmd) | 5 | [Em construção]{.selo .selo-construcao} |
+| [2.4 Versões e projetos: pyenv, uv e conda](2-4-versoes-e-projetos.qmd) | 6 | [Em construção]{.selo .selo-construcao} |
 
 : {tbl-colwidths="[62,16,22]"}
 
@@ -52,8 +52,8 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 
 | Seção | Aula | Situação |
 |---|:-:|:-:|
-| [3.1 Notebooks no computador e na nuvem](3-1-notebooks.qmd) | 7 | [Em breve]{.selo .selo-breve} |
-| [3.2 Controle de versão com Git e GitHub](3-2-git-e-github.qmd) | 8 | [Em breve]{.selo .selo-breve} |
+| [3.1 Notebooks no computador e na nuvem](3-1-notebooks.qmd) | 7 | [Em construção]{.selo .selo-construcao} |
+| [3.2 Controle de versão com Git e GitHub](3-2-git-e-github.qmd) | 8 | [Em construção]{.selo .selo-construcao} |
 
 : {tbl-colwidths="[62,16,22]"}
 
@@ -61,9 +61,9 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 
 | Seção | Aula | Situação |
 |---|:-:|:-:|
-| [4.1 Contêineres com Docker](4-1-conteineres-com-docker.qmd) | 9 | [Em breve]{.selo .selo-breve} |
-| [4.2 Ambientes na nuvem com o Codespaces](4-2-ambientes-na-nuvem.qmd) | 10 | [Em breve]{.selo .selo-breve} |
-| [4.3 Como escolher o seu ambiente](4-3-como-escolher.qmd) | 10 | [Em breve]{.selo .selo-breve} |
+| [4.1 Contêineres com Docker](4-1-conteineres-com-docker.qmd) | 9 | [Em construção]{.selo .selo-construcao} |
+| [4.2 Ambientes na nuvem com o Codespaces](4-2-ambientes-na-nuvem.qmd) | 10 | [Em construção]{.selo .selo-construcao} |
+| [4.3 Como escolher o seu ambiente](4-3-como-escolher.qmd) | 10 | [Em construção]{.selo .selo-construcao} |
 
 : {tbl-colwidths="[62,16,22]"}
 
@@ -73,5 +73,6 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 |:-:|---|
 | 23/12/2026 | Primeira versão do sumário |
 | 23/12/2026 | Rascunho da seção 1.1: programas e ambientes de desenvolvimento |
+| 23/12/2026 | Rascunho das outras dez seções: o livro tem uma primeira versão completa |
 
 : {tbl-colwidths="[22,78]"}

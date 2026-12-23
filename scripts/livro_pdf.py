@@ -26,8 +26,8 @@ LINHAS_CAPA = [
     "Instituto de Ciências Sociais Aplicadas (ICSA) · UNIFAL-MG",
 ]
 NOTA = (
-    "Este livro é escrito aos poucos, à medida que o curso avança. As seções marcadas como “Em breve” "
-    f"trazem só os temas previstos. A versão mais recente está em {SITE}livro/."
+    "Este livro é escrito aos poucos, à medida que o curso avança. As seções marcadas como “Em construção” "
+    f"ainda passarão por revisão. A versão mais recente está em {SITE}livro/."
 )
 
 
@@ -104,7 +104,8 @@ format:
 """]
     for titulo, secoes in ler_sumario():
         partes.append(f"```{{=typst}}\n#pagebreak(weak: true)\n```\n\n# {titulo}\n")
-        partes.extend(ler_secao(arquivo) for arquivo in secoes)
+        # Cada seção começa em uma página nova.
+        partes.append("```{=typst}\n#pagebreak()\n```\n\n".join(ler_secao(s) + "\n" for s in secoes))
     return "\n".join(partes)
 
 

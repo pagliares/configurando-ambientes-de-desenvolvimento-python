@@ -3,19 +3,212 @@ title: "4.1 Contêineres com Docker"
 subtitle: "Capítulo 4 · Ambientes completos"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 9](../aulas/aula-09/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 9](../aulas/aula-09/index.qmd).
 
-## O que vem nesta seção
+Ana e Bruno já trabalham com a mesma versão do Python e as mesmas versões dos pacotes. Mesmo assim, um programa funciona no Linux dela e falha no Windows dele. A diferença agora está mais embaixo: no próprio sistema e nos programas instalados nele.
 
-**As ideias**
+Dá para isolar também essa parte. Nesta seção, o `hello.py` será executado por um Python que **não está instalado** no seu computador, e depois irá dentro de um pacote que já leva o Python junto.
 
-- O que um contêiner isola que um ambiente virtual não isola
-- Imagem e contêiner
-- Pasta emprestada ou imagem própria
+## As ideias
 
-**Na prática**
+### O que faltava isolar
 
-- Instalar o Docker no Windows, no macOS e no Linux
-- Executar o `hello.py` na imagem oficial do Python
-- Escrever um Dockerfile e construir a imagem
-- Listar e apagar o que ficou guardado
+Um programa se apoia em camadas: as bibliotecas, o Python e o sistema. Cada ferramenta separa mais uma:
+
+![O que cada um isola.](../aulas/aula-09/venv-ou-conteiner.svg){.figura-livro fig-alt="Duas pilhas de camadas: o seu programa, bibliotecas, Python e sistema. No ambiente virtual, só o programa e as bibliotecas ficam separados para o projeto; o Python e o sistema são os do computador. No contêiner, as quatro camadas ficam separadas, incluindo os arquivos de um Linux." width="100%"}
+
+Um **contêiner** leva tudo junto: o programa, as bibliotecas, o Python e os arquivos de um pequeno Linux. Ele isola mais, e também ocupa mais espaço e exige mais do computador. Para um projeto de estudo, um ambiente virtual quase sempre basta.
+
+### Imagem e contêiner
+
+As duas palavras aparecem juntas e querem dizer coisas diferentes:
+
+- a **imagem** é o pacote pronto, que não muda;
+- o **contêiner** é a imagem em execução.
+
+De uma imagem saem quantos contêineres você quiser. A imagem, por sua vez, é feita a partir de uma receita, um arquivo de texto chamado **Dockerfile**:
+
+![Do Dockerfile à imagem, e da imagem aos contêineres.](../aulas/aula-09/imagem-e-conteiner.svg){.figura-livro fig-alt="Um Dockerfile, a receita escrita, vira uma imagem, o pacote pronto, com o comando docker build. A partir de uma única imagem, o comando docker run cria vários contêineres." width="100%"}
+
+Voltando à cozinha da [seção 1.1](1-1-programas-e-ambientes.qmd): o Dockerfile é a receita da marmita, a imagem é a marmita congelada, e o contêiner é a marmita servida. Quem a recebe não precisa ter os ingredientes nem saber cozinhar. Precisa só do micro-ondas, que é o Docker.
+
+### O contêiner não vê o seu computador
+
+O isolamento vale para os dois lados. O contêiner não atrapalha o seu computador e também não enxerga os seus arquivos. Para que ele use o `hello.py`, há duas saídas:
+
+| | Pasta emprestada | Imagem própria |
+|---|---|---|
+| O que é | O contêiner acessa uma pasta do seu computador | Os arquivos são copiados para dentro da imagem |
+| Mudanças no código | Aparecem na hora | Exigem construir de novo |
+| Boa para | Desenvolver | Distribuir e reproduzir |
+
+: {tbl-colwidths="[24,38,38]"}
+
+Há ainda uma consequência que surpreende. O que é gravado dentro de um contêiner fica nele e some quando ele é apagado. O que precisa durar deve estar em uma pasta emprestada ou na imagem.
+
+### Por que há um Linux no meio
+
+Os contêineres deste livro são Linux. Em um computador com Linux, eles rodam direto. No Windows e no macOS, o Docker cria um computador virtual pequeno, com Linux, e roda os contêineres ali. Por isso ele pede mais memória nesses sistemas, e por isso o resultado é igual nos três.
+
+## Na prática
+
+*Execução e construção testadas em 23/12/2026, no Linux, com a imagem `python:3.13-slim`. As instalações e os comandos no Windows e no macOS ainda serão conferidos.*
+
+### Instale o Docker
+
+| Sistema | O que instalar |
+|---|---|
+| Windows | [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/), com o WSL 2 |
+| macOS | [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) ou [Colima](https://github.com/abiosoft/colima) |
+| Linux | [Docker Engine](https://docs.docker.com/engine/install/), pela página da sua distribuição |
+
+: {tbl-colwidths="[18,82]"}
+
+No Windows, instale antes o WSL, com `wsl --install`, no PowerShell aberto como administrador, e reinicie. O Docker Desktop pede 8 GB de memória no Windows.
+
+O Docker Desktop é gratuito para uso pessoal, educação e empresas pequenas. Empresas maiores e órgãos do governo precisam de assinatura, segundo a [licença](https://docs.docker.com/subscription/desktop-license/) consultada em dezembro de 2026. Em um computador da universidade ou do trabalho, pergunte antes de instalar.
+
+Se o seu computador não aceitar o Docker, faça esta seção em um codespace, que já o traz. A [seção 4.2](4-2-ambientes-na-nuvem.qmd) mostra como abrir um.
+
+Com o Docker ligado, confira:
+
+```bash
+docker run --rm hello-world
+```
+
+### Execute um Python que não é seu
+
+```bash
+docker run --rm python:3.13-slim python --version
+```
+
+```
+Python 3.13.18
+```
+
+O `python:3.13-slim` é a imagem oficial do Python 3.13, em versão enxuta. Na primeira vez, o Docker a baixa. O `python --version` é o comando executado dentro do contêiner, e o `--rm` apaga o contêiner no fim.
+
+Agora, o nosso programa, na pasta do repositório da [seção 3.2](3-2-git-e-github.qmd):
+
+```bash
+cd ~/python-labs/meu-ambiente-python
+docker run --rm python:3.13-slim python hello.py
+```
+
+```
+python: can't open file '//hello.py': [Errno 2] No such file or directory
+```
+
+É o isolamento em ação. Empreste a pasta. O comando é uma linha só:
+
+```bash
+docker run --rm -v "${PWD}:/app:ro" -w /app python:3.13-slim python hello.py
+```
+
+```
+Olá, Mundo!
+```
+
+| Parte | O que faz |
+|---|---|
+| `-v "${PWD}:/app:ro"` | Mostra a pasta atual ao contêiner como `/app`, só para leitura |
+| `-w /app` | Começa dentro de `/app` |
+| `python:3.13-slim` | A imagem usada |
+| `python hello.py` | O comando executado lá dentro |
+
+: {tbl-colwidths="[34,66]"}
+
+### Construa a sua imagem
+
+No VS Code, crie na pasta do projeto um arquivo chamado `Dockerfile`, com D maiúsculo e sem extensão:
+
+```dockerfile
+FROM python:3.13-slim
+WORKDIR /app
+COPY hello.py onde_estou.py ./
+CMD ["python", "hello.py"]
+```
+
+São quatro linhas, lidas de cima para baixo, como um programa. O `FROM` escolhe a imagem de partida. O `WORKDIR` define a pasta de trabalho. O `COPY` copia os arquivos para dentro. O `CMD` diz o que executar quando o contêiner começa. Um projeto com pacotes teria também um `RUN`, que executa um comando durante a construção.
+
+```bash
+docker build -t python-hello:1.0 .
+docker run --rm python-hello:1.0
+```
+
+```
+Olá, Mundo!
+```
+
+O `-t` dá um nome e uma versão à imagem. O **ponto** no final é obrigatório e diz em que pasta estão os arquivos. Desta vez não foi preciso emprestar nada: o programa está na imagem.
+
+Acrescente uma linha ao `hello.py` e execute de novo a `python-hello:1.0`. A linha nova não aparece, porque a imagem guarda a cópia feita na hora da construção. Para incluí-la, construa outra versão:
+
+```bash
+docker build -t python-hello:1.1 .
+docker run --rm python-hello:1.1
+```
+
+Depois do teste, apague a linha nova, para o `hello.py` voltar ao original.
+
+### Arrume a casa
+
+As imagens ocupam espaço. A do Python enxuto tem quase 200 MB:
+
+```bash
+docker image ls
+docker image rm python-hello:1.0
+```
+
+Evite o `docker system prune -a`, que apaga todas as imagens sem uso, inclusive as de outros projetos. E desligue o Docker quando terminar, pelo menu do Docker Desktop ou com `colima stop`.
+
+## Onde o programa rodou?
+
+```bash
+docker run --rm python-hello:1.1 python onde_estou.py
+```
+
+```
+Versão do Python: 3.13.18 (main, Dec 19 2026, 03:03:39) [GCC 14.2.0]
+Onde o Python está: /usr/local/bin/python
+```
+
+O caminho é o mesmo para qualquer pessoa, em qualquer sistema, porque é um caminho **dentro do contêiner**. No diário, anote que a receita para recriar é o `Dockerfile`, e guarde-o no Git.
+
+O nome `python:3.13-slim` acompanha as correções da série 3.13, e a imagem construída daqui a um ano pode ter outra revisão. Para fixar mais, use a versão completa, como em `FROM python:3.13.18-slim`.
+
+### Quando dá errado
+
+| O que acontece | O que fazer |
+|---|---|
+| `failed to connect to the docker API` | O Docker está desligado. Abra o Docker Desktop, execute `colima start` ou, no Linux, `sudo systemctl start docker` |
+| `permission denied`, no Linux | Falta entrar no grupo `docker`, como explica a [documentação](https://docs.docker.com/engine/install/linux-postinstall/) |
+| `can't open file '/app/hello.py'` | Você está em outra pasta. Entre em `meu-ambiente-python` |
+| `failed to read dockerfile` | O arquivo está em outra pasta ou se chama `Dockerfile.txt` |
+
+: {tbl-colwidths="[40,60]"}
+
+## Pratique
+
+1. Ana executa três vezes `docker run --rm python-hello:1.0`. Quantas imagens e quantos contêineres foram usados?
+2. Um programa grava o arquivo `resultado.txt` dentro de um contêiner iniciado com `--rm`, sem pasta emprestada. Onde está o arquivo depois que o programa termina?
+3. Bruno mudou o `hello.py`, e o contêiner mostra a mensagem antiga. Ele está usando a pasta emprestada ou a imagem própria?
+4. Para um trabalho individual que usa só pacotes de Python, você escolheria venv ou Docker? E para um programa que rodará todos os dias em um servidor Linux?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Uma imagem e três contêineres, um por execução.
+2. Em lugar nenhum: sumiu com o contêiner. Para guardá-lo, é preciso emprestar uma pasta, sem o `:ro`, que só permite leitura.
+3. A imagem própria. Com a pasta emprestada, a mudança apareceria na hora. Falta construir a imagem de novo.
+4. O venv basta para o trabalho e é mais leve. No servidor, o Docker ajuda, porque o sistema vai junto com o programa.
+:::
+
+Para praticar mais, faça o [exercício 9](../exercicios/exercicio-09.qmd), que inclui uma biblioteca na imagem.
+
+## Resumo
+
+- O contêiner isola o programa, as bibliotecas, o Python e os arquivos do sistema.
+- A imagem é o pacote pronto. O contêiner é a imagem em execução.
+- O contêiner não vê os seus arquivos: empreste a pasta ou copie-os para a imagem.
+- O Dockerfile é a receita, em texto, e deve ficar no Git.
+- Isolar mais custa mais. Use o Docker quando o sistema também importa.
