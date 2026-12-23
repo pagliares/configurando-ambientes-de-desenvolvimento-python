@@ -17,7 +17,7 @@ As instruções de instalação mudam com frequência. Por isso, a referência p
 
 - []{.ref-icone .bi .bi-terminal aria-hidden="true"} [The Linux command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners), do Ubuntu; quase tudo vale para o macOS
 - []{.ref-icone .bi .bi-folder2-open aria-hidden="true"} [Arquivos e pastas no PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/samples/working-with-files-and-folders)
-- []{.ref-icone .bi .bi-code-slash aria-hidden="true"} [Python no VS Code](https://code.visualstudio.com/docs/python/python-tutorial) e [depuração no VS Code](https://code.visualstudio.com/docs/debugtest/debugging)
+- ![](recursos/icones/vscode.svg){.ref-icone .ref-vscode alt=""} [Python no VS Code](https://code.visualstudio.com/docs/python/python-tutorial) e [depuração no VS Code](https://code.visualstudio.com/docs/debugtest/debugging)
 - []{.ref-icone .bi .bi-code-square aria-hidden="true"} [Primeiro projeto no PyCharm](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html)
 
 ## Pacotes, versões e ambientes
@@ -43,7 +43,7 @@ As instruções de instalação mudam com frequência. Por isso, a referência p
 
 - ![](recursos/icones/git.svg){.ref-icone .ref-git alt=""} [*Pro Git*](https://git-scm.com/book/pt-br/v2), livro oficial do Git, em português, e [instalação do Git](https://git-scm.com/install/)
 - ![](recursos/icones/github.svg){.ref-icone .ref-github alt=""} [Primeiros passos com o Git no GitHub](https://docs.github.com/pt/get-started/git-basics/set-up-git)
-- []{.ref-icone .bi .bi-code-slash aria-hidden="true"} [Git no VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
+- ![](recursos/icones/vscode.svg){.ref-icone .ref-vscode alt=""} [Git no VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview)
 - ![](recursos/icones/github.svg){.ref-icone .ref-github alt=""} [GitHub Codespaces](https://docs.github.com/pt/codespaces) e a [cota gratuita](https://docs.github.com/pt/billing/concepts/product-billing/github-codespaces)
 
 :::

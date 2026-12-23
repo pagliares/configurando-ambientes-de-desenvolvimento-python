@@ -1,6 +1,6 @@
 # Origem e licença dos logotipos
 
-Usados na página **Referências**, ao lado do link para cada projeto. Os logotipos são marcas dos seus donos e não estão cobertos pela licença MIT deste repositório. Não mude cores nem desenho: as regras de Python, Jupyter e GitHub pedem o logotipo sem alteração.
+Usados na página **Referências**, ao lado do link para cada projeto. Os logotipos são marcas dos seus donos e não estão cobertos pela licença MIT deste repositório. Não mude cores nem desenho: as regras de Python, Jupyter, GitHub e VS Code pedem o logotipo sem alteração.
 
 | Arquivo | Origem | Licença do arquivo e regra da marca |
 |---|---|---|
@@ -11,6 +11,7 @@ Usados na página **Referências**, ao lado do link para cada projeto. Os logoti
 | `conda-forge.svg` | [conda-forge.github.io](https://github.com/conda-forge/conda-forge.github.io) | BSD 3-Clause; só a área visível foi ajustada, para o desenho não sair cortado |
 | `uv.svg` | [astral-sh/uv](https://github.com/astral-sh/uv) | MIT ou Apache 2.0 |
 | `github.svg` | [Simple Icons](https://simpleicons.org/) | CC0; [regras da marca](https://brand.github.com/foundations/logo) |
+| `vscode.svg` | [Página da marca do VS Code](https://code.visualstudio.com/brand) | A Microsoft permite usar o ícone, sem alteração, em tutoriais e em links para o site do VS Code |
 
 As demais referências usam ícones genéricos do Bootstrap Icons (MIT), que já vêm com o Quarto. O Docker, por exemplo, só permite usar o logotipo com autorização.
 
