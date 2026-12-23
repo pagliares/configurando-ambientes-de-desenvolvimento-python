@@ -1,0 +1,20 @@
+---
+title: "1.2 Arquivos, pastas e terminal"
+subtitle: "Capítulo 1 · Primeiros passos"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 2](../aulas/aula-02/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- Arquivos, extensões e pastas
+- Caminho absoluto e caminho relativo
+- O que é o terminal e como se lê um comando
+
+**Na prática**
+
+- Abrir o terminal no Windows, no macOS e no Linux
+- Navegar com `pwd`, `ls` e `cd`
+- Criar a pasta `python-labs` e o arquivo `hello.py`

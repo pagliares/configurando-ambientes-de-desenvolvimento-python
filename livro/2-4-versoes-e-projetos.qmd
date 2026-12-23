@@ -1,0 +1,21 @@
+---
+title: "2.4 Versões e projetos: pyenv, uv e conda"
+subtitle: "Capítulo 2 · Python no seu computador"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 6](../aulas/aula-06/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- Quem cuida de quê: versões do Python, ambientes e pacotes
+- Arquivo de projeto e arquivo de trava
+- Quando os pacotes não são só de Python
+- Critérios para escolher a ferramenta
+
+**Na prática**
+
+- Duas versões do Python com o pyenv, no macOS e no Linux, e com o `py`, no Windows
+- Um projeto completo com o uv
+- Um ambiente com o conda, a partir do Miniforge

@@ -1,0 +1,19 @@
+---
+title: "4.2 Ambientes na nuvem com o Codespaces"
+subtitle: "Capítulo 4 · Ambientes completos"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 10](../aulas/aula-10/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- Um computador inteiro emprestado: a diferença para o Colab
+- O ambiente descrito em um arquivo, junto com o projeto
+
+**Na prática**
+
+- Criar um codespace e executar o `hello.py`
+- Escrever o `devcontainer.json` e reconstruir o ambiente
+- Acompanhar a cota gratuita, parar e apagar codespaces

@@ -1,0 +1,22 @@
+---
+title: "3.2 Controle de versão com Git e GitHub"
+subtitle: "Capítulo 3 · Notebooks e colaboração"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 8](../aulas/aula-08/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- Por que guardar o histórico de um projeto
+- Git e GitHub não são a mesma coisa
+- O caminho de uma mudança: editar, preparar, salvar e enviar
+- O que não deve ir para o repositório
+
+**Na prática**
+
+- Instalar o Git e entrar no GitHub
+- Clonar um repositório
+- `git status`, `git add`, `git commit`, `git push` e `git pull`
+- Escrever um `.gitignore`

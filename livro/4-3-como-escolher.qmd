@@ -1,0 +1,19 @@
+---
+title: "4.3 Como escolher o seu ambiente"
+subtitle: "Capítulo 4 · Ambientes completos"
+---
+
+[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 10](../aulas/aula-10/index.qmd).
+
+## O que vem nesta seção
+
+**As ideias**
+
+- O que cada estratégia do livro gerencia, isola e permite recriar
+- Não existe a melhor de todas: uma ordem para decidir
+- O que continua valendo quando as ferramentas mudam
+
+**Na prática**
+
+- Completar o diário de ambientes e montar a tabela comparativa
+- Casos para decidir e justificar

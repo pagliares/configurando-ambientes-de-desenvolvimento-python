@@ -1,0 +1,76 @@
+---
+title: "Ambientes de Desenvolvimento em Python"
+subtitle: "O livro do curso · Prof. Rodrigo Martins Pagliares"
+---
+
+Este é o livro do curso. Escrevo o texto aos poucos, à medida que as aulas avançam, e publico cada seção aqui assim que fica pronta. Uma seção já publicada pode ganhar exemplos e correções depois das aulas, então vale voltar a ela.
+
+[Baixar o livro em PDF](livro.pdf){.btn .btn-primary .botao-livro download="ambientes-de-desenvolvimento-em-python.pdf"}
+
+O PDF é gerado de novo a cada mudança no site. A capa traz a data da versão.
+
+## Como o livro se organiza
+
+O livro acompanha o curso: o mesmo `hello.py` é executado em todos os ambientes, e o que interessa é o que muda de um para outro. Os quatro capítulos são as quatro etapas do curso.
+
+Cada seção tem duas partes:
+
+- **As ideias** explicam o que a ferramenta faz e por que ela existe. Mudam pouco com o tempo.
+- **Na prática** traz os comandos para Windows, macOS e Linux. Instalações e telas mudam com frequência, então essa parte indica a data em que os passos foram testados.
+
+A situação de cada seção aparece no sumário:
+
+- [Em breve]{.selo .selo-breve} ainda não comecei a escrever; a página mostra só os temas previstos.
+- [Em construção]{.selo .selo-construcao} já dá para ler, mas falta alguma parte.
+- [Publicada]{.selo .selo-publicado} completa, pronta para estudar.
+
+Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use o link **Criar uma issue**, ao lado de cada página.
+
+## Sumário
+
+### Capítulo 1 · Primeiros passos
+
+| Seção | Aula | Situação |
+|---|:-:|:-:|
+| [1.1 Programas e ambientes de desenvolvimento](1-1-programas-e-ambientes.qmd) | 1 | [Em breve]{.selo .selo-breve} |
+| [1.2 Arquivos, pastas e terminal](1-2-arquivos-pastas-e-terminal.qmd) | 2 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Capítulo 2 · Python no seu computador
+
+| Seção | Aula | Situação |
+|---|:-:|:-:|
+| [2.1 Instalação do Python](2-1-instalacao-do-python.qmd) | 3 | [Em breve]{.selo .selo-breve} |
+| [2.2 Editor e depurador](2-2-editor-e-depurador.qmd) | 4 | [Em breve]{.selo .selo-breve} |
+| [2.3 Pacotes e ambientes virtuais](2-3-pacotes-e-ambientes-virtuais.qmd) | 5 | [Em breve]{.selo .selo-breve} |
+| [2.4 Versões e projetos: pyenv, uv e conda](2-4-versoes-e-projetos.qmd) | 6 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Capítulo 3 · Notebooks e colaboração
+
+| Seção | Aula | Situação |
+|---|:-:|:-:|
+| [3.1 Notebooks no computador e na nuvem](3-1-notebooks.qmd) | 7 | [Em breve]{.selo .selo-breve} |
+| [3.2 Controle de versão com Git e GitHub](3-2-git-e-github.qmd) | 8 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+### Capítulo 4 · Ambientes completos
+
+| Seção | Aula | Situação |
+|---|:-:|:-:|
+| [4.1 Contêineres com Docker](4-1-conteineres-com-docker.qmd) | 9 | [Em breve]{.selo .selo-breve} |
+| [4.2 Ambientes na nuvem com o Codespaces](4-2-ambientes-na-nuvem.qmd) | 10 | [Em breve]{.selo .selo-breve} |
+| [4.3 Como escolher o seu ambiente](4-3-como-escolher.qmd) | 10 | [Em breve]{.selo .selo-breve} |
+
+: {tbl-colwidths="[62,16,22]"}
+
+## Registro de mudanças
+
+| Data | O que mudou |
+|:-:|---|
+| 23/12/2026 | Primeira versão do sumário |
+
+: {tbl-colwidths="[22,78]"}

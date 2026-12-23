@@ -25,6 +25,8 @@ jobs:
           version: 1.11.10
       - name: Renderizar site
         run: quarto render
+      - name: Gerar o livro em PDF
+        run: python3 scripts/livro_pdf.py _site
       - uses: actions/setup-node@v7
         with:
           node-version: 24
