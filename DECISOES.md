@@ -64,6 +64,16 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 - O livro não repete a aula: aprofunda a separação entre código e interpretador e a leitura de erros, e deixa o arquivo `hello.py` para a seção 1.2.
 - As figuras das aulas são reaproveitadas, sem cópia, inclusive no PDF.
 
+## 2026-12-23 · Primeira versão completa do livro
+
+**Decidido.** O livro é revisado em duas passadas: uma leitura rápida, para fechar a primeira versão, e outra mais rigorosa, com atualizações aos poucos. Até a segunda, as seções ficam como "Em construção".
+
+**Em avaliação.** As seções 1.2 a 4.3 seguem o formato da 1.1 e partem do material das aulas.
+
+- O que não pôde ser testado em cada seção está em `livro/_a-conferir.md`.
+- O livro explica o uv com mais detalhe do que o pyenv e o conda, por servir aos três sistemas.
+- O editor e o Git não ganham linha no diário de ambientes, porque não trazem um Python.
+
 ## Pendente
 
 - Data de início, dias da semana, horário, local e semestre.

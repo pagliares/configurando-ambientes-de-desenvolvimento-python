@@ -3,19 +3,216 @@ title: "2.1 Instalação do Python"
 subtitle: "Capítulo 2 · Python no seu computador"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 3](../aulas/aula-03/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 3](../aulas/aula-03/index.qmd).
 
-## O que vem nesta seção
+Bruno instala o Python, abre o terminal, digita o comando e lê que ele não existe. Fecha tudo, tenta de novo mais tarde e funciona, mas com uma versão que não é a que ele instalou. Nada disso é defeito. São duas consequências de como o terminal encontra os programas.
 
-**As ideias**
+Instalar o Python leva poucos minutos. Mais importante é saber responder, depois, **qual** Python está sendo usado. Esta seção trata das duas coisas.
 
-- O Python do sistema e o Python instalado por você
-- Versões do Python: série e revisão
-- O que é um gerenciador de pacotes do sistema
-- A variável `PATH`: como o terminal encontra o Python
+## As ideias
 
-**Na prática**
+### Talvez já exista um Python aí
 
-- Instalar no Windows, no macOS e no Linux
-- Executar o `hello.py` e descobrir qual Python respondeu
-- Usar o modo interativo (REPL)
+- Muitas distribuições **Linux** trazem o Python, porque partes do próprio sistema dependem dele.
+- O **macOS** pode ter um, das ferramentas de desenvolvimento da Apple. Costuma ser antigo.
+- O **Windows** não traz o Python.
+
+O Python que veio com o sistema pertence ao sistema. Se você o alterar ou remover, outros programas podem parar de funcionar. A regra do livro é deixá-lo como está e instalar o nosso ao lado.
+
+### O que diz o número da versão
+
+Em `3.13.17`, os dois primeiros números formam a **série**, 3.13, e o último é a **revisão**, 17. Uma série nova traz recursos novos. Uma revisão nova traz só correções.
+
+Na prática, dois computadores com a mesma série e revisões diferentes costumam se comportar do mesmo jeito. Entre séries diferentes, um programa pode funcionar em uma e falhar na outra.
+
+Este livro usa a série **3.13**. Ela não precisa ser a mais nova: projetos reais escolhem uma versão e ficam nela, para que todos trabalhem com a mesma.
+
+### Dois jeitos de instalar
+
+O primeiro é baixar um **instalador** da página oficial, [python.org](https://www.python.org/downloads/). O segundo é pedir a um **gerenciador de pacotes**, um programa que baixa, instala, atualiza e remove outros programas. Ele funciona como a loja de aplicativos do celular, só que por comandos. No macOS, o mais usado é o Homebrew. No Linux, cada distribuição tem o seu, como o `apt` e o `dnf`.
+
+Os dois jeitos instalam um Python que funciona. Mudam o lugar em que ele fica e quem cuida das atualizações.
+
+### Como o terminal encontra o Python
+
+Quando você digita `python3`, o terminal não procura no computador inteiro. Ele consulta uma lista de pastas chamada **`PATH`**, na ordem, e usa **a primeira** que tiver um programa com aquele nome:
+
+![O terminal percorre o `PATH` em ordem e para no primeiro que encontra.](../aulas/aula-03/path.svg){.figura-livro fig-alt="Você digita python3. O terminal procura nas pastas do PATH, em ordem. A primeira não tem python3, então ele segue. A segunda tem, e é usada. A terceira também tem, mas não chega a ser consultada." width="100%"}
+
+Essa regra simples explica os dois sustos de Bruno:
+
+- **"O comando não existe."** O terminal lê o `PATH` quando é aberto. Se o instalador acrescentou uma pasta à lista, a janela que já estava aberta não sabe disso. Basta abrir outra.
+- **"Respondeu a versão errada."** Há mais de um Python, e o que ele instalou não está na primeira pasta da lista.
+
+Guarde essa ideia. Ativar um ambiente virtual, na [seção 2.3](2-3-pacotes-e-ambientes-virtuais.qmd), é pôr mais uma pasta no começo do `PATH`.
+
+### O caminho identifica a instalação
+
+Duas instalações podem ter a mesma versão, mas não o mesmo caminho. Por isso, das duas perguntas do livro, a segunda é a que resolve as dúvidas: o `sys.executable` mostra exatamente que Python respondeu.
+
+## Na prática
+
+*Execução e `PATH` testados em 23/12/2026, no Linux, com Python 3.13. As instalações no Windows, no macOS e no Linux ainda serão conferidas.*
+
+Siga apenas o roteiro do seu sistema.
+
+### Instale no Windows
+
+O instalador oficial é o **Python install manager**.
+
+1. Em [python.org/downloads](https://www.python.org/downloads/), clique em **Download Python install manager**, abra o arquivo e clique em **Instalar**.
+2. Feche o PowerShell e abra de novo.
+3. Instale a série 3.13 e confira a lista:
+
+```powershell
+py install 3.13
+py list
+```
+
+4. Execute o programa:
+
+```powershell
+cd ~\python-labs
+py -V:3.13 hello.py
+```
+
+A opção `-V:3.13` diz qual versão usar. Sem ela, responde a versão padrão, que aparece marcada em `py list`.
+
+### Instale no macOS
+
+1. Na página do [Python 3.13.17](https://www.python.org/downloads/release/python-31317/), baixe o **macOS installer** e siga os passos. O 3.13.17 é o último da série com instalador.
+2. Em **Aplicativos → Python 3.13**, dê dois cliques em **Install Certificates.command**.
+3. Feche o Terminal, abra de novo e execute o programa:
+
+```bash
+cd ~/python-labs
+python3.13 hello.py
+```
+
+Quem já usa o [Homebrew](https://brew.sh/) pode instalar com `brew install python@3.13`. Os dois Pythons convivem.
+
+### Instale no Linux
+
+Veja primeiro o que já existe:
+
+```bash
+python3 --version
+```
+
+Na maioria das distribuições, a resposta aparece sem instalar nada. A versão é a que a distribuição escolheu, e serve para os exercícios. No Ubuntu, no Debian e no Mint, instale o que será usado na seção 2.3:
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip
+```
+
+No Fedora, o comando é `sudo dnf install python3 python3-pip`. O `sudo` executa o comando como administrador e pede a sua senha. Nada aparece na tela enquanto você a digita.
+
+Depois, execute o programa:
+
+```bash
+cd ~/python-labs
+python3 hello.py
+```
+
+### O nome do comando muda
+
+| Sistema | Para executar o `hello.py` |
+|---|---|
+| Windows | `py -V:3.13 hello.py` |
+| macOS | `python3.13 hello.py` |
+| Linux | `python3 hello.py` |
+
+: {tbl-colwidths="[30,70]"}
+
+O resultado é o mesmo nos três:
+
+```
+Olá, Mundo!
+```
+
+Pela primeira vez, o programa rodou no **seu** computador. Nas próximas seções, quando aparecer `python3`, use no Windows `py -V:3.13`.
+
+### Converse com o Python
+
+Digite só `python3`, sem nome de arquivo, para entrar no **modo interativo**, também chamado de **REPL**:
+
+```
+>>> print("Olá, Mundo!")
+Olá, Mundo!
+>>> 2 + 3
+5
+>>> exit()
+```
+
+Cada linha é executada assim que você aperta **Enter**. É bom para testar uma ideia, mas nada fica salvo. O `exit()` volta para o terminal.
+
+O sinal `>>>` é o *prompt* do Python. Ele diz com quem você está falando:
+
+| O que aparece | Quem está ouvindo | O que ele entende |
+|---|---|---|
+| `$`, `%` ou `PS C:\...>` | O terminal | `ls`, `cd`, `python3 hello.py` |
+| `>>>` | O Python | `print("Olá")`, `2 + 3`, `exit()` |
+
+: {tbl-colwidths="[30,26,44]"}
+
+Digitar `python3 hello.py` depois de `>>>` dá `SyntaxError`, porque isso é um comando do terminal, e não código Python.
+
+## Onde o programa rodou?
+
+A opção `-c` executa um código escrito ali mesmo, sem arquivo:
+
+```bash
+python3 -c "import sys; print(sys.version, sys.executable)"
+```
+
+Compare o caminho com a tabela e anote uma linha no diário de ambientes para cada Python que encontrar:
+
+| Instalação | O caminho se parece com |
+|---|---|
+| Windows, install manager | `C:\Users\Ana\AppData\Local\Python\...\python.exe` |
+| macOS, python.org | `/Library/Frameworks/.../3.13/bin/python3` |
+| macOS, Homebrew | `/opt/homebrew/opt/python@3.13/bin/python3.13` |
+| Linux, `apt` ou `dnf` | `/usr/bin/python3` |
+
+: {tbl-colwidths="[34,66]"}
+
+Para ver todos os Pythons que o terminal encontra, na ordem da busca, use `which -a python3` no macOS e no Linux, e `Get-Command python -All` no Windows, onde a lista das versões está em `py list`.
+
+### Quando dá errado
+
+| O que acontece | O que fazer |
+|---|---|
+| O comando não é encontrado | Feche o terminal e abra outro. No macOS e no Linux, use `python3`, com o número |
+| No Windows, `python` abre a Microsoft Store | O install manager não está instalado, ou o atalho está desligado em **Gerenciar aliases de execução do aplicativo** |
+| `can't open file ... No such file or directory` | O arquivo não está nesta pasta. Use `pwd` e `ls` |
+| `Non-UTF-8 code` | No Windows, crie o arquivo de novo com `-Encoding utf8`, como na seção 1.2 |
+
+: {tbl-colwidths="[40,60]"}
+
+A terceira mensagem é uma boa notícia: quem a escreveu foi o Python. Ele está instalado e funcionando.
+
+## Pratique
+
+1. Bruno tem o Python 3.12 em `/usr/bin` e o 3.13 em `/usr/local/bin`. O `PATH` dele começa com `/usr/local/bin`, e `/usr/bin` vem depois. Qual dos dois responde a `python3`? E se a ordem for invertida?
+2. O computador de Ana tem o Python 3.13.17, e o de Bruno, o 3.13.18. É provável que um programa funcione em um e falhe no outro?
+3. No modo interativo, escrever `2 + 3` mostra `5`. Um arquivo que só contém a linha `2 + 3` mostra o quê?
+4. Como executar o `hello.py` com um Python que está instalado, mas não é o primeiro do `PATH`?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O 3.13, porque a pasta dele vem antes. Com a ordem invertida, responde o 3.12. Nenhum dos dois foi alterado.
+2. Não. A série é a mesma, e a diferença entre revisões são correções.
+3. Nada. Em um arquivo, o Python faz a conta e não mostra o resultado. É preciso usar `print(2 + 3)`.
+4. Pelo caminho absoluto dele, como `/usr/bin/python3 hello.py`. No Windows, também dá para escolher a versão com `py -V:`.
+:::
+
+Para praticar mais, faça o [exercício 3](../exercicios/exercicio-03.qmd).
+
+## Resumo
+
+- Não altere o Python que veio com o sistema. Instale o seu ao lado.
+- A série (3.13) importa mais do que a revisão (17).
+- O terminal procura os programas nas pastas do `PATH`, em ordem, e usa o primeiro que encontra.
+- Depois de instalar, abra um terminal novo.
+- O `sys.executable` diz, sem dúvida, qual Python respondeu.

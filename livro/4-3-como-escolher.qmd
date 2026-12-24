@@ -3,17 +3,157 @@ title: "4.3 Como escolher o seu ambiente"
 subtitle: "Capítulo 4 · Ambientes completos"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 10](../aulas/aula-10/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 10](../aulas/aula-10/index.qmd).
 
-## O que vem nesta seção
+O `hello.py` foi executado de muitas maneiras ao longo do livro, e a mensagem foi sempre a mesma. Na [seção 1.1](1-1-programas-e-ambientes.qmd), a pergunta era por que o programa de Ana falhava no computador de Bruno. Agora você sabe responder e tem várias soluções. Falta decidir qual usar.
 
-**As ideias**
+Não há uma resposta única. Há uma maneira de pensar, e ela serve também para as ferramentas que ainda não existem.
 
-- O que cada estratégia do livro gerencia, isola e permite recriar
-- Não existe a melhor de todas: uma ordem para decidir
-- O que continua valendo quando as ferramentas mudam
+## As ideias
 
-**Na prática**
+### Três problemas diferentes
 
-- Completar o diário de ambientes e montar a tabela comparativa
-- Casos para decidir e justificar
+Quase toda conversa sobre ambientes mistura três problemas. Separá-los resolve metade da escolha:
+
+| Problema | A pergunta | Quem ajuda |
+|---|---|---|
+| **Instalar** | De onde vem o Python? | python.org, Homebrew, `apt`, pyenv, uv, conda |
+| **Isolar** | Um projeto atrapalha o outro? | venv, uv, conda, Docker |
+| **Reproduzir** | Funciona no computador do colega? | `requirements.txt`, `uv.lock`, `environment.yml`, `Dockerfile`, `devcontainer.json` |
+
+: {tbl-colwidths="[18,32,50]"}
+
+As estratégias se combinam. Instalar pelo python.org, isolar com venv e reproduzir com `requirements.txt` é uma solução completa, com uma peça para cada problema.
+
+### O que cada estratégia oferece
+
+| Estratégia | O que gerencia | Como recriar |
+|---|---|---|
+| python.org, Homebrew, `apt` | O Python | A mesma versão |
+| venv e pip | O ambiente e os pacotes | `requirements.txt` e a versão do Python |
+| pyenv | As versões do Python | `.python-version`, com um venv |
+| uv | Python, ambiente e pacotes | `pyproject.toml` e `uv.lock` |
+| conda | Python, ambiente e pacotes, até os que não são Python | `environment.yml` |
+| Docker | O sistema, o Python e o programa | `Dockerfile` |
+| Colab e Kaggle | Tudo, em um notebook | Cópia do notebook, com `%pip` |
+| Codespaces | Tudo, em um projeto | `devcontainer.json` |
+
+: {tbl-colwidths="[28,40,32]"}
+
+### Isolar mais custa mais
+
+As estratégias formam uma escada. A cada degrau, menos coisas ficam por conta do acaso, e mais coisas é preciso instalar, aprender e manter:
+
+1. o Python do computador, sem isolamento;
+2. um ambiente virtual por projeto;
+3. um ambiente que registra também a versão do Python;
+4. um contêiner, que leva o sistema junto.
+
+Subir além do necessário é um erro tão comum quanto ficar embaixo. Um programa de vinte linhas para uso próprio não precisa de Docker. Uma pesquisa que outras pessoas vão repetir precisa de mais do que o Python do computador.
+
+### Uma ordem para decidir
+
+1. **A equipe ou a disciplina já usa uma ferramenta?** Use a mesma.
+2. **Posso instalar programas neste computador?** Se não, Colab, para um notebook, ou Codespaces, para um projeto.
+3. **Só o Python basta?** Se sim, uv, ou venv e pip.
+4. **Preciso de programas que não são Python?** Experimente o conda.
+5. **O sistema também precisa ser igual?** Docker.
+
+Na dúvida, comece pela mais **simples** que resolve o problema de hoje e mude quando ela não bastar. Se o projeto está no Git e o ambiente está descrito em um arquivo, mudar é barato.
+
+### O que continua valendo
+
+Os comandos deste livro vão envelhecer. Algumas ferramentas serão substituídas. O que segue útil é menor e cabe em cinco linhas:
+
+- pergunte **qual Python** executa o programa e **onde ele está**;
+- use **um ambiente por projeto**;
+- trate o ambiente como descartável e **guarde a descrição dele**, em um arquivo, no Git;
+- leia a **última linha** da mensagem de erro;
+- na dúvida sobre um comando, vá à **documentação oficial**.
+
+Diante de uma ferramenta nova, pergunte: ela instala, isola ou reproduz? Que arquivo ela deixa no projeto? Essas duas respostas dizem quase tudo.
+
+## Na prática
+
+*Esta seção não traz comandos novos.*
+
+### Complete o diário de ambientes
+
+Junte as linhas que você anotou. Cada estratégia que você usou ganha uma:
+
+| Estratégia | Versão do Python | Onde o Python está | Precisei instalar algo? | Como recriar |
+|---|---|---|---|---|
+| Google Colab | | | | |
+| Python instalado | | | | |
+| venv e pip | | | | |
+| uv | | | | |
+| conda | | | | |
+| JupyterLab | | | | |
+| Docker | | | | |
+| Codespaces | | | | |
+
+: {tbl-colwidths="[20,18,22,20,20]"}
+
+Depois, olhe para a tabela inteira:
+
+1. Em que linhas a versão é a mesma, e em quais foi o serviço que a escolheu?
+2. Em que linhas o caminho seria igual no computador de um colega?
+3. Quais ambientes você conseguiria recriar amanhã, só com os arquivos que guardou?
+
+A terceira pergunta é a mais importante. Se alguma resposta for "não", descubra qual arquivo falta.
+
+### Descubra a estratégia pelo caminho
+
+O `sys.executable` conta de onde veio o Python. Que estratégia produziu cada um?
+
+| | Caminho |
+|:-:|---|
+| A | `/usr/local/bin/python`, em um contêiner |
+| B | `/Users/ana/.pyenv/versions/3.13.17/bin/python` |
+| C | `/Users/ana/miniforge3/envs/hello-conda/bin/python` |
+| D | `C:\Users\Ana\python-labs\projeto\.venv\Scripts\python.exe` |
+| E | `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3` |
+
+: {tbl-colwidths="[8,92]"}
+
+::: {.callout-tip collapse="true"}
+## Respostas
+- **A:** Docker, com a imagem oficial do Python.
+- **B:** pyenv, pela pasta `.pyenv/versions`.
+- **C:** conda, pela pasta `envs` e pelo nome do ambiente.
+- **D:** venv ou uv. Os dois criam a pasta `.venv`. Um `uv.lock` ao lado indica o uv.
+- **E:** o instalador do python.org, no macOS.
+:::
+
+## Pratique
+
+Escolha uma estratégia para cada caso e justifique em uma frase.
+
+1. Uma oficina de duas horas para 40 pessoas que nunca programaram.
+2. Um trabalho de conclusão de curso, com dados que serão analisados durante um ano.
+3. Um programa que precisa rodar todos os dias em um servidor Linux.
+4. Um computador antigo, com internet instável.
+5. Um projeto em grupo, com pessoas no Windows e no macOS.
+6. Ana quer enviar a Bruno o programa da seção 1.1, que tem uma linha e não usa nenhum pacote.
+
+::: {.callout-tip collapse="true"}
+## Respostas possíveis
+Outras escolhas podem ser boas, se a justificativa for boa.
+
+1. Colab: nada para instalar, e a oficina começa logo.
+2. uv no Git, ou conda, se houver programas que não são Python. As versões exatas ficam registradas pelo ano inteiro.
+3. Docker: o sistema vai junto com o programa.
+4. Python instalado, com venv e pip: leve e capaz de funcionar sem internet depois de pronto.
+5. uv, com o `uv.lock` no repositório: funciona do mesmo jeito nos dois sistemas.
+6. Qualquer Python 3 instalado basta. Aqui, o ambiente mais simples é o melhor.
+:::
+
+O [exercício 10](../exercicios/exercicio-10.qmd) pede uma recomendação para o caso de outra pessoa.
+
+## Resumo
+
+- Instalar, isolar e reproduzir são problemas diferentes.
+- Isolar mais custa mais. Suba só os degraus de que o projeto precisa.
+- Comece pela estratégia mais simples que resolve.
+- Com o projeto no Git e o ambiente descrito em um arquivo, mudar de ferramenta é barato.
+- As ferramentas mudam. As perguntas continuam as mesmas.

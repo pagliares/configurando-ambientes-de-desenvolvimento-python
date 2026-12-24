@@ -3,17 +3,152 @@ title: "4.2 Ambientes na nuvem com o Codespaces"
 subtitle: "Capítulo 4 · Ambientes completos"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 10](../aulas/aula-10/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 10](../aulas/aula-10/index.qmd).
 
-## O que vem nesta seção
+Bruno está em um computador emprestado, em que não pode instalar nada, e precisa corrigir o projeto. O Colab não resolve, porque não se trata de um notebook: são várias pastas, um terminal e um repositório.
 
-**As ideias**
+O **GitHub Codespaces** abre no navegador um ambiente completo, com VS Code, terminal, Git e Python. O mais interessante, porém, não é ele estar na nuvem. É que o ambiente pode ser **descrito em um arquivo do repositório**, e quem abrir o projeto recebe tudo pronto.
 
-- Um computador inteiro emprestado: a diferença para o Colab
-- O ambiente descrito em um arquivo, junto com o projeto
+## As ideias
 
-**Na prática**
+### Um computador inteiro emprestado
 
-- Criar um codespace e executar o `hello.py`
-- Escrever o `devcontainer.json` e reconstruir o ambiente
-- Acompanhar a cota gratuita, parar e apagar codespaces
+Um **codespace** é um contêiner em um computador do GitHub, com o seu repositório já clonado. O navegador mostra o VS Code, e tudo é executado lá:
+
+![O navegador mostra. O computador do GitHub executa.](../aulas/aula-10/onde-roda-codespace.svg){.figura-livro fig-alt="À esquerda, o seu computador, com o navegador que mostra o VS Code e o terminal. À direita, um computador do GitHub com um contêiner Linux, que tem Python e ferramentas, o Git já com a sua conta e o seu repositório clonado. O que você digita vai, e o que aparece na tela volta." width="100%"}
+
+Todas as peças são conhecidas: o editor da [seção 2.2](2-2-editor-e-depurador.qmd), o Git da [seção 3.2](3-2-git-e-github.qmd) e o contêiner da [seção 4.1](4-1-conteineres-com-docker.qmd). A novidade é só o lugar.
+
+### Colab ou Codespaces
+
+| | Google Colab | GitHub Codespaces |
+|---|---|---|
+| Você trabalha com | Um notebook | Um projeto inteiro |
+| Parte de | Um arquivo `.ipynb` | Um repositório do GitHub |
+| Os arquivos | Somem com a máquina, menos o notebook | Ficam guardados até o codespace ser apagado |
+| Bom para | Explorar dados e ensinar | Desenvolver sem instalar nada |
+
+: {tbl-colwidths="[22,38,40]"}
+
+### O ambiente descrito em um arquivo
+
+Sem outra instrução, o Codespaces usa uma imagem padrão, com uma versão recente do Python que muda com o tempo. É o mesmo problema do Colab: quem escolhe a versão é o serviço.
+
+A solução é a que já vimos várias vezes: escrever a escolha em um arquivo. Aqui ele se chama `devcontainer.json` e fica na pasta `.devcontainer`, dentro do repositório. Compare com os anteriores:
+
+| Arquivo | O que descreve |
+|---|---|
+| `requirements.txt` | Os pacotes |
+| `pyproject.toml` e `uv.lock` | Os pacotes e a versão do Python |
+| `Dockerfile` | O sistema, o Python e o programa |
+| `devcontainer.json` | O sistema, o Python e as ferramentas de quem desenvolve |
+
+: {tbl-colwidths="[40,60]"}
+
+O formato não é exclusivo do Codespaces. O mesmo arquivo funciona no seu computador, com o Docker e a extensão **Dev Containers** do VS Code.
+
+### Emprestado tem prazo e cota
+
+Um codespace gasta uma cota mensal enquanto está ligado, e ocupa espaço mesmo desligado. **Fechar a aba não o desliga.** Além disso, o que não foi enviado ao GitHub existe só ali, e some se o codespace for apagado.
+
+O hábito que protege você é o mesmo da seção 3.2: terminar o trabalho com `git push`.
+
+## Na prática
+
+*O arquivo de configuração foi conferido em 23/12/2026. As telas do GitHub, a execução em um codespace e a cota ainda serão conferidas.*
+
+### Abra um codespace
+
+1. No GitHub, abra o seu repositório `meu-ambiente-python`.
+2. Clique em **Code** e na aba **Codespaces**.
+3. Leia a mensagem que diz de quem é a cota.
+4. Clique no **+** e espere o VS Code abrir no navegador. Na primeira vez, demora um pouco.
+
+No terminal do codespace, sem instalar nada:
+
+```bash
+python hello.py
+python onde_estou.py
+```
+
+Observe a versão. É a 3.13 que usamos no livro? Ninguém disse ao Codespaces qual queríamos.
+
+### Descreva o ambiente
+
+No codespace, crie a pasta `.devcontainer` e, dentro dela, o arquivo `devcontainer.json`:
+
+```json
+{
+  "name": "Curso de ambientes Python",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13"
+}
+```
+
+A linha `image` escolhe a imagem de partida, como o `FROM` do Dockerfile. Essa imagem é preparada para desenvolver e traz, além do Python 3.13, o Git e outras ferramentas.
+
+Para aplicar a mudança, abra a Command Palette, com **Ctrl+Shift+P** ou **⇧⌘P**, e escolha **Codespaces: Rebuild Container**. Quando o VS Code voltar, execute o `onde_estou.py` de novo. A versão agora começa com 3.13.
+
+Guarde o arquivo no repositório:
+
+```bash
+git add .devcontainer
+git commit -m "Define o ambiente do Codespaces"
+git push
+```
+
+A partir daí, quem abrir um codespace desse repositório recebe o mesmo ambiente.
+
+### Desligue
+
+Uma conta pessoal gratuita recebe por mês, segundo a [documentação](https://docs.github.com/pt/billing/concepts/product-billing/github-codespaces) consultada em dezembro de 2026, 120 horas de núcleo, o que dá 60 horas na máquina de dois núcleos, e 15 GB de armazenamento.
+
+| Ação | O que acontece |
+|---|---|
+| Fechar a aba | O codespace continua ligado até ficar 30 minutos sem uso |
+| Parar (**Stop codespace**) | Desliga. Os arquivos ficam guardados |
+| Apagar (**Delete**) | Tudo some, inclusive o que não foi enviado |
+| Esquecer | Depois de 30 dias parado, é apagado sozinho |
+
+: {tbl-colwidths="[34,66]"}
+
+Pare e apague os codespaces em [github.com/codespaces](https://github.com/codespaces). Antes de apagar, confira com `git status` e `git push` se está tudo enviado.
+
+## Onde o programa rodou?
+
+O caminho mostrado pelo `onde_estou.py` é de Linux, mesmo que o seu computador seja Windows ou macOS, porque o programa rodou em um contêiner no GitHub. No diário, anote que não foi preciso instalar nada e que a receita para recriar é o `devcontainer.json`.
+
+### Quando dá errado
+
+| O que acontece | O que fazer |
+|---|---|
+| A aba **Codespaces** não aparece | Confira se você entrou na sua conta e se o repositório é seu |
+| A versão do Python não mudou | Faltou reconstruir, com **Codespaces: Rebuild Container** |
+| O codespace abre em modo de recuperação | Há um erro no `devcontainer.json`. Confira as aspas, as chaves e o nome da imagem |
+| Aviso de cota esgotada | Pare e apague os codespaces que não usa. A cota volta no mês seguinte |
+
+: {tbl-colwidths="[40,60]"}
+
+## Pratique
+
+1. Ana abre um codespace, corrige um arquivo, faz um *commit* e apaga o codespace. A correção está no GitHub?
+2. O que o `devcontainer.json` e o Dockerfile têm em comum? Para quem é cada um?
+3. Bruno fechou a aba do navegador na sexta-feira às 18h, sem parar o codespace. Até que horas ele ficou ligado?
+4. Um professor quer que 40 pessoas executem um notebook em uma oficina de duas horas. Colab ou Codespaces?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Não. Faltou o `git push`, e o *commit* foi apagado com o codespace.
+2. Os dois descrevem um ambiente em texto, a partir de uma imagem. O Dockerfile, em geral, prepara o programa para ser executado. O `devcontainer.json` prepara o lugar de quem desenvolve.
+3. Até cerca de 18h30, quando completou 30 minutos sem uso.
+4. Colab. Para um único notebook, basta uma conta Google, e não é preciso ter um repositório.
+:::
+
+Para praticar mais, faça o [exercício 10](../exercicios/exercicio-10.qmd).
+
+## Resumo
+
+- Um codespace é um contêiner em um computador do GitHub, com o repositório já clonado.
+- O `devcontainer.json` descreve o ambiente e fica no repositório.
+- Sem essa descrição, quem escolhe a versão do Python é o serviço.
+- Fechar a aba não desliga o codespace.
+- O que não foi enviado com `git push` existe só ali.

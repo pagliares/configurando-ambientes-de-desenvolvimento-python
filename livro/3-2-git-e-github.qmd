@@ -3,20 +3,232 @@ title: "3.2 Controle de versão com Git e GitHub"
 subtitle: "Capítulo 3 · Notebooks e colaboração"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 8](../aulas/aula-08/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 8](../aulas/aula-08/index.qmd).
 
-## O que vem nesta seção
+Você provavelmente já fez controle de versão, deste jeito:
 
-**As ideias**
+```
+trabalho.docx
+trabalho_final.docx
+trabalho_final_corrigido.docx
+trabalho_final_AGORA_VAI.docx
+```
 
-- Por que guardar o histórico de um projeto
-- Git e GitHub não são a mesma coisa
-- O caminho de uma mudança: editar, preparar, salvar e enviar
-- O que não deve ir para o repositório
+Funciona até alguém perguntar qual é o mais novo, o que mudou de um para o outro ou quem mudou. Um **sistema de controle de versão** responde a essas perguntas e deixa na pasta um arquivo só de cada.
 
-**Na prática**
+Este assunto está em um livro sobre ambientes por um motivo. Até aqui, aprendemos a descrever o ambiente em arquivos, como o `requirements.txt` e o `uv.lock`. O Git é o lugar em que o código e essa descrição ficam juntos, com história e prontos para outra pessoa usar.
 
-- Instalar o Git e entrar no GitHub
-- Clonar um repositório
-- `git status`, `git add`, `git commit`, `git push` e `git pull`
-- Escrever um `.gitignore`
+## As ideias
+
+### Git não é GitHub
+
+| | Git | GitHub |
+|---|---|---|
+| O que é | Um programa | Um site |
+| Onde fica | No seu computador | Na internet |
+| Para que serve | Guardar o histórico do projeto | Hospedar e compartilhar projetos feitos com Git |
+| Precisa de conta? | Não | Sim |
+
+: {tbl-colwidths="[22,36,42]"}
+
+Dá para usar o Git sem nunca abrir o GitHub. Há outros sites do mesmo tipo, como o GitLab.
+
+### Repositório e *commit*
+
+Um **repositório** é a pasta do projeto com todo o histórico dela. O histórico é uma sequência de ***commits***: versões salvas de propósito, cada uma com data, autor e uma mensagem que explica a mudança.
+
+A expressão importante é "de propósito". Salvar o arquivo no editor não cria um *commit*. O *commit* marca um ponto que faz sentido, como "corrige a conta da idade", e é a esse ponto que dá para voltar.
+
+### O caminho de uma mudança
+
+Uma mudança passa por três lugares no seu computador antes de chegar à internet:
+
+![O caminho de uma mudança, da pasta ao GitHub.](../aulas/aula-08/caminho-do-commit.svg){.figura-livro fig-alt="Quatro caixas ligadas por setas. No seu computador: a pasta, onde você edita; a preparação, com o que vai entrar; e o histórico, com as versões salvas. O comando add leva da pasta à preparação, commit leva da preparação ao histórico e push leva do histórico ao GitHub, na internet. Uma seta de volta, do GitHub para a pasta, traz os comandos clone, na primeira vez, e pull, nas seguintes." width="100%"}
+
+A etapa que parece sobrar é a **preparação**. Ela existe para você escolher o que entra em cada versão. Se mexeu em três arquivos por dois motivos, pode fazer dois *commits*, cada um com o seu assunto.
+
+Cada etapa garante uma coisa diferente:
+
+| Você fez | Está garantido contra |
+|---|---|
+| Salvar no editor | Fechar o programa |
+| *Commit* | Estragar o arquivo e querer a versão de antes |
+| *Push* | Perder ou quebrar o computador |
+
+: {tbl-colwidths="[30,70]"}
+
+### O que não deve ir para o repositório
+
+| O quê | Exemplos | Por quê |
+|---|---|---|
+| Segredos | Senhas, chaves de acesso, arquivo `.env` | Quem tem acesso ao repositório pode ler |
+| O que se recria | `.venv`, `__pycache__` | O `requirements.txt` ou o `uv.lock` bastam |
+| Arquivos grandes | Dados e vídeos pesados | O GitHub recusa arquivos acima de 100 MB |
+
+: {tbl-colwidths="[22,38,40]"}
+
+Quem cuida disso é o arquivo **`.gitignore`**, uma lista do que o Git deve ignorar. Ele só vale para o que ainda não está no histórico.
+
+Se um segredo foi enviado, apagar o arquivo e fazer outro *commit* não resolve: a versão antiga continua no histórico, à disposição de quem procurar. O que resolve é **trocar a senha ou cancelar a chave**, imediatamente.
+
+## Na prática
+
+*Comandos do Git testados em 23/12/2026, no Linux, com um repositório local. A entrada na conta e as telas do GitHub ainda serão conferidas.*
+
+### Prepare o Git
+
+| Sistema | Como instalar |
+|---|---|
+| Windows | Instalador de [git-scm.com](https://git-scm.com/install/windows), com as opções padrão |
+| macOS | `brew install git` |
+| Ubuntu e Debian | `sudo apt install git` |
+| Fedora | `sudo dnf install git` |
+
+: {tbl-colwidths="[24,76]"}
+
+Em um terminal novo, diga quem você é. Basta uma vez em cada computador:
+
+```bash
+git config --global user.name "Ana Souza"
+git config --global user.email "ana@exemplo.com"
+```
+
+Todo *commit* leva esse nome e esse e-mail, e em um repositório público o e-mail fica visível. Para escondê-lo, use o endereço `noreply` que o GitHub oferece em **Settings → Emails**.
+
+O GitHub não aceita a senha da conta no terminal. No Windows, o navegador abre no primeiro envio e cuida disso. No macOS e no Linux, instale o [GitHub CLI](https://github.com/cli/cli#installation) e execute `gh auth login`.
+
+### Crie e clone o repositório
+
+1. Crie uma conta em [github.com](https://github.com/signup), se ainda não tiver.
+2. Em [github.com/new](https://github.com/new), dê o nome `meu-ambiente-python`, escolha entre *Public* e *Private*, marque a criação do **README** e, em **.gitignore**, o modelo **Python**.
+3. Na página do repositório, clique em **Code** e copie o endereço HTTPS.
+
+**Clonar** é copiar o repositório para o computador, com o histórico e a ligação com o endereço de origem:
+
+```bash
+cd ~/python-labs
+git clone ENDERECO-COPIADO
+cd meu-ambiente-python
+```
+
+### Salve uma versão
+
+Traga os programas do livro e pergunte ao Git o que ele vê:
+
+```bash
+cp ../hello.py .
+cp ../onde_estou.py .
+git status
+```
+
+```
+On branch main
+Untracked files:
+        hello.py
+        onde_estou.py
+```
+
+*Untracked* quer dizer "não acompanhado": o Git viu os arquivos, mas não os guardou. Prepare e salve:
+
+```bash
+git add hello.py onde_estou.py
+git commit -m "Adiciona os programas do curso"
+```
+
+O `git status` não muda nada e costuma sugerir o próximo comando. Use-o sempre que estiver em dúvida.
+
+Uma boa mensagem ajuda quem vai ler o histórico daqui a seis meses, que provavelmente será você. Prefira `Corrige o nome no README` a `mudanças`. Se a mensagem precisa de vários "e", talvez sejam vários *commits*.
+
+### Veja o que mudou
+
+Acrescente uma linha ao `README.md`, salve e execute:
+
+```bash
+git diff
+```
+
+```
+ # meu-ambiente-python
++Projeto do curso.
+```
+
+O sinal `+` marca o que entrou, e o `-`, o que saiu. Se estiver certo, prepare e salve com outra mensagem. O histórico aparece com `git log --oneline`.
+
+### Envie
+
+```bash
+git push
+```
+
+Atualize a página do repositório. Os arquivos estão lá, com um endereço que você pode mandar para qualquer pessoa.
+
+Se o GitHub recusar o envio com a palavra `rejected`, ele tem um *commit* que o seu computador não tem. É comum depois de editar um arquivo pelo site. Traga a mudança e envie de novo:
+
+```bash
+git pull --no-rebase --no-edit
+git push
+```
+
+No dia a dia, cinco comandos bastam:
+
+```bash
+git pull
+git status
+git add ARQUIVO
+git commit -m "O que mudou"
+git push
+```
+
+O VS Code faz o mesmo pelo ícone **Source Control**. Ele usa o mesmo Git e a mesma pasta, e dá para misturar os dois caminhos.
+
+## O ambiente dentro do repositório
+
+O Git não executa nada, então não ganha uma linha no diário. O papel dele é outro: guardar a descrição do ambiente ao lado do código. Junte ao repositório o arquivo da estratégia que você escolheu:
+
+| Estratégia | O que vai para o repositório |
+|---|---|
+| venv e pip | `requirements.txt` |
+| uv | `pyproject.toml`, `uv.lock` e `.python-version` |
+| conda | `environment.yml` |
+| Docker, na [seção 4.1](4-1-conteineres-com-docker.qmd) | `Dockerfile` |
+| Codespaces, na [seção 4.2](4-2-ambientes-na-nuvem.qmd) | `.devcontainer/devcontainer.json` |
+
+: {tbl-colwidths="[42,58]"}
+
+No README, escreva em poucas linhas como criar o ambiente e como executar o programa. Um bom teste é pedir a um colega que siga só essas instruções.
+
+### Quando dá errado
+
+| O que acontece | O que fazer |
+|---|---|
+| `Author identity unknown` | Faltaram os dois comandos `git config` |
+| `not a git repository` | Você está fora da pasta do projeto. Entre nela com `cd` |
+| O terminal pede *username* e *password* | A senha da conta não funciona ali. No macOS e no Linux, execute `gh auth login` |
+| `CONFLICT` depois do `git pull` | A mesma linha mudou nos dois lugares. Escolha no VS Code a versão que fica, salve e faça `git add` e `git commit` |
+
+: {tbl-colwidths="[40,60]"}
+
+## Pratique
+
+1. Ana fez um *commit* e avisou Bruno, mas ele não vê a mudança na página do GitHub. O que faltou?
+2. Bruno criou a `.venv` dentro do repositório, e ela não aparece no `git status`. Isso é um problema?
+3. Ana enviou por engano um arquivo com a senha de um banco de dados. Ela apagou o arquivo, fez outro *commit* e enviou. O que ainda precisa fazer?
+4. Qual destas mensagens de *commit* é a melhor: `final`, `Corrige a conta da idade` ou `mudei umas coisas e arrumei o README e tirei um arquivo`?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. O `git push`. O *commit* está só no computador dela.
+2. Não. A pasta está no `.gitignore` do modelo Python, e é assim que deve ser.
+3. Trocar a senha. O arquivo continua no histórico, e alguém pode já ter clonado o repositório.
+4. A segunda. A primeira não diz nada, e a terceira junta assuntos que deveriam estar em *commits* separados.
+:::
+
+Para praticar mais, faça o [exercício 8](../exercicios/exercicio-08.qmd).
+
+## Resumo
+
+- O Git guarda o histórico no seu computador. O GitHub o hospeda na internet.
+- Um *commit* é uma versão salva de propósito, com uma mensagem.
+- Salvar, fazer *commit* e fazer *push* garantem coisas diferentes.
+- Segredos, ambientes e arquivos grandes ficam fora do repositório.
+- Guarde a descrição do ambiente ao lado do código.

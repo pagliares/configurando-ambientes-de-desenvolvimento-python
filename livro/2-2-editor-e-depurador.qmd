@@ -3,19 +3,194 @@ title: "2.2 Editor e depurador"
 subtitle: "Capítulo 2 · Python no seu computador"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 4](../aulas/aula-04/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 4](../aulas/aula-04/index.qmd).
 
-## O que vem nesta seção
+Ana escreve um programa que calcula a idade que alguém completa em 2027. Ele executa sem nenhuma mensagem de erro e responde:
 
-**As ideias**
+```
+Em 2027 você completa -22 anos
+```
 
-- Editor, extensão e interpretador: quem faz o quê
-- Por que abrir a pasta, e não só o arquivo
-- O que é depurar: *breakpoint* e execução passo a passo
+O Python não reclamou, porque não há nada de errado com o código como código. Ele fez a conta pedida. O pedido é que estava errado. Para esse tipo de problema, reler o programa ajuda pouco, porque lemos o que quisemos escrever, e não o que escrevemos. Ajuda mais ver o programa funcionando por dentro, e é isso que um bom editor oferece.
 
-**Na prática**
+## As ideias
 
-- Instalar o VS Code e a extensão Python
-- Escolher o interpretador e executar o `hello.py`
-- Encontrar um *bug* com o depurador
-- PyCharm como alternativa
+### Editor, extensão e interpretador
+
+Criar um arquivo com um comando, como na [seção 1.2](1-2-arquivos-pastas-e-terminal.qmd), serve para uma linha. Para dez, precisamos de um **editor de código**: um programa que mostra o texto com cores, faz sugestões, avisa sobre erros e tem o terminal na mesma janela.
+
+O editor que usaremos é o **VS Code**. Ele serve para muitas linguagens, e o que ele sabe sobre Python vem de um complemento, a **extensão**. São três peças, e vale separá-las:
+
+| Peça | O que faz | Sem ela |
+|---|---|---|
+| Editor (VS Code) | Mostra e grava o código | Você escreve em outro editor |
+| Extensão Python | Ensina o editor a executar e a depurar Python | O editor abre o arquivo, mas não há botão de executar |
+| Interpretador | Executa o código | Nada é executado |
+
+: {tbl-colwidths="[24,42,34]"}
+
+A extensão **não** traz o Python. Quem executa o programa continua sendo o interpretador da [seção 2.1](2-1-instalacao-do-python.qmd).
+
+Também não há nada de especial no arquivo. Ele é o mesmo texto simples de antes, e você pode abri-lo amanhã em outro editor.
+
+### A pasta é o projeto
+
+O VS Code trabalha com **pastas**, e não com arquivos soltos. A pasta aberta é o projeto: é nela que o terminal começa, é nela que o editor procura os outros arquivos e é para ela que você escolhe o Python. Quando se abre só um arquivo, essas informações faltam, e aparecem erros difíceis de explicar.
+
+### O botão não faz mágica
+
+Quando você clica em executar, o editor escreve no terminal o comando que você escreveria: o caminho do Python e o caminho do arquivo. Vale a pena ler essa linha. Se o programa funciona no terminal e falha no editor, ou o contrário, quase sempre é porque cada um está usando um Python diferente.
+
+### Dois tipos de erro
+
+Na [seção 1.1](1-1-programas-e-ambientes.qmd), vimos erros que o Python acusa. O editor até se adianta a alguns deles e sublinha o trecho antes da execução.
+
+O erro da idade é de outro tipo. O programa executa até o fim e dá a resposta errada. Um defeito que faz o programa se comportar de um jeito diferente do esperado se chama ***bug***, e procurar a causa dele é **depurar**.
+
+O **depurador** executa o programa em câmera lenta. Você marca uma linha com um ***breakpoint***, que quer dizer "pare aqui". O programa para antes de executar essa linha, mostra o valor de cada variável e avança uma linha por vez, quando você manda.
+
+O método é sempre o mesmo: avançar até encontrar o **primeiro valor errado**. A linha que o produziu é a suspeita.
+
+## Na prática
+
+*Programas testados em 23/12/2026, com Python 3.13. Os botões e menus do VS Code e do PyCharm ainda serão conferidos.*
+
+### Instale o editor e a extensão
+
+1. Baixe o VS Code em [code.visualstudio.com](https://code.visualstudio.com/). É gratuito.
+
+| Sistema | Como instalar |
+|---|---|
+| Windows | Execute o instalador **User setup** |
+| macOS | Abra o `.dmg` e arraste o **Visual Studio Code** para **Aplicativos** |
+| Ubuntu e Debian | Baixe o `.deb` e execute `sudo apt install ./arquivo.deb` |
+
+: {tbl-colwidths="[24,76]"}
+
+2. No VS Code, clique em **Extensions**, na barra à esquerda, e procure por **Python**.
+3. Escolha a que é publicada pela **Microsoft** e clique em **Install**. Há outras com nomes parecidos.
+
+![As partes da janela do VS Code.](../aulas/aula-04/janela-vscode.svg){.figura-livro fig-alt="Esquema da janela do VS Code com seis partes numeradas: 1, barra de atividades, à esquerda; 2, Explorer, com os arquivos da pasta; 3, editor, no centro; 4, botão de executar, no canto superior direito; 5, terminal, embaixo; 6, barra de status, no rodapé, com a versão do Python." width="100%"}
+
+### Abra a pasta e escolha o Python
+
+1. Use **File → Open Folder** e escolha `python-labs`. Confirme que confia nos autores: a pasta é sua.
+2. Clique em `hello.py`, na lista à esquerda.
+3. Na barra de status, no rodapé, clique na versão do Python e escolha a que você instalou.
+
+A lista mostra o caminho de cada Python. São os mesmos caminhos do seu diário de ambientes.
+
+Quase tudo no VS Code também pode ser feito pela **Command Palette**, uma busca pelos comandos do editor. Ela abre com **Ctrl+Shift+P**, ou **⇧⌘P** no macOS. A escolha do Python, por exemplo, está em *Python: Select Interpreter*.
+
+### Execute
+
+Clique em **▷ Run Python File**, no canto superior direito. O resultado aparece no terminal, embaixo:
+
+```
+Olá, Mundo!
+```
+
+Depois, crie com **New File** o arquivo `onde_estou.py`, que será usado no resto do livro. Salve com **Ctrl+S**, ou **⌘S** no macOS:
+
+```python
+import sys
+
+print("Versão do Python:", sys.version)
+print("Onde o Python está:", sys.executable)
+```
+
+Uma bolinha na aba indica que há mudanças não salvas. O Python executa o arquivo que está no disco, e não o que está na tela. Se o resultado não mudou depois de uma correção, comece por aí.
+
+### Encontre o *bug*
+
+Crie o arquivo `idade.py`:
+
+```python
+nascimento = 2005
+ano = 2027
+idade = nascimento - ano
+print("Em 2027 você completa", idade, "anos")
+```
+
+1. Clique à esquerda do número da linha 1. A bolinha vermelha é o *breakpoint*.
+2. Aperte **F5**. Se o editor perguntar, escolha **Python Debugger** e **Python File**. O programa para antes da linha 1. Em alguns notebooks, é preciso segurar **Fn**.
+3. Abra o painel **Variables**, à esquerda.
+4. Aperte **F10** para executar uma linha de cada vez e observe os valores.
+
+| Depois da linha | `nascimento` | `ano` | `idade` |
+|:-:|:-:|:-:|:-:|
+| 1 | 2005 | | |
+| 2 | 2005 | 2027 | |
+| 3 | 2005 | 2027 | **-22** |
+
+: {tbl-colwidths="[28,24,24,24]"}
+
+O primeiro valor errado surge na linha 3: a conta está invertida. Encerre com **Shift+F5**, troque a linha por `idade = ano - nascimento`, salve e execute de novo:
+
+```
+Em 2027 você completa 22 anos
+```
+
+Com o programa parado, também dá para testar a correção antes de mudar o arquivo. Abra o **Debug Console** e digite `ano - nascimento`. Ele responde como o modo interativo, com os valores daquele momento.
+
+### Se você usa outro editor
+
+O **PyCharm**, da JetBrains, é feito só para Python e já vem com o que no VS Code é extensão. Os recursos básicos são gratuitos. Quem já o usa pode continuar com ele: abrir a pasta, escolher o Python, executar, marcar um *breakpoint* e avançar uma linha existem nos dois, com nomes parecidos.
+
+## Onde o programa rodou?
+
+Execute o `onde_estou.py` pelo botão e compare com o que você anotou na seção 2.1. Se o caminho for o mesmo, o editor não criou um Python novo: ele usa um que já existia. Por isso o editor não ganha uma linha no diário. Ele é a bancada, e não o cozinheiro.
+
+### Quando dá errado
+
+| O que acontece | O que fazer |
+|---|---|
+| Não há botão de executar | Confira se a extensão Python está instalada e se o arquivo termina em `.py` |
+| O resultado não muda depois da edição | Salve o arquivo |
+| O Python instalado não aparece na lista | Feche e abra o VS Code |
+| O programa não para no *breakpoint* | Você usou o botão de executar. Para depurar, use **F5** |
+| O terminal mostra `>>>` | Você está no modo interativo. Digite `exit()` |
+
+: {tbl-colwidths="[40,60]"}
+
+## Pratique
+
+1. O programa abaixo deveria mostrar `Troco: 14`. O que ele mostra? Em que linha surge o primeiro valor errado?
+
+   ```python
+   preco = 12
+   quantidade = 3
+   pago = 50
+   total = preco + quantidade
+   troco = pago - total
+   print("Troco:", troco)
+   ```
+
+2. Este deveria mostrar `Em Fahrenheit: 77.0`. O depurador mostra `celsius` igual a 25 e `fahrenheit` igual a 68. A conversão multiplica por 9, divide por 5 e soma 32. Onde está o erro?
+
+   ```python
+   celsius = 25
+   fahrenheit = celsius * 9 / 5 + 23
+   print("Em Fahrenheit:", fahrenheit)
+   ```
+
+3. Por que o editor sublinha `print("Olá)`, mas não sublinha `nascimento - ano`?
+4. Bruno instalou o VS Code e a extensão Python em um computador novo, e nada é executado. O que falta?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+1. Mostra `Troco: 35`. O primeiro valor errado é o de `total`, na linha 4, que soma em vez de multiplicar. O `troco` também está errado, mas só porque recebeu um `total` errado.
+2. Na linha 2: o número somado é 23, e deveria ser 32. Os algarismos foram trocados.
+3. No primeiro caso, o código não segue as regras da linguagem. No segundo, segue. O editor não tem como saber que a conta deveria ser outra.
+4. O interpretador. Nem o VS Code nem a extensão trazem o Python.
+:::
+
+Para praticar mais, faça o [exercício 4](../exercicios/exercicio-04.qmd), que traz outros três *bugs*.
+
+## Resumo
+
+- O editor mostra o código, a extensão o liga ao Python, e o interpretador executa.
+- Abra a pasta do projeto, e não um arquivo solto.
+- O botão de executar escreve um comando. Leia-o para saber qual Python foi usado.
+- Um programa sem mensagem de erro ainda pode estar errado.
+- Para depurar, avance linha por linha até o primeiro valor errado.

@@ -17,6 +17,7 @@ livro/
   index.qmd               apresentação, sumário com a situação das seções, registro de mudanças
   C-S-nome.qmd            um arquivo por seção (C é o capítulo, S é a seção)
   _modelo-secao.qmd       modelo para escrever uma seção (não é publicado)
+  _a-conferir.md          o que ainda não foi testado em cada seção (não é publicado)
 cronograma.qmd            cronograma das 10 aulas
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
 referencias.qmd           documentação oficial das ferramentas

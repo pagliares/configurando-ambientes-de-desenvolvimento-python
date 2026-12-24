@@ -22,6 +22,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 1.2, Arquivos, pastas e terminal](../../livro/1-2-arquivos-pastas-e-terminal.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-02-slides.pdf"}
 
 ## Roteiro da aula

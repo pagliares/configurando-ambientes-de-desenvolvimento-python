@@ -22,6 +22,7 @@ Ao final da aula, você consegue:
 
 ## Materiais
 
+- Livro: [seção 2.1, Instalação do Python](../../livro/2-1-instalacao-do-python.qmd)
 - [Slides](slides.qmd) · [baixar em PDF](slides.pdf){download="ambientes-python-aula-03-slides.pdf"}
 - Vá direto ao seu sistema: [Windows](slides.qmd#/windows) · [macOS](slides.qmd#/macos) · [Linux](slides.qmd#/linux)
 - Documentação oficial: Python no [Windows](https://docs.python.org/3/using/windows.html), no [macOS](https://docs.python.org/3/using/mac.html) e no [Linux](https://docs.python.org/3/using/unix.html)

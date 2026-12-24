@@ -3,19 +3,252 @@ title: "2.4 Versões e projetos: pyenv, uv e conda"
 subtitle: "Capítulo 2 · Python no seu computador"
 ---
 
-[Em breve]{.selo .selo-breve} Esta seção acompanha a [aula 6](../aulas/aula-06/index.qmd).
+[Em construção]{.selo .selo-construcao} Esta seção acompanha a [aula 6](../aulas/aula-06/index.qmd).
 
-## O que vem nesta seção
+Ana recebe um projeto antigo, com um `requirements.txt` em ordem. Ela cria o ambiente, instala tudo e o programa falha. O projeto foi feito para o Python 3.12, ela tem o 3.13, e a lista não dizia nada sobre isso.
 
-**As ideias**
+Com o `venv` e o `pip`, três tarefas ficam por nossa conta: ter o Python certo, lembrar de ativar o ambiente e lembrar de atualizar a lista. As ferramentas desta seção assumem parte desse trabalho. São três, e o objetivo não é dominar todas, e sim saber **o que cada uma resolve**.
 
-- Quem cuida de quê: versões do Python, ambientes e pacotes
-- Arquivo de projeto e arquivo de trava
-- Quando os pacotes não são só de Python
-- Critérios para escolher a ferramenta
+## As ideias
 
-**Na prática**
+### Quem cuida de quê
 
-- Duas versões do Python com o pyenv, no macOS e no Linux, e com o `py`, no Windows
-- Um projeto completo com o uv
-- Um ambiente com o conda, a partir do Miniforge
+Preparar um projeto em Python envolve três tarefas diferentes:
+
+1. instalar a **versão do Python** de que ele precisa;
+2. criar um **ambiente** separado;
+3. instalar e registrar os **pacotes**.
+
+Cada ferramenta cobre uma parte:
+
+| Ferramenta | Versões | Ambientes | Pacotes | Arquivo que registra |
+|---|:-:|:-:|:-:|---|
+| venv e pip | | sim | sim | `requirements.txt` |
+| pyenv | sim | | | `.python-version` |
+| uv | sim | sim | sim | `pyproject.toml` e `uv.lock` |
+| conda | sim | sim | sim | `environment.yml` |
+
+: {tbl-colwidths="[16,13,15,13,43]"}
+
+O pyenv **completa** o venv e o pip. O uv e o conda podem **substituir** o conjunto. Quando aparecer uma ferramenta nova, e sempre aparece, faça a mesma pergunta: de qual das três tarefas ela cuida?
+
+### O que o projeto pede e o que foi instalado
+
+Um `requirements.txt` feito com `pip freeze` mistura duas informações: os pacotes que você pediu e os que vieram junto, porque os primeiros dependem deles. O uv separa as duas em arquivos diferentes:
+
+- o **arquivo de projeto**, `pyproject.toml`, diz o que o projeto **pede**, como "colorama 0.4.6 ou mais novo";
+- o **arquivo de trava**, `uv.lock`, diz o que foi **instalado de fato**, com a versão exata de tudo.
+
+O primeiro é escrito para pessoas e deixa espaço para atualizações. O segundo é escrito pela ferramenta e permite recriar o mesmo ambiente meses depois. Os dois vão para o colega.
+
+### Nem tudo é Python
+
+Alguns pacotes dependem de programas escritos em outras linguagens, como C, Fortran ou R. O pip instala muitos deles sem problema, mas só cuida do que vem no pacote de Python.
+
+O **conda** tem outra proposta. Ele instala programas em geral, e o próprio Python é só mais um deles. Por isso é comum em ciência de dados e na pesquisa, em projetos que misturam linguagens.
+
+Os pacotes do conda não vêm do PyPI, e sim de **canais**. O maior canal comunitário é o **conda-forge**.
+
+### Como escolher
+
+![Três perguntas para escolher a ferramenta.](../aulas/aula-06/qual-ferramenta.svg){.figura-livro fig-alt="Três perguntas em sequência. Primeira: a equipe ou a disciplina já usa uma ferramenta? Se sim, use a mesma. Se não, segunda pergunta: precisa de programas que não são Python? Se sim, use conda com Miniforge. Se não, terceira pergunta: pode instalar uma ferramenta nova? Se sim, use uv. Se não, use venv e pip." width="100%"}
+
+A primeira pergunta é sobre pessoas, e não sobre técnica. Uma equipe inteira com a mesma ferramenta ganha mais do que uma pessoa com a melhor de todas.
+
+O pyenv entra quando você quer manter o venv e o pip, mas precisa de outra versão do Python.
+
+| Ferramenta | A favor | Contra |
+|---|---|---|
+| venv e pip | Já vêm com o Python | Mais passos manuais |
+| pyenv | Uma versão do Python por pasta | Costuma compilar o Python, o que demora; não funciona no Windows |
+| uv | Rápido e registra tudo sozinho | Mais uma ferramenta para instalar |
+| conda | Instala também o que não é Python | Ocupa mais espaço e se mistura mal com o pip |
+
+: {tbl-colwidths="[16,40,44]"}
+
+## Na prática
+
+*uv e conda testados em 23/12/2026, no Linux. O pyenv e os comandos para Windows e macOS ainda serão conferidos.*
+
+Comece pelo uv, que serve aos três sistemas. Os outros dois podem ficar para quando você precisar deles.
+
+### Um projeto com o uv
+
+Instale conforme o seu sistema. No Windows:
+
+```powershell
+winget install --id=astral-sh.uv -e
+```
+
+No macOS, com o Homebrew:
+
+```bash
+brew install uv
+```
+
+No Linux:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Abra um terminal novo e crie o projeto:
+
+```bash
+mkdir ~/python-labs/06-uv
+cd ~/python-labs/06-uv
+cp ../05-venv/hello.py .
+cp ../05-venv/onde_estou.py .
+cp ../05-venv/hello_cor.py .
+uv init --bare --python 3.13
+uv python pin 3.13
+```
+
+O `uv init` transforma a pasta em um projeto, com um `pyproject.toml`. O `uv python pin` registra a versão do Python no arquivo `.python-version`.
+
+Agora execute, sem criar nem ativar nada:
+
+```bash
+uv run hello.py
+```
+
+```
+Creating virtual environment at: .venv
+Olá, Mundo!
+```
+
+O `uv run` confere o ambiente antes de executar. Na primeira vez, ele cria a `.venv` e baixa o Python, se for preciso. Acrescente o pacote:
+
+```bash
+uv add colorama
+uv run hello_cor.py
+```
+
+Abra o `pyproject.toml`. Ele ganhou uma linha, sem que ninguém precisasse lembrar dela:
+
+```toml
+dependencies = [
+    "colorama>=0.4.6",
+]
+```
+
+Para ver que o ambiente é mesmo descartável, confira com `pwd` se você está em `06-uv`, apague **apenas** a `.venv` e execute de novo:
+
+```bash
+rm -r .venv
+uv run hello_cor.py
+```
+
+O ambiente volta em segundos. É o que acontece no computador do colega que recebe o projeto.
+
+Repare no que não mudou. Continua existindo uma `.venv`, com os pacotes do projeto. O uv usa os conceitos da [seção 2.3](2-3-pacotes-e-ambientes-virtuais.qmd) e automatiza os passos.
+
+### Um ambiente com o conda
+
+Há três instaladores do mesmo conda. O **Miniforge** traz só o essencial e usa o conda-forge. O Miniconda e o Anaconda usam o repositório da empresa Anaconda, que tem [termos de uso](https://www.anaconda.com/legal/terms/terms-of-service) próprios. Aqui usaremos o Miniforge.
+
+1. Baixe o instalador em [conda-forge.org/download](https://conda-forge.org/download/).
+2. No Windows, execute o `.exe` e abra o **Miniforge Prompt** no menu Iniciar. No macOS e no Linux, execute o arquivo baixado e responda **no** quando ele perguntar se deve inicializar o conda:
+
+```bash
+bash ~/Downloads/Miniforge3-*.sh
+source ~/miniforge3/etc/profile.d/conda.sh
+```
+
+O segundo comando carrega o conda naquela janela do terminal. Depois, nos três sistemas:
+
+```bash
+conda create -n hello-conda python=3.13
+conda activate hello-conda
+conda install colorama
+```
+
+O ambiente tem um **nome** e não fica na pasta do projeto, e sim na do Miniforge. Entre na pasta em que está o `hello_cor.py`, execute-o com `python hello_cor.py` e registre o ambiente:
+
+```bash
+conda env export --from-history --file environment.yml
+conda deactivate
+```
+
+Quem receber o `environment.yml` recria tudo com `conda env create -f environment.yml`. A última linha do arquivo, `prefix`, mostra uma pasta do seu computador. Ela pode ser apagada antes de compartilhar.
+
+Dois cuidados evitam a maioria dos problemas. Não instale nada no ambiente `base`, que é o do próprio conda. E evite misturar conda e pip: se um pacote só existir no PyPI, instale primeiro tudo o que vier do conda e use o pip por último.
+
+### Duas versões do Python
+
+No **Windows**, o install manager da [seção 2.1](2-1-instalacao-do-python.qmd) já faz isso:
+
+```powershell
+py install 3.12
+py -V:3.12 onde_estou.py
+py -V:3.13 onde_estou.py
+```
+
+No **macOS** e no **Linux**, o pyenv escolhe uma versão para cada pasta. Siga a [página do projeto](https://github.com/pyenv/pyenv) para instalar o programa e as dependências de compilação. Depois:
+
+```bash
+mkdir ~/python-labs/06-pyenv
+cd ~/python-labs/06-pyenv
+pyenv install 3.12
+pyenv local 3.12
+python --version
+```
+
+O `pyenv install` pode levar vários minutos, porque compila o Python. O `pyenv local` cria o arquivo `.python-version`, com o número da versão. O pyenv não isola pacotes: para isso, crie também uma `.venv`.
+
+## Onde o programa rodou?
+
+Execute o `onde_estou.py` com cada ferramenta que você usou. O caminho denuncia quem preparou o Python:
+
+| Estratégia | A pista no caminho | Como recriar |
+|---|---|---|
+| uv | `.venv`, na pasta do projeto | `pyproject.toml`, `uv.lock` e `.python-version` |
+| conda | `miniforge3/envs/hello-conda` | `environment.yml` |
+| pyenv | `.pyenv/versions` | `.python-version` |
+
+: {tbl-colwidths="[16,38,46]"}
+
+O caminho do uv é igual ao do venv, porque os dois criam a mesma pasta. O que os diferencia é o `uv.lock` ao lado. No conda, até o `sys.version` ajuda: ele diz `packaged by conda-forge`.
+
+### Quando dá errado
+
+| O que acontece | O que fazer |
+|---|---|
+| `uv` não é reconhecido depois de instalar | Feche o terminal e abra outro |
+| O uv diz que a versão pedida é incompatível com o projeto | O `requires-python` do `pyproject.toml` não aceita essa versão. Ajuste um dos dois |
+| `conda` não é reconhecido | No Windows, use o **Miniforge Prompt**. No macOS e no Linux, repita o comando `source` |
+| `pyenv install` termina com erro de compilação | Instale as [dependências de compilação](https://github.com/pyenv/pyenv/wiki#suggested-build-environment) |
+| O Python errado responde | Saia dos ambientes ativos, abra outro terminal e execute o `onde_estou.py` |
+
+: {tbl-colwidths="[42,58]"}
+
+## Pratique
+
+Para cada caso, escolha uma ferramenta e justifique em uma frase.
+
+1. Uma pesquisa que usa Python, R e uma biblioteca em C.
+2. Um projeto pessoal que começa hoje e irá para colegas.
+3. Um computador que já tem Python e não aceita outros programas.
+4. Um sistema preso ao Python 3.12, em uma equipe que usa macOS, venv e pip.
+5. Ana apagou o `uv.lock` por engano e ficou só com o `pyproject.toml`. O projeto ainda funciona? O que se perdeu?
+
+::: {.callout-tip collapse="true"}
+## Respostas
+Pode haver mais de uma boa escolha. O que conta é a justificativa.
+
+1. conda, porque instala também o que não é Python.
+2. uv, porque registra sozinho a versão do Python e os pacotes.
+3. venv e pip, porque já vêm com o Python.
+4. pyenv com venv e pip: a equipe mantém o que usa e ganha a versão certa.
+5. Funciona, e o uv cria outro `uv.lock`. Perdeu-se o registro das versões exatas. O ambiente novo pode ter versões mais recentes do que as de antes.
+:::
+
+Para praticar mais, faça o [exercício 6](../exercicios/exercicio-06.qmd).
+
+## Resumo
+
+- Há três tarefas: versão do Python, ambiente e pacotes. Pergunte de qual delas a ferramenta cuida.
+- O arquivo de projeto diz o que se pede. O arquivo de trava diz o que foi instalado.
+- O uv reúne as três tarefas e usa os mesmos conceitos do venv.
+- O conda instala também o que não é Python.
+- A melhor ferramenta é a que resolve o problema do projeto e que a equipe usa.
