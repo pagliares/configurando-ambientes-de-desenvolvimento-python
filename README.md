@@ -21,7 +21,6 @@ livro/
 cronograma.qmd            cronograma das 10 aulas
 _cronograma_tabela.md     tabela do cronograma (incluída em cronograma.qmd)
 referencias.qmd           documentação oficial das ferramentas
-professor.qmd             apresentação do professor (cópia adaptada da página de Introdução à Ciência de Dados)
 aulas/
   aula-NN/
     index.qmd             página da aula: objetivos, materiais, roteiro com tempos, prática
@@ -29,7 +28,6 @@ aulas/
     notebook.ipynb        notebook da aula, quando houver
 exemplos/                 hello.py e onde_estou.py, executados em todas as estratégias
 exercicios/               enunciados dos exercícios
-imagens/                  imagens das páginas
 recursos/                 estilos do site e dos slides, capa e fundos, ícones das referências
 scripts/                  slides, livro e mapa de progresso em PDF, testes dos exemplos
 DECISOES.md               registro das decisões de planejamento do curso
