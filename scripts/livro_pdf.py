@@ -119,7 +119,6 @@ def main():
         pasta = Path(pasta)
         livro = pasta / "livro"
         shutil.copytree(RAIZ / "livro", livro, ignore=shutil.ignore_patterns("*.qmd"))
-        shutil.copytree(RAIZ / "imagens", pasta / "imagens")
         shutil.copytree(ESTILO, livro, dirs_exist_ok=True)
         # As seções reaproveitam figuras das aulas.
         for figura in RAIZ.glob("aulas/*/*.svg"):
