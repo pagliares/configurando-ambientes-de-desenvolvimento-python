@@ -74,6 +74,10 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 - O livro explica o uv com mais detalhe do que o pyenv e o conda, por servir aos três sistemas.
 - O editor e o Git não ganham linha no diário de ambientes, porque não trazem um Python.
 
+## 2026-12-24 · Página do professor
+
+**Decidido.** O curso deixa de ter página própria do professor. O item "Professor" do menu e o nome no rodapé levam a <https://pagliares.github.io/>, para manter a apresentação em um só lugar.
+
 ## 2026-12-28 · IPython na aula 7
 
 **Decidido.** O IPython entra na aula 7, em dois slides, e em um quadro da seção 3.1 do livro, sem aula própria.
