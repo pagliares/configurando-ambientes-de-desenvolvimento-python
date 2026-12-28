@@ -75,7 +75,7 @@ E nunca escreva senhas ou chaves de acesso em uma célula. Quem recebe o noteboo
 
 ## Na prática
 
-*Exemplos testados em 23/12/2026, com Python 3.13. As telas do JupyterLab, do Colab e do Kaggle ainda serão conferidas.*
+*Exemplos testados em 23/12/2026, com Python 3.13, e o quadro do IPython em 28/12/2026, no Linux, com o IPython 9.19. As telas do JupyterLab, do Colab e do Kaggle ainda serão conferidas.*
 
 ### JupyterLab no seu computador
 
@@ -122,6 +122,26 @@ print("Onde o Python está:", sys.executable)
 ```
 
 O `%pip` instala no ambiente do kernel deste notebook. Deixar essa linha no arquivo é uma gentileza com quem vai abri-lo em outro lugar: ela faz parte da descrição do ambiente.
+
+::: {.callout-note}
+## O IPython, por trás das células
+O **IPython** é um modo interativo com mais recursos que o `>>>` da [seção 2.1](2-1-instalacao-do-python.qmd). Ele é instalado junto com o JupyterLab, e o kernel do notebook o usa para executar as células. Para vê-lo sozinho, abra outro terminal, ative a `.venv` e digite `ipython`:
+
+```text
+In [1]: 2 + 3
+Out[1]: 5
+```
+
+O número indica a ordem de execução. No JupyterLab, ele aparece ao lado da célula, sem as palavras: `[1]:`. Para sair do IPython, digite `exit`.
+
+Três recursos funcionam no terminal e nas células:
+
+- a tecla **Tab** completa nomes: com `nome = "Ana"` já executado, `nome.up` vira `nome.upper` (no JupyterLab, escolha na lista e aperte **Enter**);
+- `len?` mostra a ajuda da função `len`;
+- `%timeit sum(range(1000))` mede quanto tempo a linha demora.
+
+O `?` e os comandos com `%`, como o `%pip`, são do IPython, e não da linguagem Python. Em um arquivo `.py`, dão `SyntaxError`.
+:::
 
 Antes de fechar, faça o teste que vale: **Kernel → Restart Kernel and Run All Cells**. Salve com **Ctrl+S**, ou **⌘S** no macOS.
 

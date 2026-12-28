@@ -78,6 +78,13 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 
 **Decidido.** O curso deixa de ter página própria do professor. O item "Professor" do menu e o nome no rodapé levam a <https://pagliares.github.io/>, para manter a apresentação em um só lugar.
 
+## 2026-12-28 · IPython na aula 7
+
+**Decidido.** O IPython entra na aula 7, em dois slides, e em um quadro da seção 3.1 do livro, sem aula própria.
+
+- Ele já vem com o JupyterLab e executa as células, então liga o modo interativo da aula 3 aos notebooks.
+- Fica fora da aula 3, porque ali o aluno ainda não conhece o pip nem os ambientes virtuais.
+
 ## Pendente
 
 - Data de início, dias da semana, horário, local e semestre.
