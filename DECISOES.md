@@ -74,6 +74,13 @@ Decisões de planejamento, em ordem cronológica. Para mudar uma decisão, acres
 - O livro explica o uv com mais detalhe do que o pyenv e o conda, por servir aos três sistemas.
 - O editor e o Git não ganham linha no diário de ambientes, porque não trazem um Python.
 
+## 2026-12-28 · IPython na aula 7
+
+**Decidido.** O IPython entra na aula 7, em dois slides, e em um quadro da seção 3.1 do livro, sem aula própria.
+
+- Ele já vem com o JupyterLab e executa as células, então liga o modo interativo da aula 3 aos notebooks.
+- Fica fora da aula 3, porque ali o aluno ainda não conhece o pip nem os ambientes virtuais.
+
 ## Pendente
 
 - Data de início, dias da semana, horário, local e semestre.

@@ -19,7 +19,7 @@ Os testes de 23/12/2026 foram feitos no Linux, com Python 3.13. Nada foi executa
 | 2.2 | `idade.py` e os programas dos exercícios | Todos os botões e menus do VS Code; opção gratuita do PyCharm |
 | 2.3 | Ciclo completo: criar, ativar, instalar, registrar e recriar | Ativação e `Set-ExecutionPolicy` no Windows; erro do `ensurepip` no Ubuntu; recusa do pip no Homebrew |
 | 2.4 | uv e conda: projeto, pacotes, registro e recriação | pyenv inteiro; instalação do uv nos três sistemas; Miniforge Prompt no Windows; termos de uso da Anaconda |
-| 3.1 | Ordem das células, resultados salvos e `NameError` | Menus do JupyterLab, do Colab e do Kaggle; internet e **Save & Run All** no Kaggle; limites do plano gratuito do Colab |
+| 3.1 | Ordem das células, resultados salvos e `NameError`; quadro do IPython no terminal e no JupyterLab, no Linux | IPython no Windows e no macOS, e **Tab**, `len?`, `%timeit` e a numeração das células no Colab e no Kaggle; menus do JupyterLab, do Colab e do Kaggle; internet e **Save & Run All** no Kaggle; limites do plano gratuito do Colab |
 | 3.2 | Ciclo completo com repositório local, `rejected` e `.gitignore` | Entrada na conta (`gh auth login` e navegador no Windows); telas de criação do repositório |
 | 4.1 | `docker run`, pasta emprestada, Dockerfile e `docker build` | Instalações do Docker e do WSL; `${PWD}` no PowerShell; Colima; licença do Docker Desktop |
 | 4.2 | Imagem do `devcontainer.json`: existe e traz o Python 3.13 | Tudo o que acontece no site: abrir, reconstruir, parar e apagar; cota e prazos |

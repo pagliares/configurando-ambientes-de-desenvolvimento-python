@@ -161,6 +161,38 @@ print(Fore.GREEN + "Olá, Mundo!" + Fore.RESET)
 - Se o pacote já tinha sido importado antes, reinicie o kernel para usar a versão nova.
 - Deixar o `%pip` no começo ajuda quem for abrir o notebook em outro lugar.
 
+## O IPython: quem executa as células
+
+O **IPython** é um modo interativo com mais recursos que o `>>>` da aula 3 e veio junto com o JupyterLab. Em outro terminal, entre na pasta, ative a `.venv` e digite `ipython`:
+
+```text
+In [1]: 2 + 3
+Out[1]: 5
+
+In [2]: exit
+```
+
+- `In` é o que você digitou, e `Out` é o valor devolvido. O número é a **ordem de execução**.
+- O kernel do notebook usa o mesmo IPython. No JupyterLab, aparece só o número: `[1]:`.
+
+::: {.legenda-figura}
+Fonte: [documentação do IPython](https://ipython.readthedocs.io/).
+:::
+
+## Três ajudas do IPython
+
+Funcionam no terminal e também nas células do notebook:
+
+| Digite | O que acontece |
+|---|---|
+| `nome.up` e a tecla **Tab** | Sugere `nome.upper`. No notebook, confirme com **Enter** |
+| `len?` | Mostra a ajuda da função `len` |
+| `%timeit sum(range(1000))` | Mede quanto tempo a linha demora |
+
+**Teste no `ola.ipynb`:** crie `nome = "Ana"` em uma célula, execute-a e experimente as três em células novas. Depois, apague essas células.
+
+O `?` e os comandos com `%`, como o `%pip`, são do IPython. Em um arquivo `.py`, eles dão `SyntaxError`.
+
 ## A armadilha da ordem
 
 :::: {.columns}

@@ -74,5 +74,6 @@ Encontrou um erro, ou um comando que não funciona mais? Me avise na aula ou use
 | 23/12/2026 | Primeira versão do sumário |
 | 23/12/2026 | Rascunho da seção 1.1: programas e ambientes de desenvolvimento |
 | 23/12/2026 | Rascunho das outras dez seções: o livro tem uma primeira versão completa |
+| 28/12/2026 | Seção 3.1: quadro sobre o IPython |
 
 : {tbl-colwidths="[22,78]"}

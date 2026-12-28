@@ -32,7 +32,7 @@ Ao final da aula, você consegue:
 | Parte | O que fazemos | Tempo |
 |---|---|:-:|
 | Por trás do notebook | Kernel, arquivo `.ipynb` e a família Jupyter | 10 min |
-| JupyterLab | Instalar, abrir, criar `ola.ipynb`, pacotes e ordem das células | 35 min |
+| JupyterLab | Instalar, abrir, criar `ola.ipynb`, pacotes, IPython e ordem das células | 35 min |
 | Colab | O mesmo arquivo na nuvem, versões, arquivos e limites | 15 min |
 | Kaggle | Importar o notebook, internet e pastas | 15 min |
 | Quando usar cada um | Comparação, cuidado com os dados e casos em duplas | 10 min |
@@ -61,6 +61,9 @@ Faça o [exercício 7](../../exercicios/exercicio-07.qmd): o mesmo notebook no s
 Kernel
 : O Python que executa as células de um notebook e guarda as variáveis.
 
+IPython
+: Modo interativo do Python com mais recursos. É ele que executa as células Python no Jupyter.
+
 `localhost`
 : O nome que um computador usa para se referir a si mesmo.
 
@@ -73,5 +76,6 @@ GPU
 ## Fontes
 
 - Jupyter: [instalação](https://jupyter.org/install) e [como abrir](https://docs.jupyter.org/en/latest/running.html)
+- IPython: [documentação](https://ipython.readthedocs.io/)
 - Colab: [perguntas frequentes](https://research.google.com/colaboratory/intl/pt-BR/faq.html) e [versões do ambiente](https://research.google.com/colaboratory/runtime-version-faq.html)
 - Kaggle: [documentação dos notebooks](https://www.kaggle.com/docs/notebooks)
