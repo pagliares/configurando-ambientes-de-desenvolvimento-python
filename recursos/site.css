@@ -29,16 +29,15 @@
   letter-spacing: 0.01em;
 }
 
-/* Foto do professor: menor, apoiada na base da capa, à esquerda */
+/* Foto do professor: mesmo tamanho e mesma posição da página do professor
+   (https://pagliares.github.io/), com o alto da cabeça na altura do título.
+   A posição parte do topo da capa, para ser igual nos modos claro e escuro.
+   Para mover a foto: top (altura) e left (distância da borda esquerda). */
 #title-block-header.quarto-title-block .quarto-title-banner::after {
-  content: ""; position: absolute; left: 4%; bottom: 0; height: 66%;
+  content: ""; position: absolute; top: 2rem; left: calc(27% - 288px); height: 9.2rem;
   aspect-ratio: 1060 / 950;
   background: url("capa/professor.png") no-repeat left bottom / contain;
   pointer-events: none;
-}
-/* Em telas estreitas a foto some, para não cobrir o título. */
-@media (max-width: 1299.98px) {
-  #title-block-header.quarto-title-block .quarto-title-banner::after { display: none; }
 }
 @media (max-width: 575.98px) {
   #title-block-header .quarto-title-banner .title { font-size: 2rem; }
@@ -80,7 +79,7 @@ body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::be
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
 }
-body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::after {
+#title-block-header.quarto-title-block .quarto-title-banner::after {
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
@@ -94,10 +93,17 @@ body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-bann
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%);
 }
-body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::after {
-  bottom: 3.6rem;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+/* Telas médias e estreitas: sem margem livre à esquerda, a foto vai para a
+   direita. No celular e em tablets na vertical ela fica abaixo do texto, para
+   não cobrir o título. */
+@media (min-width: 880px) and (max-width: 1299.98px) {
+  #title-block-header.quarto-title-block .quarto-title-banner::after { left: auto; right: 3%; }
+}
+@media (max-width: 879.98px) {
+  #title-block-header.quarto-title-block .quarto-title-banner::after {
+    position: relative; top: auto; left: auto; height: 130px;
+    grid-column: body-content; justify-self: start; margin-top: 1.2rem;
+  }
 }
 
 /* Marcadores de texto que o professor ainda vai escrever. Remover a
